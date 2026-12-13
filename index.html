@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Problemas de matemáticas</title>
+<meta name="claude:search" content="Web de problemas de matemáticas para la ESO (de 1º a 4º) y preparación de Bachillerato, con cuatro dificultades: fácil, medio, complicado y experto. Se elige curso, temas y dificultad; cada problema se genera nuevo, se comprueba la respuesta y aparece la solución explicada paso a paso. Tiene modo práctica, cuestionario con nota final y prueba de nivel. Aspecto de cuaderno de cuadros con tinta azul.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0c1424);--grid:light-dark(#e4ecf8,#152139);
+--card:light-dark(#ffffff,#111c31);--ink:light-dark(#14213d,#e6ecf8);--mute:light-dark(#56617a,#9daac4);
+--blue:light-dark(#1f4fd1,#8aa9ff);--band:light-dark(#1f4fd1,#16264b);--line:light-dark(#d3dcec,#27344f);
+--red:light-dark(#cf1f39,#ff6f80);--redbg:light-dark(#fde9ec,#3b1621);
+--green:light-dark(#0f7d47,#45d98e);--greenbg:light-dark(#e2f5ea,#0f3324);
+--chip:light-dark(#edf2fc,#18264a);
+--g1:light-dark(#10c4a8,#0a5c55);--g2:light-dark(#1f6fe5,#14347a);--g3:light-dark(#ff6b5a,#7a2a3a);--margin:light-dark(#f08a96,#a8434f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background-color:var(--g2);background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(140deg,var(--g1) 0%,var(--g2) 48%,var(--g3) 100%);background-size:24px 24px,24px 24px,100% 100%;background-attachment:fixed;color:var(--ink);font:16.5px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+header{background:transparent;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.18);padding-block:clamp(22px,4vw,44px)}
+header .in,main{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 10px;font-weight:700;letter-spacing:-.01em}
+header p{margin:0;max-width:62ch;font-size:17px;opacity:.92}
+header .stats{margin-top:14px;font-size:15px;opacity:.85}
+main{padding-block:clamp(20px,3vw,40px) 60px}
+h2{font-size:22px;line-height:1.2;margin:0 0 12px}
+h3{font-size:17px;margin:0 0 8px}
+.sheet{position:relative;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 22px 22px 62px;box-shadow:0 10px 30px -18px rgba(20,33,61,.35)}
+.sheet::before{content:"";position:absolute;left:40px;top:0;bottom:0;width:2px;background:var(--margin);opacity:.7}
+.grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:22px;align-items:start}
+.step{margin-bottom:22px}
+.step>p.lab{font-weight:600;margin:0 0 8px;color:var(--blue)}
+.small{font-size:14px;color:var(--mute)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.grp{font-size:14px;color:var(--mute);margin:10px 0 6px}
+button{font:inherit;color:inherit;cursor:pointer}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--chip);font-size:15.5px;line-height:1.2}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+:root[data-theme=dark] .chip[aria-pressed=true]{color:#0c1424}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .chip[aria-pressed=true]{color:#0c1424}}
+.mode{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.mode .chip{border-radius:12px;text-align:left;padding:12px 14px}
+.mode .chip b{display:block;font-size:16.5px;margin-bottom:2px}
+.mode .chip span{font-size:14px;opacity:.85}
+.btn{min-height:48px;padding:10px 22px;border-radius:12px;border:0;background:var(--blue);color:#fff;font-weight:600;font-size:16.5px}
+:root[data-theme=dark] .btn{color:#0c1424}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .btn{color:#0c1424}}
+.btn.ghost{background:transparent;color:var(--blue);border:1.5px solid var(--blue)}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.linkb{background:none;border:0;color:var(--blue);text-decoration:underline;padding:8px 4px;min-height:44px;font-size:15px}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.test{background:var(--chip);border:1.5px dashed var(--blue);border-radius:14px;padding:18px}
+.test h2{color:var(--blue)}
+.test ul{padding-left:18px;margin:8px 0 14px}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:14px}
+.bar .sel{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+select{font:inherit;font-size:16px;min-height:44px;padding:6px 10px;border-radius:10px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);max-width:100%}
+.score{font-size:15px;color:#fff}
+.score b{color:#fff;font-size:18px}
+.bar .small,.bar .linkb{color:#fff}
+.prog{background:rgba(255,255,255,.3)!important}.prog i{background:#fff!important}
+.prog{height:8px;background:var(--chip);border-radius:9px;overflow:hidden;margin-bottom:14px}
+.prog i{display:block;height:100%;background:var(--blue);transition:width .3s}
+.tag{font-size:14px;color:var(--mute);margin:0 0 10px}
+.tag b{color:var(--blue);font-weight:600}
+.q{font-size:19px;line-height:1.6;margin-bottom:16px}
+.m{font-variant-numeric:tabular-nums;white-space:nowrap;font-weight:500}
+.mw{font-weight:500}
+.fr{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;margin:0 3px;line-height:1.15}
+.fr>span:first-child{border-bottom:1.5px solid currentColor;padding:0 3px}
+.fr>span:last-child{padding:0 3px}
+.il{display:inline-flex;flex-direction:column;vertical-align:middle;font-size:.65em;line-height:1.1;margin-left:1px}
+.int{font-size:1.5em;vertical-align:middle}
+.ov{border-top:1.5px solid currentColor;padding-top:1px}
+.mx{display:inline-grid;vertical-align:middle;gap:2px 14px;padding:4px 10px;border-left:2px solid currentColor;border-right:2px solid currentColor;border-radius:6px;text-align:right;margin:0 4px}
+table.ft{border-collapse:collapse;margin:8px 0;font-size:16px}
+table.ft td,table.ft th{border:1px solid var(--line);padding:4px 12px;text-align:center}
+table.ft th{background:var(--chip);font-weight:500}
+.ans{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;margin-bottom:6px}
+.ans label{display:flex;align-items:center;gap:8px;font-weight:500}
+.ans input{font:inherit;font-size:18px;width:9em;min-height:46px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.ans input.okk{border-color:var(--green)}.ans input.ko{border-color:var(--red)}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
+.opt{min-height:52px;text-align:left;padding:10px 14px;border-radius:12px;border:2px solid var(--line);background:var(--card);font-size:17px}
+.opt[aria-pressed=true]{border-color:var(--blue);background:var(--chip)}
+.opt.okk{border-color:var(--green);background:var(--greenbg)}.opt.ko{border-color:var(--red);background:var(--redbg)}
+.warn{color:var(--red);font-size:15px;min-height:1.2em;margin:4px 0 8px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.fb{border-radius:12px;padding:12px 16px;margin-bottom:14px;font-weight:700;font-size:20px}
+.fb.ok{background:var(--greenbg);color:var(--green);border:2px solid var(--green)}
+.fb.bad{background:var(--redbg);color:var(--red);border:2px solid var(--red);margin:16px 0 0}
+.fb small{display:block;font-weight:500;font-size:16px;color:var(--ink);margin-top:4px}
+.sol{margin-top:16px;border-top:1.5px dashed var(--line);padding-top:14px}
+.sol ol{margin:0;padding-left:22px}
+.sol li{margin-bottom:8px}
+.sol li::marker{color:var(--blue);font-weight:600}
+.nextw{margin-top:16px}
+.side h3{color:var(--blue)}
+.side ul{margin:0;padding-left:18px}
+.side li{margin-bottom:6px}
+.res{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:22px;align-items:start}
+.big{font-size:clamp(48px,9vw,84px);font-weight:700;line-height:1;color:var(--blue)}
+.rows{display:grid;gap:10px}
+.row .t{display:flex;justify-content:space-between;gap:8px;font-size:15px;margin-bottom:3px}
+.row .tr{height:12px;background:var(--chip);border-radius:9px;overflow:hidden}
+.row .tr i{display:block;height:100%;background:var(--green);border-radius:9px}
+.row .tr i.lo{background:var(--red)}
+.rec{background:var(--greenbg);border:2px solid var(--green);border-radius:14px;padding:16px;margin:16px 0}
+.rec b{font-size:22px;color:var(--green)}
+details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin-bottom:8px;background:var(--card)}
+summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:8px}
+.okt{color:var(--green);font-weight:700}.kot{color:var(--red);font-weight:700}
+[hidden]{display:none!important}
+@media(max-width:820px){.grid,.res{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.sheet{padding:18px 16px 18px 34px}.sheet::before{left:18px}.mode,.opts{grid-template-columns:minmax(0,1fr)}.q{font-size:18px}.ans input{width:7.5em}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="band"><div class="in">
+<h1>Problemas de matemáticas</h1>
+<p>Elige tu curso y el tipo de problemas. Cada problema es nuevo: lo resuelves, pulsas «Comprobar solución» y aparece la solución explicada paso a paso.</p>
+<p class="stats" id="hstats"></p>
+</div></header>
+
+<main class="band">
+
+<section id="setup">
+<div class="grid">
+<div class="sheet">
+  <div class="step"><p class="lab">1. ¿En qué curso estás?</p>
+    <p class="grp">ESO</p><div class="chips" id="lvE"></div>
+    <p class="grp">Preparación para Bachillerato</p><div class="chips" id="lvB"></div>
+  </div>
+  <div class="step"><p class="lab">2. ¿Cómo quieres trabajar?</p>
+    <div class="mode" id="modes">
+      <button class="chip" data-m="prac" aria-pressed="true"><b>Practicar</b><span>Problemas sin fin, uno tras otro, a tu ritmo.</span></button>
+      <button class="chip" data-m="quiz" aria-pressed="false"><b>Cuestionario</b><span>Un número fijo de preguntas y tu nota al final.</span></button>
+    </div>
+  </div>
+  <div class="step"><p class="lab">3. ¿Qué temas quieres?</p>
+    <div class="chips" id="tps"></div>
+    <button class="linkb" id="allT">Elegir todos</button><button class="linkb" id="noT">Quitar todos</button>
+  </div>
+  <div class="step"><p class="lab">4. Dificultad</p><div class="chips" id="dfs"></div></div>
+  <div class="step" id="cntW" hidden><p class="lab">5. Número de preguntas</p><div class="chips" id="cnts"></div></div>
+  <button class="btn" id="go">Empezar</button>
+  <p class="warn" id="gowarn"></p>
+</div>
+<aside>
+  <div class="test">
+    <h2>¿No sabes qué nivel elegir?</h2>
+    <p>Haz la <b>prueba de nivel</b>: 12 preguntas que empiezan en 1º de ESO y suben hasta 2º de Bachillerato. Al final te recomendamos curso y dificultad.</p>
+    <button class="btn" id="goTest">Hacer la prueba de nivel</button>
+  </div>
+  <div class="side sheet" style="margin-top:18px">
+    <h3>Cómo escribir las respuestas</h3>
+    <ul>
+      <li>Fracciones con barra: <span class="m">3/4</span></li>
+      <li>Decimales con coma o punto: <span class="m">2,5</span></li>
+      <li>Negativos con guion: <span class="m">-4</span></li>
+      <li>Si te piden redondear, usa dos decimales.</li>
+      <li>Si una fracción no da un decimal exacto, escríbela como fracción o con dos decimales.</li>
+    </ul>
+  </div>
+</aside>
+</div>
+</section>
+
+<section id="play" hidden>
+  <div class="bar">
+    <div class="sel" id="pracSel">
+      <label class="small" for="sTp">Tema</label><select id="sTp"></select>
+      <label class="small" for="sDf">Dificultad</label><select id="sDf"></select>
+    </div>
+    <div class="score" id="score"></div>
+    <button class="linkb" id="back">← Cambiar curso o modo</button>
+  </div>
+  <div class="prog" id="progW" hidden><i id="prog"></i></div>
+  <div class="sheet" id="card">
+    <div class="fb ok" id="okTop" hidden>¡Correcto!</div>
+    <p class="tag" id="tag"></p>
+    <div class="q" id="q"></div>
+    <div class="ans" id="ans"></div>
+    <p class="warn" id="warn"></p>
+    <div class="btns" id="chkW">
+      <button class="btn" id="chk">Comprobar solución</button>
+      <button class="btn ghost" id="skip">No lo sé, ver la solución</button>
+    </div>
+    <div class="fb bad" id="bad" hidden></div>
+    <div class="sol" id="sol" hidden><h3>Solución explicada</h3><ol id="steps"></ol></div>
+    <div class="nextw" id="nextW" hidden><button class="btn" id="next">Siguiente problema →</button></div>
+  </div>
+</section>
+
+<section id="result" hidden></section>
+
+</main>
+
+<script>
+{
+/* ---------- utilidades ---------- */
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const RN=(a,b)=>{let x;do x=R(a,b);while(x===0);return x};
+const P=a=>a[Math.floor(Math.random()*a.length)];
+const sh=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=R(0,i);[a[i],a[j]]=[a[j],a[i]]}return a};
+const gcd=(a,b)=>{a=Math.abs(a);b=Math.abs(b);while(b)[a,b]=[b,a%b];return a};
+const lcm=(a,b)=>Math.abs(a*b)/gcd(a,b);
+const M='−';
+const n=(x,d=2)=>{const r=Math.round(x*10**d)/10**d;return (r<0?M:'')+String(Math.abs(r)).replace('.',',')};
+const pn=x=>x<0?`(${n(x)})`:n(x);
+const sg=x=>x<0?` ${M} ${n(-x)}`:` + ${n(x)}`;
+const tm=(c,v,first)=>{if(c===0)return '';const a=Math.abs(c);const co=(a===1&&v)?'':n(a);return first?(c<0?M:'')+co+v:` ${c<0?M:'+'} ${co}${v}`};
+const Fr=(a,b)=>{if(b<0){a=-a;b=-b}const g=gcd(a,b)||1;return [a/g,b/g]};
+const fraw=(a,b)=>b===1?n(a):`${a<0?M:''}<span class="fr"><span>${Math.abs(a)}</span><span>${b}</span></span>`;
+const fh=f=>{const g=Fr(f[0],f[1]);return fraw(g[0],g[1])};
+const fhp=f=>{const g=Fr(f[0],f[1]);return g[0]<0?`(${fh(g)})`:fh(g)};
+const fa=(x,y)=>Fr(x[0]*y[1]+y[0]*x[1],x[1]*y[1]);
+const fs_=(x,y)=>Fr(x[0]*y[1]-y[0]*x[1],x[1]*y[1]);
+const fm=(x,y)=>Fr(x[0]*y[0],x[1]*y[1]);
+const fd=(x,y)=>Fr(x[0]*y[1],x[1]*y[0]);
+const r2=x=>Math.round(x*100)/100;
+const pl=(s,v)=>v?s+sg(v):s;
+const eqIf=(a,b)=>a===b?a:`${a} = ${b}`;
+const eqB=(a,b)=>a===b?`<b>${a}</b>`:`${a} = <b>${b}</b>`;
+const subst=(c,x)=>{const dg=c.length-1;return c.map((k,i)=>k?(dg-i>0?`${pn(k)} · ${pn(x)}${dg-i>1?sup(dg-i):''}`:pn(k)):'').filter(Boolean).join(' + ')};
+const sup=e=>`<sup>${n(e)}</sup>`;
+const sq=s=>`√<span class="ov">${s}</span>`;
+const fq=(a,b)=>`<span class="fr"><span>${a}</span><span>${b}</span></span>`;
+const poly=(c,v='x')=>{const dg=c.length-1;let s='';c.forEach((k,i)=>{if(!k)return;const e=dg-i,a=Math.abs(k),co=(a===1&&e>0)?'':n(a),vv=e===0?'':e===1?v:`${v}<sup>${e}</sup>`;s+=s===''?(k<0?M:'')+co+vv:` ${k<0?M:'+'} ${co}${vv}`});return s||'0'};
+const peval=(c,x)=>c.reduce((s,k)=>s*x+k,0);
+const ftm=(f,v,first)=>{const g=Fr(f[0],f[1]);if(g[0]===0)return '';const a=[Math.abs(g[0]),g[1]];const co=(a[0]===1&&a[1]===1&&v)?'':fh(a);return first?(g[0]<0?M:'')+co+v:` ${g[0]<0?M:'+'} ${co}${v}`};
+const fact=k=>k<=1?1:k*fact(k-1);
+const C=(a,b)=>b<0||b>a?0:Math.round(fact(a)/(fact(b)*fact(a-b)));
+const deg=Math.PI/180;
+const mx=rows=>`<span class="mx" style="grid-template-columns:repeat(${rows[0].length},auto)">${rows.flat().map(x=>`<span>${n(x)}</span>`).join('')}</span>`;
+/* respuestas */
+const num=(v,o={})=>({t:'num',v,...o});
+const numF=f=>{const g=Fr(f[0],f[1]);return {t:'num',v:g[0]/g[1],s:fh(g)}};
+const rnd=(v,alt)=>({t:'num',v:r2(v),tol:0.011,alt:alt!=null?[r2(alt)]:[],s:n(v)});
+const tup=(l,v,s)=>({t:'tup',l,v,s:s||v.map(x=>n(x))});
+const set=(l,v,s)=>({t:'set',l,v,s:s||v.map(x=>n(x))});
+const mkch=(c,ds)=>{const o=sh([c,...[...new Set(ds)].filter(x=>x!==c).slice(0,3)]);return {t:'ch',o,i:o.indexOf(c)}};
+const RD='Redondea el resultado a dos decimales.';
+const PI='Usa π = 3,14.';
+const NOM=['Ana','Luis','Marta','Iker','Lucía','Hugo','Sara','Pablo','Noa','Leo','Irene','Mario'];
+
+/* ---------- temas y generadores ---------- */
+const T=[];
+const add=(id,name,lv,gen)=>T.push({id,name,lv,gen});
+
+add('ent','Operaciones con enteros',['e1','e2'],d=>{
+  if(d===1){const a=R(-20,20),b=RN(-15,15),c=RN(-15,15),r=a+b-c;
+    return {q:`Calcula: <span class="m">${n(a)} + ${pn(b)} ${M} ${pn(c)}</span>`,a:num(r),st:[
+      `Quitamos los paréntesis. Un <b>+</b> delante deja el signo igual y un <b>${M}</b> delante lo cambia: <span class="m">${n(a)}${sg(b)}${sg(-c)}</span>.`,
+      `Operamos de izquierda a derecha: ${n(a)}${sg(b)} = ${n(a+b)}, y ${n(a+b)}${sg(-c)} = <b>${n(r)}</b>.`]}}
+  if(d===2){const a=RN(-9,9),b=RN(-9,9),c=RN(-20,20),p=a*b,r=p+c;
+    return {q:`Calcula: <span class="m">${n(a)} · ${pn(b)}${sg(c)}</span>`,a:num(r),st:[
+      `La multiplicación va antes que la suma: ${pn(a)} · ${pn(b)} = ${n(p)}. Signos iguales dan <b>+</b> y signos distintos dan <b>${M}</b>.`,
+      `Ahora sumamos: ${n(p)}${sg(c)} = <b>${n(r)}</b>.`]}}
+  if(d===3){const a=R(-20,20),b=R(2,9),c=R(-10,10);let e;do e=R(-10,10);while(e===c);const p=c-e,m=b*p,r=a-m;
+    return {q:`Calcula: <span class="m">${n(a)} ${M} ${b} · (${n(c)}${sg(-e)})</span>`,a:num(r),st:[
+      `Primero el paréntesis: ${n(c)}${sg(-e)} = ${n(p)}.`,
+      `Después la multiplicación: ${b} · ${pn(p)} = ${n(m)}.`,
+      `Por último la resta: ${n(a)} ${M} ${pn(m)} = <b>${n(r)}</b>.`]}}
+  const e=R(2,6),k=RN(-6,6),dd=e*k,c=R(2,6);const a=R(-8,8);let b;do b=R(-8,8);while(b===a);const p=a-b,s2=p*p,m=c*dd,q2=m/e,r=s2-q2;
+  return {q:`Calcula: <span class="m">(${n(a)}${sg(-b)})<sup>2</sup> ${M} ${c} · ${pn(dd)} : ${e}</span>`,a:num(r),st:[
+    `Orden: paréntesis, potencias, multiplicaciones y divisiones (de izquierda a derecha) y, por último, sumas y restas.`,
+    `Paréntesis: ${n(a)}${sg(-b)} = ${n(p)}. Potencia: ${pn(p)}<sup>2</sup> = ${n(s2)}.`,
+    `De izquierda a derecha: ${c} · ${pn(dd)} = ${n(m)} y luego ${n(m)} : ${e} = ${n(q2)}.`,
+    `Resta final: ${n(s2)} ${M} ${pn(q2)} = <b>${n(r)}</b>.`]};
+});
+
+const fop=(x,y,op)=>{const L=lcm(x[1],y[1]),xn=x[0]*L/x[1],yn=y[0]*L/y[1],rn=op==='+'?xn+yn:xn-yn,r=Fr(rn,L);const o=op==='+'?'+':M;
+  const sim=rn===0?' = 0':(r[1]!==L?` = ${fh(r)} (simplificando)`:'');
+  const s=x[1]===y[1]?`Tienen el mismo denominador, así que ${op==='+'?'sumamos':'restamos'} los numeradores: ${fh(x)} ${o} ${fh(y)} = ${fraw(rn,L)}${sim}.`
+   :`Buscamos un denominador común: m.c.m.(${x[1]}, ${y[1]}) = ${L}. Así ${fh(x)} = ${fraw(xn,L)} y ${fh(y)} = ${fraw(yn,L)}. Entonces ${fraw(xn,L)} ${o} ${fraw(yn,L)} = ${fraw(rn,L)}${sim}.`;
+  return {r,s}};
+const DEN=[2,3,4,5,6,8,9,10,12];
+const rf=(mx,ds=DEN)=>{let f;do f=Fr(R(1,mx),P(ds));while(f[1]===1);return f};
+add('frac','Fracciones',['e1','e2','e3'],d=>{
+  if(d===1){const N=R(3,12);let a=R(1,N-1),b=R(1,N-1);const op=P(['+','-']);if(op==='-'&&a<b)[a,b]=[b,a];const rn=op==='+'?a+b:a-b,r=Fr(rn,N);
+    return {q:`Calcula: <span class="m">${fraw(a,N)} ${op==='+'?'+':M} ${fraw(b,N)}</span>`,a:numF(r),st:[
+      `Tienen el mismo denominador (${N}): se deja el denominador y se ${op==='+'?'suman':'restan'} los numeradores: ${a} ${op==='+'?'+':M} ${b} = ${rn}.`,
+      `Resultado: ${fraw(rn,N)}${rn!==0&&r[1]!==N?` = <b>${fh(r)}</b> (simplificamos dividiendo arriba y abajo entre ${N/r[1]})`:''}.`]}}
+  if(d===2){const d1=P(DEN);let d2;do d2=P(DEN);while(d2===d1);const x=rf(9,[d1]),y=rf(9,[d2]),op=P(['+','-']);const f=fop(x,y,op);
+    return {q:`Calcula y simplifica: <span class="m">${fh(x)} ${op==='+'?'+':M} ${fh(y)}</span>`,a:numF(f.r),st:[f.s,`Resultado: <b>${fh(f.r)}</b>.`]}}
+  if(d===3){const x=rf(7),y=rf(7),z=rf(9),op=P(['+','-']);const pr=fm(y,z),raw=[y[0]*z[0],y[1]*z[1]];const f=fop(x,pr,op);
+    return {q:`Calcula y simplifica: <span class="m">${fh(x)} ${op==='+'?'+':M} ${fh(y)} · ${fh(z)}</span>`,a:numF(f.r),st:[
+      `La multiplicación va primero: ${fh(y)} · ${fh(z)} = ${fraw(raw[0],raw[1])}${pr[1]!==raw[1]?` = ${fh(pr)}`:''} (numerador por numerador y denominador por denominador).`,f.s,`Resultado: <b>${fh(f.r)}</b>.`]}}
+  let a,b,p;do{a=rf(9);b=rf(9);p=fop(a,b,'-')}while(p.r[0]===0);
+  const c=rf(5),e=rf(5),q=fop(c,e,'+'),r=fd(p.r,q.r);
+  return {q:`Calcula y simplifica: <span class="m">(${fh(a)} ${M} ${fh(b)}) : (${fh(c)} + ${fh(e)})</span>`,a:numF(r),st:[
+    `Primer paréntesis. ${p.s}`,`Segundo paréntesis. ${q.s}`,
+    `Dividir fracciones es multiplicar por la inversa de la segunda: ${fhp(p.r)} : ${fh(q.r)} = ${fhp(p.r)} · ${fh([q.r[1],q.r[0]])} = <b>${fh(r)}</b>.`]};
+});
+
+add('pot','Potencias y raíces',['e1','e2','e3'],d=>{
+  if(d===1){const t=R(0,2);
+    if(t===0){const a=R(2,9),e=a<=3?R(2,5):R(2,3),r=a**e;return {q:`Calcula: <span class="m">${a}${sup(e)}</span>`,a:num(r),st:[`La potencia ${a}${sup(e)} significa multiplicar ${a} por sí mismo ${e} veces: ${Array(e).fill(a).join(' · ')}.`,`Resultado: <b>${r}</b>.`]}}
+    if(t===1){const a=R(2,5),e=R(2,4),r=(-a)**e;return {q:`Calcula: <span class="m">(${M}${a})${sup(e)}</span>`,a:num(r),st:[`Multiplicamos ${pn(-a)} por sí mismo ${e} veces.`,`Un número negativo elevado a exponente ${e%2?'impar da resultado <b>negativo</b>':'par da resultado <b>positivo</b>'}: ${a}${sup(e)} = ${a**e}, así que el resultado es <b>${n(r)}</b>.`]}}
+    const k=R(2,15);return {q:`Calcula: <span class="m">${sq(k*k)}</span>`,a:num(k),st:[`Buscamos un número que multiplicado por sí mismo dé ${k*k}.`,`Como ${k} · ${k} = ${k*k}, la raíz es <b>${k}</b>.`]}}
+  if(d===2){const a=R(2,9),m=R(2,8),e=R(2,8),p=R(1,m+e-1),r=m+e-p;
+    return {q:`Escribe como una sola potencia de base ${a}: <span class="m">${a}${sup(m)} · ${a}${sup(e)} : ${a}${sup(p)}</span>. ¿Cuál es el exponente?`,a:num(r),st:[
+      `Al multiplicar potencias de la misma base se <b>suman</b> los exponentes: ${a}${sup(m)} · ${a}${sup(e)} = ${a}${sup(m+e)}.`,
+      `Al dividir se <b>restan</b>: ${a}${sup(m+e)} : ${a}${sup(p)} = ${a}${sup(r)}. El exponente es <b>${r}</b>.`]}}
+  if(d===3){const a=R(2,7),m=R(2,4),e=R(2,3),p=R(1,6),q=R(1,6),r=m*e-p-q;
+    return {q:`Escribe como una sola potencia de base ${a}: <span class="m">(${a}${sup(m)})${sup(e)} · ${a}${sup(-p)} : ${a}${sup(q)}</span>. ¿Cuál es el exponente?`,a:num(r),st:[
+      `Potencia de una potencia: se <b>multiplican</b> los exponentes: (${a}${sup(m)})${sup(e)} = ${a}${sup(m*e)}.`,
+      `Producto: se suman: ${m*e} + (${M}${p}) = ${m*e-p}. División: se restan: ${m*e-p} ${M} ${q} = ${r}.`,
+      `El exponente es <b>${n(r)}</b>${r<0?` (un exponente negativo es válido: ${a}${sup(r)} = 1 / ${a}${sup(-r)})`:''}.`]}}
+  let a=R(1,5),b=R(2,6);while(gcd(a,b)!==1||a===b)b=R(2,6);if(R(0,1))a=-a;const k=R(1,3),r=Fr((b**k)*(a<0&&k%2?-1:1),Math.abs(a)**k);
+  return {q:`Calcula y da el resultado como fracción: <span class="m">(${fh([a,b])})${sup(-k)}</span>`,a:numF(r),st:[
+    `Un exponente negativo significa «dar la vuelta» a la fracción y cambiar el signo del exponente: (${fh([a,b])})${sup(-k)} = (${fh([b,a])})${sup(k)}.`,
+    `Elevamos numerador y denominador: ${fh([b,a])} elevado a ${k} = ${fq((a<0&&k%2?M:'')+b**k,Math.abs(a)**k)}${a<0?` (base negativa con exponente ${k%2?'impar → negativo':'par → positivo'})`:''}.`,
+    `Resultado: <b>${fh(r)}</b>.`]};
+});
+
+const fac=x=>{const f={};for(let p=2;p*p<=x;p++)while(x%p===0){f[p]=(f[p]||0)+1;x/=p}if(x>1)f[x]=(f[x]||0)+1;return f};
+const fst=f=>Object.keys(f).map(p=>f[p]>1?`${p}<sup>${f[p]}</sup>`:p).join(' · ');
+const desc=ns=>`Descomponemos en factores primos: ${ns.map(x=>`${x} = ${fst(fac(x))}`).join('; ')}.`;
+const mcdS=ns=>{const g=ns.reduce(gcd);return [desc(ns),`El <b>m.c.d.</b> se forma con los factores <b>comunes</b> elevados al <b>menor</b> exponente: ${g===1?'no hay factores comunes, así que es 1':`${fst(fac(g))} = ${g}`}.`]};
+const mcmS=ns=>{const l=ns.reduce(lcm);return [desc(ns),`El <b>m.c.m.</b> se forma con los factores <b>comunes y no comunes</b> elevados al <b>mayor</b> exponente: ${fst(fac(l))} = ${l}.`]};
+const cop=()=>{let x=R(2,9),y;do y=R(2,9);while(gcd(x,y)!==1);return [x,y]};
+add('div','Divisibilidad: m.c.m. y m.c.d.',['e1','e2'],d=>{
+  if(d===1){const g=R(2,12),[x,y]=cop(),a=g*x,b=g*y;return {q:`Calcula el máximo común divisor: <span class="m">m.c.d.(${a}, ${b})</span>`,a:num(gcd(a,b)),st:[...mcdS([a,b]),`Resultado: <b>${gcd(a,b)}</b>.`]}}
+  if(d===2){const a=R(4,40);let b;do b=R(4,40);while(b===a);return {q:`Calcula el mínimo común múltiplo: <span class="m">m.c.m.(${a}, ${b})</span>`,a:num(lcm(a,b)),st:[...mcmS([a,b]),`Resultado: <b>${lcm(a,b)}</b>.`]}}
+  if(d===3){if(R(0,1)){const L=[6,8,9,10,12,15,18,20,24];const a=P(L);let b;do b=P(L);while(b===a);const l=lcm(a,b);
+      return {q:`Dos autobuses salen a la vez de la estación a las 8:00. Uno sale cada ${a} minutos y el otro cada ${b} minutos. ¿Dentro de cuántos minutos vuelven a salir juntos?`,a:num(l),st:[`Buscamos el primer número que es múltiplo de ${a} y de ${b} a la vez: el <b>m.c.m.</b>`,...mcmS([a,b]),`Vuelven a coincidir dentro de <b>${l} minutos</b>.`]}}
+    const g=P([4,5,6,8,10,12,15]),[x,y]=cop(),a=g*x,b=g*y;
+    return {q:`Tenemos dos cuerdas de ${a} cm y ${b} cm. Queremos cortarlas en trozos iguales, lo más largos posible y sin que sobre nada. ¿Cuánto mide cada trozo (en cm)?`,a:num(gcd(a,b)),st:[`El trozo tiene que dividir exactamente a ${a} y a ${b}, y ser lo más grande posible: es el <b>m.c.d.</b>`,...mcdS([a,b]),`Cada trozo mide <b>${gcd(a,b)} cm</b>.`]}}
+  if(R(0,1)){const L=[4,6,8,9,10,12,15,18];const ns=sh(L).slice(0,3),l=ns.reduce(lcm);
+    return {q:`Tres faros se encienden a la vez. Uno destella cada ${ns[0]} segundos, otro cada ${ns[1]} y otro cada ${ns[2]}. ¿Cuántos segundos pasan hasta que vuelven a destellar juntos?`,a:num(l),st:[`Necesitamos un múltiplo común de los tres, el menor posible: el <b>m.c.m.</b>`,...mcmS(ns),`Vuelven a coincidir a los <b>${l} segundos</b>.`]}}
+  let g=P([6,8,10,12,15]),xs;do xs=sh([2,3,4,5,7,9]).slice(0,3);while(xs.reduce(gcd)!==1);const ns=xs.map(x=>g*x),gg=ns.reduce(gcd),tot=ns.reduce((s,x)=>s+x,0)/gg;
+  return {q:`Una tienda tiene ${ns[0]} lápices, ${ns[1]} gomas y ${ns[2]} sacapuntas. Quiere hacer lotes iguales, con el mayor número de objetos posible en cada lote y sin mezclar tipos ni que sobre nada. ¿Cuántos lotes hará en total?`,a:num(tot),st:[`Cada lote debe tener un número de objetos que divida a ${ns.join(', ')}: el mayor es el <b>m.c.d.</b>`,...mcdS(ns),`Cada lote tiene ${gg} objetos. Lotes: ${ns.map(x=>`${x} : ${gg} = ${x/gg}`).join('; ')}.`,`En total: ${ns.map(x=>x/gg).join(' + ')} = <b>${tot} lotes</b>.`]};
+});
+
+const ITEMS=[['kg de manzanas','kg'],['cuadernos','cuadernos'],['litros de zumo','litros'],['entradas de cine','entradas'],['metros de tela','metros']];
+add('prop','Proporcionalidad y porcentajes',['e1','e2','e3'],d=>{
+  if(d===1){const p=P([5,10,15,20,25,30,40,50,75]),N=R(1,30)*20,r=N*p/100;
+    return {q:`Calcula el ${p} % de ${N}.`,a:num(r),st:[`El ${p} % significa ${p} de cada 100, es decir, multiplicar por ${fq(p,100)} = ${n(p/100)}.`,`${N} · ${n(p/100)} = <b>${n(r)}</b>.`]}}
+  if(d===2){const [it,u]=P(ITEMS),pu=P([0.8,1.2,1.5,2,2.5,3,3.5,4.2]),q1=R(2,6);let q2;do q2=R(2,12);while(q2===q1);const p1=r2(q1*pu),r=r2(q2*pu);
+    return {q:`Si ${q1} ${it} cuestan ${n(p1)} €, ¿cuánto cuestan ${q2} ${u}? (en euros)`,a:num(r),st:[`Es una proporción <b>directa</b>: a más cantidad, más precio.`,`Precio de una unidad: ${n(p1)} : ${q1} = ${n(pu)} €.`,`Precio de ${q2}: ${q2} · ${n(pu)} = <b>${n(r)} €</b>.`]}}
+  if(d===3){if(R(0,1)){let w,t,w2;do{w=R(2,8);t=R(4,24);w2=R(2,12)}while(w2===w||(w*t)%w2);const r=w*t/w2;
+      return {q:`${w} pintores tardan ${t} días en pintar un edificio. ¿Cuántos días tardarían ${w2} pintores trabajando al mismo ritmo?`,a:num(r),st:[`Es una proporción <b>inversa</b>: a más pintores, menos días.`,`Trabajo total: ${w} · ${t} = ${w*t} «días de pintor».`,`Con ${w2} pintores: ${w*t} : ${w2} = <b>${n(r)} días</b>.`]}}
+    const Pr=R(4,30)*5,p=P([10,15,20,25,30,35,40]),r=r2(Pr*(1-p/100));
+    return {q:`Un abrigo cuesta ${Pr} € y está rebajado un ${p} %. ¿Cuál es su precio final? (en euros)`,a:num(r),st:[`Si nos descuentan un ${p} %, pagamos el ${100-p} %.`,`${Pr} · ${n((100-p)/100)} = <b>${n(r)} €</b>.`]}}
+  const t=R(0,2);
+  if(t===0){const Pr=R(10,80)*5,a=P([10,15,20,25,30]),b=P([10,15,20,25,30]),r=r2(Pr*(1+a/100)*(1-b/100));
+    return {q:`Un producto cuesta ${Pr} €. Primero sube un ${a} % y después baja un ${b} %. ¿Cuál es su precio final? (en euros)`,a:num(r,{tol:0.011}),st:[`Una subida del ${a} % es multiplicar por ${n(1+a/100)}; una bajada del ${b} % es multiplicar por ${n(1-b/100)}.`,`${Pr} · ${n(1+a/100)} = ${n(Pr*(1+a/100))}; después · ${n(1-b/100)} = <b>${n(r)} €</b>.`,`Ojo: no basta con restar los porcentajes (${a} ${M} ${b}), porque la bajada se aplica sobre el precio ya subido.`]}}
+  if(t===1){const a=P([10,20,25,30,40,50]),b=P([10,20,25,30,40,50]),f=(1+a/100)*(1-b/100),r=r2((f-1)*100);
+    return {q:`Un precio sube un ${a} % y después baja un ${b} %. ¿En qué porcentaje ha variado en total? (escribe un número negativo si ha bajado)`,a:num(r,{tol:0.011}),st:[`Índices de variación: subir ${a} % → ${n(1+a/100)}; bajar ${b} % → ${n(1-b/100)}.`,`Se multiplican: ${n(1+a/100)} · ${n(1-b/100)} = ${n(f,4)}.`,`${n(f,4)} ${M} 1 = ${n(f-1,4)}, es decir, una variación del <b>${n(r)} %</b>.`]}}
+  const Cp=R(2,20)*500,i=P([2,3,4,5]),y=R(2,5),r=r2(Cp*(1+i/100)**y);
+  return {q:`Ingresamos ${Cp} € en un banco al ${i} % de interés compuesto anual. ¿Cuánto dinero habrá al cabo de ${y} años? ${RD}`,a:num(r,{tol:0.011}),st:[`Con interés compuesto, cada año se multiplica por ${n(1+i/100)}.`,`Fórmula: C = ${Cp} · ${n(1+i/100)}${sup(y)}.`,`${n(1+i/100)}${sup(y)} = ${n((1+i/100)**y,5)}, así que C = <b>${n(r)} €</b>.`]};
+});
+
+add('ec1','Ecuaciones de primer grado',['e1','e2','e3'],d=>{
+  if(d===1){const x=R(-10,10),a=R(2,9),b=RN(-15,15),c=a*x+b;
+    return {q:`Resuelve: <span class="m">${tm(a,'x',true)}${tm(b,'')} = ${n(c)}</span>`,a:num(x),st:[`Pasamos el ${n(Math.abs(b))} al otro lado cambiando su signo: <span class="m">${a}x = ${n(c)}${sg(-b)} = ${n(c-b)}</span>.`,`Pasamos el ${a} que multiplica dividiendo: x = ${n(c-b)} : ${a} = <b>${n(x)}</b>.`,`Comprobación: ${a} · ${pn(x)}${sg(b)} = ${n(c)}. ✓`]}}
+  if(d===2){const x=R(-9,9),a=RN(-9,9);let c;do c=RN(-9,9);while(c===a);const b=R(-15,15),e=a*x+b-c*x;
+    return {q:`Resuelve: <span class="m">${tm(a,'x',true)}${tm(b,'')} = ${tm(c,'x',true)}${tm(e,'')}</span>`,a:num(x),st:[`Dejamos las x a la izquierda y los números a la derecha (lo que cambia de lado cambia de signo): <span class="m">${tm(a,'x',true)}${tm(-c,'x')} = ${n(e)}${sg(-b)}</span>.`,`Agrupamos: <span class="m">${tm(a-c,'x',true)} = ${n(e-b)}</span>.`,`x = ${n(e-b)} : ${pn(a-c)} = <b>${n(x)}</b>.`]}}
+  if(d===3){const t=R(0,2);
+    if(t===0){const x=R(-8,8),a=R(2,6);let e;do e=R(2,6);while(e===a);const b=RN(-6,6),f=RN(-6,6),c=e*(x+f)-a*(x+b);
+      return {q:`Resuelve: <span class="m">${a}(x${sg(b)})${tm(c,'')} = ${e}(x${sg(f)})</span>`,a:num(x),st:[`Quitamos paréntesis multiplicando: <span class="m">${a}x${sg(a*b)}${tm(c,'')} = ${e}x${sg(e*f)}</span>.`,`Las x a un lado y los números al otro: <span class="m">${a}x ${M} ${e}x = ${pl(pl(n(e*f),-a*b),-c)}</span>.`,`<span class="m">${tm(a-e,'x',true)} = ${n(e*f-a*b-c)}</span>, así que x = <b>${n(x)}</b>.`]}}
+    if(t===1){const x=R(5,60),S=3*x+3;
+      return {q:`La suma de tres números enteros consecutivos es ${S}. ¿Cuál es el <b>mayor</b> de los tres?`,a:num(x+2),st:[`Llamamos x al menor. Los otros son x + 1 y x + 2.`,`Ecuación: x + (x + 1) + (x + 2) = ${S} → 3x + 3 = ${S} → 3x = ${S-3} → x = ${x}.`,`Los números son ${x}, ${x+1} y ${x+2}. El mayor es <b>${x+2}</b>.`]}}
+    const h=R(4,15),dif=R(2,10),S=2*h+dif,nm=P(NOM);
+    return {q:`${nm} tiene ${dif} años más que su hermano, y entre los dos suman ${S} años. ¿Cuántos años tiene el hermano?`,a:num(h),st:[`Llamamos x a la edad del hermano; ${nm} tiene x + ${dif}.`,`Ecuación: x + (x + ${dif}) = ${S} → 2x = ${S-dif} → x = ${h}.`,`El hermano tiene <b>${h} años</b> (y ${nm}, ${h+dif}).`]}}
+  let m,k,x,a,b;do{m=P([2,3,4,5,6]);k=P([2,3,4,5,6]);x=R(-15,20);a=R(1,9);b=R(1,9)}while(m===k||(x+a)%m||(x-b)%k);
+  const c=(x+a)/m-(x-b)/k,L=lcm(m,k),p=L/m,q=L/k;
+  return {q:`Resuelve: <span class="m">${fq('x + '+a,m)} ${M} ${fq('x '+M+' '+b,k)} = ${n(c)}</span>`,a:num(x),st:[`Quitamos denominadores multiplicando todo por el m.c.m.(${m}, ${k}) = ${L}.`,`<span class="m">${p}(x + ${a}) ${M} ${q}(x ${M} ${b}) = ${n(L*c)}</span>. ¡Cuidado con el signo menos delante del paréntesis!`,`<span class="m">${p}x + ${p*a} ${M} ${q}x + ${q*b} = ${n(L*c)}</span>`,p-q===1?`<span class="m"><b>x = ${n(x)}</b></span>.`:`<span class="m">${tm(p-q,'x',true)} = ${n(L*c-p*a-q*b)}</span> → x = <b>${n(x)}</b>.`]};
+});
+
+add('geo','Perímetros y áreas',['e1','e2'],d=>{
+  if(d===1){const b=R(3,20),h=R(2,15);if(R(0,1))return {q:`Un rectángulo mide ${b} cm de base y ${h} cm de altura. ¿Cuál es su área (en cm²)?`,a:num(b*h),st:[`Área del rectángulo = base · altura.`,`${b} · ${h} = <b>${b*h} cm²</b>.`]};
+    return {q:`Un rectángulo mide ${b} cm de base y ${h} cm de altura. ¿Cuál es su perímetro (en cm)?`,a:num(2*(b+h)),st:[`El perímetro es la suma de los cuatro lados: 2 · base + 2 · altura.`,`2 · ${b} + 2 · ${h} = ${2*b} + ${2*h} = <b>${2*(b+h)} cm</b>.`]}}
+  if(d===2){const t=R(0,2);
+    if(t===0){const b=R(3,20),h=R(2,15),A=b*h/2;return {q:`Un triángulo tiene ${b} cm de base y ${h} cm de altura. ¿Cuál es su área (en cm²)?`,a:num(A),st:[`Área del triángulo = (base · altura) : 2.`,`(${b} · ${h}) : 2 = ${b*h} : 2 = <b>${n(A)} cm²</b>.`]}}
+    if(t===1){const B=R(8,20),b=R(3,B-2),h=R(2,12),A=(B+b)*h/2;return {q:`Un trapecio tiene bases de ${B} cm y ${b} cm, y una altura de ${h} cm. ¿Cuál es su área (en cm²)?`,a:num(A),st:[`Área del trapecio = (base mayor + base menor) · altura : 2.`,`(${B} + ${b}) · ${h} : 2 = ${B+b} · ${h} : 2 = <b>${n(A)} cm²</b>.`]}}
+    const D=R(6,20),dd=R(4,D),A=D*dd/2;return {q:`Un rombo tiene diagonales de ${D} cm y ${dd} cm. ¿Cuál es su área (en cm²)?`,a:num(A),st:[`Área del rombo = (diagonal mayor · diagonal menor) : 2.`,`(${D} · ${dd}) : 2 = <b>${n(A)} cm²</b>.`]}}
+  if(d===3){const r=R(2,15);if(R(0,1))return {q:`Calcula el área de un círculo de radio ${r} cm (en cm²). ${PI} ${RD}`,a:rnd(3.14*r*r,Math.PI*r*r),st:[`Área del círculo = π · r².`,`3,14 · ${r}<sup>2</sup> = 3,14 · ${r*r} = <b>${n(3.14*r*r)} cm²</b>.`]};
+    return {q:`Calcula la longitud de una circunferencia de radio ${r} cm (en cm). ${PI} ${RD}`,a:rnd(6.28*r,2*Math.PI*r),st:[`Longitud = 2 · π · r.`,`2 · 3,14 · ${r} = <b>${n(6.28*r)} cm</b>.`]}}
+  const t=R(0,2);
+  if(t===0){const w=R(2,8)*2,h=R(4,15),A=w*h+3.14*(w/2)**2/2;return {q:`Una ventana tiene forma de rectángulo de ${w} dm de ancho y ${h} dm de alto, con un semicírculo encima cuyo diámetro es el ancho. ¿Cuál es su área total (en dm²)? ${PI} ${RD}`,a:rnd(A,w*h+Math.PI*(w/2)**2/2),st:[`Dividimos la figura: rectángulo + medio círculo.`,`Rectángulo: ${w} · ${h} = ${w*h} dm².`,`Semicírculo de radio ${w/2}: 3,14 · ${w/2}<sup>2</sup> : 2 = ${n(3.14*(w/2)**2/2)} dm².`,`Total: ${w*h} + ${n(3.14*(w/2)**2/2)} = <b>${n(A)} dm²</b>.`]}}
+  if(t===1){const Rr=R(5,15),r=R(2,Rr-2),A=3.14*(Rr*Rr-r*r);return {q:`Calcula el área de una corona circular de radio exterior ${Rr} cm y radio interior ${r} cm (en cm²). ${PI} ${RD}`,a:rnd(A,Math.PI*(Rr*Rr-r*r)),st:[`Corona = círculo grande ${M} círculo pequeño = π · (R² ${M} r²).`,`3,14 · (${Rr*Rr} ${M} ${r*r}) = 3,14 · ${Rr*Rr-r*r} = <b>${n(A)} cm²</b>.`]}}
+  const l=R(2,10)*2,A=l*l-3.14*(l/2)**2;return {q:`En un cuadrado de ${l} cm de lado se dibuja el círculo más grande posible dentro. ¿Cuánto mide el área de la parte del cuadrado que queda fuera del círculo (en cm²)? ${PI} ${RD}`,a:rnd(A,l*l-Math.PI*(l/2)**2),st:[`El círculo tiene de diámetro el lado: radio = ${l/2} cm.`,`Cuadrado: ${l}<sup>2</sup> = ${l*l} cm². Círculo: 3,14 · ${(l/2)**2} = ${n(3.14*(l/2)**2)} cm².`,`Diferencia: ${l*l} ${M} ${n(3.14*(l/2)**2)} = <b>${n(A)} cm²</b>.`]};
+});
+
+const TRI=[[3,4,5],[5,12,13],[8,15,17],[7,24,25],[20,21,29],[9,40,41],[6,8,10],[9,12,15],[12,16,20]];
+add('pit','Teorema de Pitágoras',['e2','e3'],d=>{
+  if(d===1){const [a,b,c]=P(TRI);return {q:`Los catetos de un triángulo rectángulo miden ${a} cm y ${b} cm. ¿Cuánto mide la hipotenusa (en cm)?`,a:num(c),st:[`Teorema de Pitágoras: hipotenusa² = cateto² + cateto².`,`h² = ${a}<sup>2</sup> + ${b}<sup>2</sup> = ${a*a} + ${b*b} = ${c*c}.`,`h = ${sq(c*c)} = <b>${c} cm</b>.`]}}
+  if(d===2){const [a,b,c]=P(TRI),k=R(1,3),A=a*k,B=b*k,Cc=c*k;return {q:`La hipotenusa de un triángulo rectángulo mide ${Cc} cm y uno de los catetos ${A} cm. ¿Cuánto mide el otro cateto (en cm)?`,a:num(B),st:[`Despejamos el cateto: cateto² = hipotenusa² ${M} cateto².`,`c² = ${Cc}<sup>2</sup> ${M} ${A}<sup>2</sup> = ${Cc*Cc} ${M} ${A*A} = ${B*B}.`,`c = ${sq(B*B)} = <b>${B} cm</b>.`]}}
+  if(d===3){const a=R(2,15),b=R(2,15),h=Math.sqrt(a*a+b*b);if(Number.isInteger(h))return T.find(t=>t.id==='pit').gen(3);
+    return {q:`Los catetos de un triángulo rectángulo miden ${a} cm y ${b} cm. ¿Cuánto mide la hipotenusa (en cm)? ${RD}`,a:rnd(h),st:[`h² = ${a}<sup>2</sup> + ${b}<sup>2</sup> = ${a*a} + ${b*b} = ${a*a+b*b}.`,`h = ${sq(a*a+b*b)} ≈ <b>${n(h)} cm</b>.`]}}
+  const t=R(0,2);
+  if(t===0){const [a,b,c]=P(TRI.filter(x=>x[2]<=17));return {q:`Una escalera de ${c} m está apoyada en una pared. Su pie está a ${a} m de la pared. ¿A qué altura de la pared llega la escalera (en m)?`,a:num(b),st:[`Escalera, pared y suelo forman un triángulo rectángulo: la escalera es la hipotenusa.`,`altura² = ${c}<sup>2</sup> ${M} ${a}<sup>2</sup> = ${c*c} ${M} ${a*a} = ${b*b}.`,`altura = ${sq(b*b)} = <b>${b} m</b>.`]}}
+  if(t===1){const a=R(30,80),b=R(20,a),dg=Math.sqrt(a*a+b*b);return {q:`Una pantalla rectangular mide ${a} cm de ancho y ${b} cm de alto. ¿Cuánto mide su diagonal (en cm)? ${RD}`,a:rnd(dg),st:[`La diagonal es la hipotenusa del triángulo que forman ancho y alto.`,`d² = ${a*a} + ${b*b} = ${a*a+b*b}.`,`d = ${sq(a*a+b*b)} ≈ <b>${n(dg)} cm</b>.`]}}
+  const b=R(3,10)*2,s=R(b/2+1,15),h=Math.sqrt(s*s-(b/2)**2);return {q:`Un triángulo isósceles tiene dos lados iguales de ${s} cm y una base de ${b} cm. ¿Cuánto mide su altura (en cm)? ${RD}`,a:rnd(h),st:[`La altura divide la base en dos mitades de ${b/2} cm y forma un triángulo rectángulo con hipotenusa ${s}.`,`h² = ${s}<sup>2</sup> ${M} ${b/2}<sup>2</sup> = ${s*s} ${M} ${(b/2)**2} = ${s*s-(b/2)**2}.`,`h = ${sq(s*s-(b/2)**2)} ≈ <b>${n(h)} cm</b>.`]};
+});
+
+add('vol','Volúmenes',['e2','e3'],d=>{
+  if(d===1){if(R(0,1)){const a=R(2,12),b=R(2,12),c=R(2,12);return {q:`Una caja con forma de ortoedro mide ${a} cm × ${b} cm × ${c} cm. ¿Cuál es su volumen (en cm³)?`,a:num(a*b*c),st:[`Volumen del ortoedro = largo · ancho · alto.`,`${a} · ${b} · ${c} = <b>${a*b*c} cm³</b>.`]}}
+    const a=R(2,12);return {q:`¿Cuál es el volumen de un cubo de ${a} cm de arista (en cm³)?`,a:num(a**3),st:[`Volumen del cubo = arista³.`,`${a}<sup>3</sup> = ${a} · ${a} · ${a} = <b>${a**3} cm³</b>.`]}}
+  if(d===2){const r=R(1,10),h=R(2,20),V=3.14*r*r*h;return {q:`Calcula el volumen de un cilindro de radio ${r} cm y altura ${h} cm (en cm³). ${PI} ${RD}`,a:rnd(V,Math.PI*r*r*h),st:[`Volumen del cilindro = área de la base · altura = π · r² · h.`,`3,14 · ${r*r} · ${h} = <b>${n(V)} cm³</b>.`]}}
+  if(d===3){if(R(0,1)){const r=R(1,10),h=R(2,20),V=3.14*r*r*h/3;return {q:`Calcula el volumen de un cono de radio ${r} cm y altura ${h} cm (en cm³). ${PI} ${RD}`,a:rnd(V,Math.PI*r*r*h/3),st:[`El cono es la tercera parte de un cilindro: V = π · r² · h : 3.`,`3,14 · ${r*r} · ${h} : 3 = <b>${n(V)} cm³</b>.`]}}
+    const l=R(2,12),h=R(3,15),V=l*l*h/3;return {q:`Una pirámide de base cuadrada tiene ${l} cm de lado de la base y ${h} cm de altura. ¿Cuál es su volumen (en cm³)? ${RD}`,a:rnd(V),st:[`Volumen de la pirámide = área de la base · altura : 3.`,`Base: ${l}<sup>2</sup> = ${l*l} cm². V = ${l*l} · ${h} : 3 = <b>${n(V)} cm³</b>.`]}}
+  if(R(0,1)){const r=R(1,10),V=4/3*3.14*r**3;return {q:`Calcula el volumen de una esfera de radio ${r} cm (en cm³). ${PI} ${RD}`,a:rnd(V,4/3*Math.PI*r**3),st:[`Volumen de la esfera = 4/3 · π · r³.`,`${r}<sup>3</sup> = ${r**3}; 4 · 3,14 · ${r**3} : 3 = <b>${n(V)} cm³</b>.`]}}
+  const r=R(2,8)/2,h=R(1,4),V=3.14*r*r*h,L=Math.round(V*1000),Lp=Math.round(Math.PI*r*r*h*1000);
+  return {q:`Un depósito cilíndrico mide ${n(r)} m de radio y ${h} m de altura. ¿Cuántos litros caben? ${PI} Redondea a litros enteros.`,a:num(L,{tol:0.6,alt:[Lp],s:String(L)}),st:[`Volumen = π · r² · h = 3,14 · ${n(r*r)} · ${h} = ${n(V,3)} m³.`,`1 m³ = 1000 litros, así que ${n(V,3)} · 1000 = <b>${L} litros</b>.`]};
+});
+
+const eqS=(a,b,c)=>`<span class="m">${tm(a,'x',true)}${tm(b,'y',!a)} = ${n(c)}</span>`;
+const sisSt=(a1,b1,c1,a2,b2,c2,x,y)=>{const l=lcm(b1,b2),m1=l/b1,m2=l/b2;const A=a1*m1-a2*m2,Cc=c1*m1-c2*m2;const st=[];
+  if(m1===1&&m2===1)st.push(`Método de reducción: la y tiene el mismo coeficiente en las dos ecuaciones, así que las restamos.`);
+  else st.push(`Método de reducción: multiplicamos ${[m1!==1?`la 1.ª ecuación por ${pn(m1)}`:'',m2!==1?`la 2.ª por ${pn(m2)}`:''].filter(Boolean).join(' y ')} para que la y tenga el mismo coeficiente: ${eqS(a1*m1,l,c1*m1)} y ${eqS(a2*m2,l,c2*m2)}.`);
+  st.push(`Restamos las ecuaciones: <span class="m">${tm(A,'x',true)} = ${n(Cc)}</span> → x = <b>${n(x)}</b>.`);
+  st.push(`Sustituimos x = ${n(x)} en la 1.ª: ${a1} · ${pn(x)}${tm(b1,'y')} = ${n(c1)} → ${tm(b1,'y',true)} = ${n(c1-a1*x)} → y = <b>${n(y)}</b>.`);
+  return st};
+add('sis','Sistemas de ecuaciones',['e2','e3','e4'],d=>{
+  if(d===1){const x=R(-5,15),y=R(-5,10),s=x+y,df=x-y;return {q:`Resuelve el sistema:<br>${eqS(1,1,s)}<br>${eqS(1,-1,df)}`,a:tup(['x','y'],[x,y]),st:[`Sumamos las dos ecuaciones: la y desaparece. 2x = ${n(s)} + ${pn(df)} = ${n(s+df)} → x = <b>${n(x)}</b>.`,`Sustituimos en la 1.ª: ${n(x)} + y = ${n(s)} → y = <b>${n(y)}</b>.`]}}
+  if(d<=3){let a1,b1,a2,b2;const lo=d===2?1:-7,hi=d===2?5:7;do{a1=RN(lo,hi);b1=RN(lo,hi);a2=RN(lo,hi);b2=RN(lo,hi)}while(a1*b2-a2*b1===0);const x=R(-6,6),y=R(-6,6),c1=a1*x+b1*y,c2=a2*x+b2*y;
+    return {q:`Resuelve el sistema:<br>${eqS(a1,b1,c1)}<br>${eqS(a2,b2,c2)}`,a:tup(['x','y'],[x,y]),st:sisSt(a1,b1,c1,a2,b2,c2,x,y)}}
+  if(R(0,1)){const g=R(5,30),c=R(3,25),H=g+c,Pt=2*g+4*c;return {q:`En una granja hay gallinas y conejos. En total se cuentan ${H} cabezas y ${Pt} patas. ¿Cuántas gallinas y cuántos conejos hay?`,a:tup(['Gallinas','Conejos'],[g,c]),st:[`Llamamos x a las gallinas e y a los conejos. Cabezas: x + y = ${H}. Patas: 2x + 4y = ${Pt}.`,`De la 1.ª: x = ${H} ${M} y. Sustituimos: 2(${H} ${M} y) + 4y = ${Pt} → ${2*H} + 2y = ${Pt} → 2y = ${Pt-2*H} → y = ${c}.`,`x = ${H} ${M} ${c} = ${g}. Hay <b>${g} gallinas y ${c} conejos</b>.`]}}
+  const pa=P([6,7,8,9]),pk=P([3,4,5]),ad=R(20,90),ni=R(10,60),Tt=ad+ni,D=pa*ad+pk*ni;
+  return {q:`En un cine, la entrada de adulto cuesta ${pa} € y la de niño ${pk} €. Se vendieron ${Tt} entradas y se recaudaron ${D} €. ¿Cuántas entradas de cada tipo se vendieron?`,a:tup(['Adultos','Niños'],[ad,ni]),st:[`x = adultos, y = niños. Entradas: x + y = ${Tt}. Dinero: ${pa}x + ${pk}y = ${D}.`,`De la 1.ª: y = ${Tt} ${M} x. Sustituimos: ${pa}x + ${pk}(${Tt} ${M} x) = ${D} → ${pa-pk}x + ${pk*Tt} = ${D} → ${pa-pk}x = ${D-pk*Tt} → x = ${ad}.`,`y = ${Tt} ${M} ${ad} = ${ni}. Se vendieron <b>${ad} de adulto y ${ni} de niño</b>.`]};
+});
+
+add('ec2','Ecuaciones de segundo grado',['e3','e4','b1'],d=>{
+  if(d===1){const a=R(1,4),r=R(1,10),c=a*r*r;return {q:`Resuelve: <span class="m">${tm(a,'x<sup>2</sup>',true)} ${M} ${c} = 0</span>`,a:set(['x₁','x₂'],[r,-r]),st:[`Es incompleta (no tiene término en x). Despejamos x²: ${a>1?`${a}x² = ${c} → `:''}x² = ${r*r}.`,`x = ±${sq(r*r)} = ±${r}. Soluciones: <b>x = ${r}</b> y <b>x = ${M}${r}</b>.`]}}
+  if(d===2){const a=R(1,5),k=RN(-9,9),b=-a*k;return {q:`Resuelve: <span class="m">${tm(a,'x<sup>2</sup>',true)}${tm(b,'x')} = 0</span>`,a:set(['x₁','x₂'],[0,k]),st:[`Sacamos factor común x: <span class="m">x(${tm(a,'x',true)}${tm(b,'')}) = 0</span>.`,`Un producto es 0 si alguno de los factores es 0: x = 0, o bien ${tm(a,'x',true)}${tm(b,'')} = 0 → x = ${n(k)}.`,`Soluciones: <b>x = 0</b> y <b>x = ${n(k)}</b>.`]}}
+  let A,B,Cc,roots;
+  if(d===3){const r1=R(-9,9),r2=R(-9,9);A=1;B=-(r1+r2);Cc=r1*r2;roots=[[r1,1],[r2,1]]}
+  else{const a=R(2,5);let p;do p=RN(-9,9);while(p%a===0);const r=R(-6,6);A=a;B=-(a*r+p);Cc=p*r;const g=gcd(gcd(A,B),Cc)||1;A/=g;B/=g;Cc/=g;roots=[Fr(p,a),[r,1]]}
+  const D=B*B-4*A*Cc,s=Math.round(Math.sqrt(D)),x1=Fr(-B+s,2*A),x2=Fr(-B-s,2*A);
+  const alt=d===4&&R(0,1);const show=alt?`${tm(A,'x<sup>2</sup>',true)} = ${tm(-B,'x',true)||''}${tm(-Cc,'',!B)}`:`${tm(A,'x<sup>2</sup>',true)}${tm(B,'x')}${tm(Cc,'')} = 0`;
+  const st=[];if(alt)st.push(`Primero lo pasamos todo a la izquierda: <span class="m">${tm(A,'x<sup>2</sup>',true)}${tm(B,'x')}${tm(Cc,'')} = 0</span>.`);
+  st.push(`Usamos la fórmula x = ${fq(`${M}b ± ${sq('b² '+M+' 4ac')}`,'2a')} con a = ${n(A)}, b = ${n(B)}, c = ${n(Cc)}.`);
+  st.push(`Discriminante: b² ${M} 4ac = ${pn(B)}<sup>2</sup> ${M} 4 · ${pn(A)} · ${pn(Cc)} = ${B*B} ${M} ${pn(4*A*Cc)} = ${D}${D===0?' (es 0: solución doble)':''}. Su raíz es ${s}.`);
+  st.push(`x = ${fq(`${n(-B)} ± ${s}`,2*A)} → x₁ = ${eqIf(fraw(-B+s,2*A),fh(x1))}, x₂ = ${eqIf(fraw(-B-s,2*A),fh(x2))}.`);
+  st.push(`Soluciones: <b>x = ${fh(x1)}</b> y <b>x = ${fh(x2)}</b>.`);
+  return {q:`Resuelve: <span class="m">${show}</span>`,a:set(['x₁','x₂'],[x1[0]/x1[1],x2[0]/x2[1]],[fh(x1),fh(x2)]),st};
+});
+
+const pert=(c)=>{const o=c.slice(),i=R(1,c.length-1);o[i]=R(0,1)?-o[i]:o[i]+RN(-3,3);return o};
+add('pol','Polinomios',['e3','e4'],d=>{
+  if(d===1){const c=[RN(-4,4),R(-6,6),R(-6,6),R(-9,9)];if(R(0,1))c.shift();const x=RN(-3,3),v=peval(c,x),dg=c.length-1;
+    return {q:`Dado <span class="m">P(x) = ${poly(c)}</span>, calcula <span class="m">P(${n(x)})</span>.`,a:num(v),st:[`Sustituimos x por ${n(x)} en cada término (usa paréntesis con los negativos).`,`P(${n(x)}) = ${subst(c,x)}`,`= ${c.map((k,i)=>k?pn(k*x**(dg-i)):'').filter(Boolean).join(' + ')} = <b>${n(v)}</b>.`]}}
+  if(d===2){const b=R(1,3),a=RN(-7,7),t=R(0,2);
+    if(t<2){const cor=[b*b,2*a*b,a*a];const lhs=`(${tm(b,'x',true)}${tm(a,'')})<sup>2</sup>`;
+      const ds=[[b*b,0,a*a],[b*b,a*b,a*a],[b*b,-2*a*b,a*a],[b*b,2*a*b,-a*a],[b,2*a*b,a*a]].map(c=>poly(c));
+      return {q:`¿Cuál es el desarrollo de <span class="m">${lhs}</span>?`,a:mkch(poly(cor),ds),st:[`Es un cuadrado de un binomio: (A + B)² = A² + 2·A·B + B².`,`Aquí A = ${tm(b,'x',true)} y B = ${n(a)}: A² = ${poly([b*b,0,0])}, 2·A·B = 2 · ${tm(b,'x',true)} · ${pn(a)} = ${poly([2*a*b,0])}, B² = ${a*a}.`,`Resultado: <b>${poly(cor)}</b>. El error típico es olvidar el doble producto.`]}}
+    const aa=Math.abs(a),cor=[b*b,0,-aa*aa];const ds=[[b*b,0,aa*aa],[b*b,-2*aa*b,-aa*aa],[b*b,2*aa*b,-aa*aa],[b*b,0,-2*aa]].map(c=>poly(c));
+    return {q:`¿Cuál es el resultado de <span class="m">(${tm(b,'x',true)} + ${aa})(${tm(b,'x',true)} ${M} ${aa})</span>?`,a:mkch(poly(cor),ds),st:[`Es «suma por diferencia»: (A + B)(A ${M} B) = A² ${M} B².`,`A = ${tm(b,'x',true)}, B = ${aa}: A² = ${poly([b*b,0,0])} y B² = ${aa*aa}.`,`Resultado: <b>${poly(cor)}</b>.`]}}
+  if(d===3){const a=RN(-3,3),b=RN(-5,5),c=RN(-3,3),dd=R(-5,5),e=RN(-5,5);const cor=[a*c,a*dd+b*c,a*e+b*dd,b*e];const ds=[];let tries=0;while(ds.length<3&&tries<50){tries++;const s=poly(pert(cor));if(s!==poly(cor)&&!ds.includes(s))ds.push(s)}
+    return {q:`Multiplica: <span class="m">(${poly([a,b])})(${poly([c,dd,e])})</span>`,a:mkch(poly(cor),ds),st:[`Multiplicamos cada término del primer paréntesis por cada término del segundo.`,`${poly([a,0])} · (${poly([c,dd,e])}) = ${poly([a*c,a*dd,a*e,0])}`,`${n(b)} · (${poly([c,dd,e])}) = ${poly([b*c,b*dd,b*e])}`,`Sumamos los términos semejantes: <b>${poly(cor)}</b>.`]}}
+  if(R(0,1)){const c=[R(1,3),R(-5,5),R(-5,5),R(-6,6)];if(R(0,1))c.unshift(R(-2,2)||1);const a=RN(-3,3),v=peval(c,a);
+    return {q:`Sin hacer la división, calcula el resto de dividir <span class="m">P(x) = ${poly(c)}</span> entre <span class="m">(x${sg(-a)})</span>.`,a:num(v),st:[`<b>Teorema del resto</b>: el resto de dividir P(x) entre (x ${M} a) es P(a).`,`Aquí a = ${n(a)}. Calculamos P(${n(a)}) sustituyendo x por ${n(a)}.`,`P(${n(a)}) = <b>${n(v)}</b>. (También sale como último número de la regla de Ruffini.)`]}}
+  const b=R(-5,5),c=R(-6,6),a=RN(-3,3),k=-(a**3+b*a*a+c*a);
+  return {q:`Halla el valor de k para que <span class="m">P(x) = x<sup>3</sup>${tm(b,'x<sup>2</sup>')}${tm(c,'x')} + k</span> sea divisible entre <span class="m">(x${sg(-a)})</span>.`,a:num(k),st:[`Divisible significa resto 0, y por el teorema del resto: P(${n(a)}) = 0.`,`P(${n(a)}) = ${pn(a)}<sup>3</sup>${b?` + ${pn(b)} · ${pn(a)}<sup>2</sup>`:''}${c?` + ${pn(c)} · ${pn(a)}`:''} + k = ${n(a**3+b*a*a+c*a)} + k.`,`${n(a**3+b*a*a+c*a)} + k = 0 → <b>k = ${n(k)}</b>.`]};
+});
+
+add('prog','Progresiones',['e3'],d=>{
+  if(d===1){const a=R(-10,20),df=RN(-6,8),k=R(8,30),an=a+(k-1)*df;return {q:`En la progresión aritmética ${[0,1,2,3].map(i=>n(a+i*df)).join(', ')}, … ¿cuál es el término a<sub>${k}</sub>?`,a:num(an),st:[`Diferencia: cada término suma d = ${n(df)}.`,`Término general: a<sub>n</sub> = a<sub>1</sub> + (n ${M} 1) · d.`,`a<sub>${k}</sub> = ${n(a)} + ${k-1} · ${pn(df)} = ${n(a)}${sg((k-1)*df)} = <b>${n(an)}</b>.`]}}
+  if(d===2){const a=R(-5,15),df=RN(-4,6),k=R(10,25),an=a+(k-1)*df,S=(a+an)*k/2;return {q:`Calcula la suma de los ${k} primeros términos de la progresión aritmética ${[0,1,2].map(i=>n(a+i*df)).join(', ')}, …`,a:num(S),st:[`d = ${n(df)}. Último término: a<sub>${k}</sub> = ${n(a)} + ${k-1} · ${pn(df)} = ${n(an)}.`,`Suma: S<sub>n</sub> = ${fq('(a<sub>1</sub> + a<sub>n</sub>) · n','2')} = ${fq(`(${n(a)} + ${pn(an)}) · ${k}`,'2')} = ${fq(n((a+an)*k),2)} = <b>${n(S)}</b>.`]}}
+  if(d===3){const a=R(1,5),r=P([2,3,-2,-3]),k=Math.abs(r)===2?R(5,9):R(4,7),an=a*r**(k-1);return {q:`En la progresión geométrica ${[0,1,2,3].map(i=>n(a*r**i)).join(', ')}, … ¿cuál es el término a<sub>${k}</sub>?`,a:num(an),st:[`Razón: cada término se multiplica por r = ${n(r)}.`,`Término general: a<sub>n</sub> = a<sub>1</sub> · r<sup>n${M}1</sup>.`,`a<sub>${k}</sub> = ${a} · ${pn(r)}${sup(k-1)} = ${a} · ${pn(r**(k-1))} = <b>${n(an)}</b>.`]}}
+  if(R(0,1)){const a=R(1,4),r=P([2,3]),k=R(4,7),S=a*(r**k-1)/(r-1);return {q:`Calcula la suma de los ${k} primeros términos de la progresión geométrica ${[0,1,2].map(i=>n(a*r**i)).join(', ')}, …`,a:num(S),st:[`Razón r = ${r}. Fórmula: S<sub>n</sub> = ${fq('a<sub>1</sub> · (r<sup>n</sup> '+M+' 1)','r '+M+' 1')}.`,`S<sub>${k}</sub> = ${fq(`${a} · (${r}${sup(k)} ${M} 1)`,`${r} ${M} 1`)} = ${fq(`${a} · ${r**k-1}`,r-1)} = <b>${n(S)}</b>.`]}}
+  const a=R(-10,10),df=RN(-5,6),m=R(2,6),k=m+R(3,8),p=R(15,30),am=a+(m-1)*df,ak=a+(k-1)*df,ap=a+(p-1)*df;
+  return {q:`En una progresión aritmética, a<sub>${m}</sub> = ${n(am)} y a<sub>${k}</sub> = ${n(ak)}. Calcula a<sub>${p}</sub>.`,a:num(ap),st:[`De a<sub>${m}</sub> a a<sub>${k}</sub> hay ${k-m} saltos de d: ${k-m} · d = ${n(ak)} ${M} ${pn(am)} = ${n(ak-am)} → d = ${n(df)}.`,`a<sub>1</sub> = a<sub>${m}</sub> ${M} ${m-1} · d = ${n(am)} ${M} ${pn((m-1)*df)} = ${n(a)}.`,`a<sub>${p}</sub> = ${n(a)} + ${p-1} · ${pn(df)} = <b>${n(ap)}</b>.`]};
+});
+
+add('fun','Funciones lineales',['e2','e3','e4'],d=>{
+  if(d===1){const m=RN(-5,5),b=R(-10,10),x=R(-5,5),y=m*x+b;return {q:`Dada la función <span class="m">f(x) = ${tm(m,'x',true)}${tm(b,'')}</span>, calcula <span class="m">f(${n(x)})</span>.`,a:num(y),st:[`Sustituimos x por ${n(x)}: f(${n(x)}) = ${m} · ${pn(x)}${sg(b)}.`,`= ${n(m*x)}${sg(b)} = <b>${n(y)}</b>.`]}}
+  if(d===2){const x1=R(-6,6);let x2;do x2=R(-6,6);while(x2===x1);const y1=R(-9,9),y2=R(-9,9),m=Fr(y2-y1,x2-x1);return {q:`Calcula la pendiente de la recta que pasa por A(${n(x1)}, ${n(y1)}) y B(${n(x2)}, ${n(y2)}).`,a:numF(m),st:[`Pendiente = ${fq('y<sub>2</sub> '+M+' y<sub>1</sub>','x<sub>2</sub> '+M+' x<sub>1</sub>')} (lo que sube entre lo que avanza).`,`m = ${fq(`${n(y2)} ${M} ${pn(y1)}`,`${n(x2)} ${M} ${pn(x1)}`)} = ${fq(n(y2-y1),n(x2-x1))} = <b>${fh(m)}</b>.`]}}
+  if(d===3){const m=RN(-4,4),b=R(-8,8),x1=R(-5,5);let x2;do x2=R(-5,5);while(x2===x1);const y1=m*x1+b,y2=m*x2+b;return {q:`Halla la ecuación <span class="m">y = mx + n</span> de la recta que pasa por A(${n(x1)}, ${n(y1)}) y B(${n(x2)}, ${n(y2)}). Escribe m y n.`,a:tup(['m','n'],[m,b]),st:[`Pendiente: m = ${fq(`${n(y2)} ${M} ${pn(y1)}`,`${n(x2)} ${M} ${pn(x1)}`)} = ${fq(n(y2-y1),n(x2-x1))} = ${n(m)}.`,`Sustituimos el punto A en y = ${n(m)}x + n: ${n(y1)} = ${n(m)} · ${pn(x1)} + n → n = ${n(y1)} ${M} ${pn(m*x1)} = ${n(b)}.`,`Recta: <b>y = ${tm(m,'x',true)}${tm(b,'')}</b>.`]}}
+  const x=R(-6,6),y=R(-6,6),m1=RN(-5,5);let m2;do m2=RN(-5,5);while(m2===m1);const b1=y-m1*x,b2=y-m2*x;
+  return {q:`Halla el punto de corte de las rectas <span class="m">y = ${tm(m1,'x',true)}${tm(b1,'')}</span> e <span class="m">y = ${tm(m2,'x',true)}${tm(b2,'')}</span>.`,a:tup(['x','y'],[x,y]),st:[`En el punto de corte las dos y son iguales: <span class="m">${tm(m1,'x',true)}${tm(b1,'')} = ${tm(m2,'x',true)}${tm(b2,'')}</span>.`,`<span class="m">${tm(m1-m2,'x',true)} = ${n(b2-b1)}</span> → x = ${n(x)}.`,`y = ${n(m1)} · ${pn(x)}${sg(b1)} = ${n(y)}. Punto de corte: <b>(${n(x)}, ${n(y)})</b>.`]};
+});
+
+add('est','Estadística',['e1','e2','e3','e4'],d=>{
+  const ctx=P([['Las notas de un alumno en cinco exámenes son','media de las notas'],['Los goles que marcó un equipo en cinco partidos fueron','media de goles'],['Las temperaturas máximas (°C) de cinco días fueron','temperatura media']]);
+  if(d===1){const v=Array.from({length:4},()=>R(2,20));const s=v.reduce((a,b)=>a+b,0);let l=R(2,20);while((s+l)%5)l++;v.push(l);const sum=s+l;
+    return {q:`${ctx[0]}: ${v.join(', ')}. Calcula la ${ctx[1]}.`,a:num(sum/5),st:[`La media es la suma de todos los datos dividida entre cuántos hay.`,`Suma: ${v.join(' + ')} = ${sum}.`,`Media: ${sum} : 5 = <b>${n(sum/5)}</b>.`]}}
+  if(d===2){const k=P([7,8]),v=Array.from({length:k},()=>R(1,30)),o=v.slice().sort((a,b)=>a-b),md=k%2?o[(k-1)/2]:(o[k/2-1]+o[k/2])/2;
+    return {q:`Calcula la mediana de estos datos: ${v.join(', ')}.`,a:num(md),st:[`Primero ordenamos de menor a mayor: ${o.join(', ')}.`,k%2?`Hay ${k} datos (impar): la mediana es el del centro, el 4.º: <b>${n(md)}</b>.`:`Hay ${k} datos (par): la mediana es la media de los dos centrales (${o[k/2-1]} y ${o[k/2]}): (${o[k/2-1]} + ${o[k/2]}) : 2 = <b>${n(md)}</b>.`]}}
+  if(d===3){const xs=[0,1,2,3,4],fs=xs.map(()=>R(1,9)),N=fs.reduce((a,b)=>a+b,0),S=xs.reduce((s,x,i)=>s+x*fs[i],0);
+    return {q:`Se preguntó en una clase cuántos hermanos tiene cada alumno:<div class="scroll"><table class="ft"><tr><th>Hermanos</th>${xs.map(x=>`<td>${x}</td>`).join('')}</tr><tr><th>Alumnos</th>${fs.map(x=>`<td>${x}</td>`).join('')}</tr></table></div>Calcula la media de hermanos por alumno. ${RD}`,a:rnd(S/N),st:[`Con una tabla de frecuencias: media = (suma de dato · frecuencia) : total de datos.`,`Suma: ${xs.map((x,i)=>`${x}·${fs[i]}`).join(' + ')} = ${S}. Total de alumnos: ${N}.`,`Media = ${S} : ${N} ≈ <b>${n(S/N)}</b> hermanos.`]}}
+  if(R(0,1)){const nm=P(NOM),v=Array.from({length:4},()=>R(4,9));let Mm,x;do{Mm=R(5,8);x=5*Mm-v.reduce((a,b)=>a+b,0)}while(x<0||x>10);
+    return {q:`${nm} ha sacado ${v.join(', ')} en cuatro exámenes. ¿Qué nota necesita en el quinto para que su media sea exactamente ${Mm}?`,a:num(x),st:[`Para tener media ${Mm} con 5 notas, la suma tiene que ser 5 · ${Mm} = ${5*Mm}.`,`Ya lleva ${v.join(' + ')} = ${v.reduce((a,b)=>a+b,0)}.`,`Le falta ${5*Mm} ${M} ${v.reduce((a,b)=>a+b,0)} = <b>${x}</b>.`]}}
+  const mu=R(7,15);let dv;do{dv=sh([R(-6,-1),R(1,6),R(-4,4),R(-3,3)]);dv.push(-dv.reduce((a,b)=>a+b,0))}while(Math.abs(dv[4])>6);const v=dv.map(x=>mu+x),va=dv.reduce((s,x)=>s+x*x,0)/5,sd=Math.sqrt(va);
+  return {q:`Calcula la desviación típica de estos datos: ${v.join(', ')}. ${RD}`,a:rnd(sd),st:[`Media: (${v.join(' + ')}) : 5 = ${mu}.`,`Restamos la media y elevamos al cuadrado: ${dv.map(x=>`${pn(x)}<sup>2</sup>`).join(' + ')} = ${dv.reduce((s,x)=>s+x*x,0)}.`,`Varianza = ${dv.reduce((s,x)=>s+x*x,0)} : 5 = ${n(va)}.`,`Desviación típica = ${sq(n(va))} ≈ <b>${n(sd)}</b>.`]};
+});
+
+add('prob','Probabilidad',['e2','e3','e4','b1','b2'],d=>{
+  if(d===1){if(R(0,1)){const r=R(1,9),a=R(1,9),v=R(1,9),Tt=r+a+v,c=P([['roja',r],['azul',a],['verde',v]]);
+      return {q:`En una bolsa hay ${r} bolas rojas, ${a} azules y ${v} verdes. Sacamos una al azar. ¿Cuál es la probabilidad de que sea ${c[0]}?`,a:numF([c[1],Tt]),st:[`Regla de Laplace: P = casos favorables : casos posibles.`,`Favorables: ${c[1]} bolas ${c[0]==='roja'?'rojas':c[0]==='azul'?'azules':'verdes'}. Posibles: ${r} + ${a} + ${v} = ${Tt}.`,`P = ${fraw(c[1],Tt)}${Fr(c[1],Tt)[1]!==Tt?` = ${fh([c[1],Tt])}`:''} → <b>${fh([c[1],Tt])}</b>.`]}}
+    const k=R(1,5);return {q:`Lanzamos un dado de seis caras. ¿Cuál es la probabilidad de sacar un número mayor que ${k}?`,a:numF([6-k,6]),st:[`Casos posibles: 6. Favorables (mayores que ${k}): ${Array.from({length:6-k},(_,i)=>k+1+i).join(', ')} → ${6-k}.`,`P = ${fraw(6-k,6)} = <b>${fh([6-k,6])}</b>.`]}}
+  if(d===2){if(R(0,1)){const s=R(2,12),ps=[];for(let i=1;i<=6;i++)if(s-i>=1&&s-i<=6)ps.push(`(${i},${s-i})`);
+      return {q:`Lanzamos dos dados y sumamos los puntos. ¿Cuál es la probabilidad de que la suma sea ${s}?`,a:numF([ps.length,36]),st:[`Con dos dados hay 6 · 6 = 36 resultados posibles.`,`Suman ${s}: ${ps.join(', ')} → ${ps.length} casos.`,`P = ${fraw(ps.length,36)} = <b>${fh([ps.length,36])}</b>.`]}}
+    const c=P([['un oro',10,'hay 10 oros'],['una figura (sota, caballo o rey)',12,'hay 3 figuras en cada uno de los 4 palos: 12'],['un as',4,'hay un as por palo: 4'],['un oro o un rey',13,'10 oros + 4 reyes, pero el rey de oros se ha contado dos veces: 10 + 4 − 1 = 13']]);
+    return {q:`Sacamos una carta de una baraja española de 40 cartas. ¿Cuál es la probabilidad de sacar ${c[0]}?`,a:numF([c[1],40]),st:[`Casos posibles: 40 cartas (4 palos de 10).`,`Favorables: ${c[2]}.`,`P = ${fraw(c[1],40)} = <b>${fh([c[1],40])}</b>.`]}}
+  if(d===3){const r=R(2,8),b=R(2,8),Tt=r+b,t=R(0,2);
+    if(t===0){const p=Fr(r*(r-1),Tt*(Tt-1));return {q:`Una urna tiene ${r} bolas rojas y ${b} negras. Sacamos dos bolas <b>sin devolver</b> la primera. ¿Probabilidad de que las dos sean rojas?`,a:numF(p),st:[`1.ª roja: ${fraw(r,Tt)}. Si sale roja, quedan ${r-1} rojas de ${Tt-1}: 2.ª roja: ${fraw(r-1,Tt-1)}.`,`Se multiplican: ${fraw(r,Tt)} · ${fraw(r-1,Tt-1)} = ${fraw(r*(r-1),Tt*(Tt-1))} = <b>${fh(p)}</b>.`]}}
+    if(t===1){const p=Fr(r*r,Tt*Tt);return {q:`Una urna tiene ${r} bolas rojas y ${b} negras. Sacamos una bola, la <b>devolvemos</b> y sacamos otra. ¿Probabilidad de que las dos sean rojas?`,a:numF(p),st:[`Al devolver la bola, la urna vuelve a estar igual: cada extracción es independiente.`,`${fraw(r,Tt)} · ${fraw(r,Tt)} = ${fraw(r*r,Tt*Tt)} = <b>${fh(p)}</b>.`]}}
+    const p=Fr(2*r*b,Tt*(Tt-1));return {q:`Una urna tiene ${r} bolas rojas y ${b} negras. Sacamos dos bolas sin devolución. ¿Probabilidad de sacar una de cada color?`,a:numF(p),st:[`Puede ocurrir de dos formas: roja y luego negra, o negra y luego roja.`,`Roja-negra: ${fraw(r,Tt)} · ${fraw(b,Tt-1)} = ${fraw(r*b,Tt*(Tt-1))}. Negra-roja: ${fraw(b,Tt)} · ${fraw(r,Tt-1)} = ${fraw(r*b,Tt*(Tt-1))}.`,`Sumamos: ${fraw(2*r*b,Tt*(Tt-1))} = <b>${fh(p)}</b>.`]}}
+  const t=R(0,2);
+  if(t===0){const k=R(3,6),p=Fr(2**k-1,2**k);return {q:`Lanzamos una moneda ${k} veces. ¿Cuál es la probabilidad de obtener <b>al menos una cara</b>?`,a:numF(p),st:[`Truco: es más fácil calcular lo contrario, «ninguna cara» (todo cruces).`,`P(todo cruces) = (${fq(1,2)})${sup(k)} = ${fq(1,2**k)}.`,`P(al menos una cara) = 1 ${M} ${fq(1,2**k)} = <b>${fh(p)}</b>.`]}}
+  if(t===1){const k=R(2,3),p=Fr(6**k-5**k,6**k);return {q:`Lanzamos un dado ${k} veces. ¿Cuál es la probabilidad de sacar <b>al menos un 6</b>?`,a:numF(p),st:[`Calculamos lo contrario: ningún 6. En cada lanzamiento P(no 6) = ${fq(5,6)}.`,`P(ningún 6) = (${fq(5,6)})${sup(k)} = ${fq(5**k,6**k)}.`,`P(al menos un 6) = 1 ${M} ${fq(5**k,6**k)} = <b>${fh(p)}</b>.`]}}
+  const a1=R(1,6),b1=R(1,6),a2=R(1,6),b2=R(1,6),p=fa(fm([1,2],[a1,a1+b1]),fm([1,2],[a2,a2+b2]));
+  return {q:`Hay dos urnas. La A tiene ${a1} bolas rojas y ${b1} negras; la B tiene ${a2} rojas y ${b2} negras. Lanzamos una moneda: si sale cara sacamos de A y si sale cruz, de B. ¿Probabilidad de sacar bola roja?`,a:numF(p),st:[`Probabilidad total: P(roja) = P(A) · P(roja en A) + P(B) · P(roja en B).`,`= ${fq(1,2)} · ${fraw(a1,a1+b1)} + ${fq(1,2)} · ${fraw(a2,a2+b2)} = ${fh(fm([1,2],[a1,a1+b1]))} + ${fh(fm([1,2],[a2,a2+b2]))}.`,`= <b>${fh(p)}</b>.`]};
+});
+
+add('trig','Trigonometría',['e4','b1'],d=>{
+  if(d===1){const h=R(5,20),al=P([20,25,30,35,40,50,55,60,70]);if(R(0,1)){const o=h*Math.sin(al*deg);return {q:`En un triángulo rectángulo la hipotenusa mide ${h} cm y uno de los ángulos agudos ${al}°. ¿Cuánto mide el cateto <b>opuesto</b> a ese ángulo (en cm)? ${RD}`,a:rnd(o),st:[`seno = cateto opuesto : hipotenusa, así que cateto opuesto = hipotenusa · sen α.`,`sen ${al}° ≈ ${n(Math.sin(al*deg),4)}.`,`${h} · ${n(Math.sin(al*deg),4)} ≈ <b>${n(o)} cm</b>.`]}}
+    const c=h*Math.cos(al*deg);return {q:`En un triángulo rectángulo la hipotenusa mide ${h} cm y uno de los ángulos agudos ${al}°. ¿Cuánto mide el cateto <b>contiguo</b> a ese ángulo (en cm)? ${RD}`,a:rnd(c),st:[`coseno = cateto contiguo : hipotenusa, así que cateto contiguo = hipotenusa · cos α.`,`cos ${al}° ≈ ${n(Math.cos(al*deg),4)}.`,`${h} · ${n(Math.cos(al*deg),4)} ≈ <b>${n(c)} cm</b>.`]}}
+  if(d===2){const a=R(2,15),b=R(2,15),al=Math.atan(a/b)/deg;return {q:`Los catetos de un triángulo rectángulo miden a = ${a} cm y b = ${b} cm. ¿Cuánto mide el ángulo opuesto al cateto a (en grados)? ${RD}`,a:rnd(al),st:[`tangente = cateto opuesto : cateto contiguo = ${a} : ${b} = ${n(a/b,4)}.`,`α = arctg(${n(a/b,4)}). En la calculadora: tecla tan⁻¹ (en modo grados, DEG).`,`α ≈ <b>${n(al)}°</b>.`]}}
+  if(d===3){const D=R(10,60),al=P([25,30,35,40,45,50,55,60]),h=D*Math.tan(al*deg);return {q:`Desde un punto situado a ${D} m de la base de un edificio, vemos su parte más alta con un ángulo de elevación de ${al}°. ¿Cuánto mide el edificio (en m)? ${RD}`,a:rnd(h),st:[`Se forma un triángulo rectángulo: la altura es el cateto opuesto al ángulo y la distancia, el contiguo.`,`tg ${al}° = altura : ${D} → altura = ${D} · tg ${al}°.`,`tg ${al}° ≈ ${n(Math.tan(al*deg),4)} → altura ≈ <b>${n(h)} m</b>.`]}}
+  if(R(0,1)){const a=R(4,15),b=R(4,15),Cg=P([30,45,60,75,100,120]),c=Math.sqrt(a*a+b*b-2*a*b*Math.cos(Cg*deg));return {q:`En un triángulo, dos lados miden a = ${a} cm y b = ${b} cm, y el ángulo que forman es C = ${Cg}°. ¿Cuánto mide el tercer lado c (en cm)? ${RD}`,a:rnd(c),st:[`<b>Teorema del coseno</b>: c² = a² + b² ${M} 2·a·b·cos C.`,`c² = ${a*a} + ${b*b} ${M} 2 · ${a} · ${b} · cos ${Cg}° = ${a*a+b*b} ${M} ${2*a*b} · ${n(Math.cos(Cg*deg),4)} ≈ ${n(c*c)}.`,`c ≈ ${sq(n(c*c))} ≈ <b>${n(c)} cm</b>.`]}}
+  const A=P([30,40,45,50,60]),B=P([35,55,65,70,80]),a=R(5,20),b=a*Math.sin(B*deg)/Math.sin(A*deg);
+  return {q:`En un triángulo, A = ${A}°, B = ${B}° y el lado a (opuesto a A) mide ${a} cm. ¿Cuánto mide el lado b (en cm)? ${RD}`,a:rnd(b),st:[`<b>Teorema del seno</b>: ${fq('a','sen A')} = ${fq('b','sen B')}.`,`b = ${fq(`${a} · sen ${B}°`,`sen ${A}°`)} = ${fq(`${a} · ${n(Math.sin(B*deg),4)}`,n(Math.sin(A*deg),4))}.`,`b ≈ <b>${n(b)} cm</b>.`]};
+});
+
+const lg=b=>`log<sub>${b}</sub>`;
+add('log','Logaritmos y exponenciales',['e4','b1','b2'],d=>{
+  if(d===1){const b=P([2,3,5,10]),k=b===2?R(0,7):b===10?R(0,4):R(0,4),N=b**k;return {q:`Calcula: <span class="m">${lg(b)} ${N}</span>`,a:num(k),st:[`${lg(b)} ${N} es el número al que hay que elevar ${b} para obtener ${N}.`,`Como ${b}${sup(k)} = ${N}, el logaritmo vale <b>${k}</b>.`]}}
+  if(d===2){if(R(0,1)){const pr=P([[6,4,9,2],[6,2,3,1],[10,4,25,2],[10,20,5,2],[10,50,2,2],[12,9,16,2],[15,3,5,1],[10,2,500,3],[2,12,'1/3',2]]);const [b,x,y,k]=pr;
+      return {q:`Calcula sin calculadora: <span class="m">${lg(b)} ${x} + ${lg(b)} ${y}</span>`,a:num(k),st:[`Propiedad: la suma de logaritmos de la misma base es el logaritmo del producto: ${lg(b)} x + ${lg(b)} y = ${lg(b)} (x · y).`,`${x} · ${y} = ${b**k}, y ${lg(b)} ${b**k} = <b>${k}</b> porque ${b}${sup(k)} = ${b**k}.`]}}
+    const b=P([2,3,5]),k=R(2,5),m=P([3,6,7,11]),mm=m===b?7:m,x=mm*b**k;
+    return {q:`Calcula sin calculadora: <span class="m">${lg(b)} ${x} ${M} ${lg(b)} ${mm}</span>`,a:num(k),st:[`La resta de logaritmos de la misma base es el logaritmo del cociente: ${lg(b)} x ${M} ${lg(b)} y = ${lg(b)} (x : y).`,`${x} : ${mm} = ${b**k}, y ${lg(b)} ${b**k} = <b>${k}</b>.`]}}
+  if(d===3){const b=P([2,3,5]),x=R(-3,5),p=P([1,2,3]),q=R(-4,4),k=p*x+q;const N=k>=0?String(b**k):fq(1,b**(-k));
+    return {q:`Resuelve: <span class="m">${b}<sup>${tm(p,'x',true)}${tm(q,'')}</sup> = ${N}</span>`,a:num(x),st:[`Escribimos ${k>=0?b**k:'1/'+b**(-k)} como potencia de ${b}: ${b}${sup(k)}${k<0?' (exponente negativo = inverso)':''}.`,`Si las bases son iguales, los exponentes también: <span class="m">${tm(p,'x',true)}${tm(q,'')} = ${n(k)}</span>.`,`${tm(p,'x',true)} = ${n(k-q)} → x = <b>${n(x)}</b>.`]}}
+  const b=P([2,3]);let p,q;do{p=R(1,3);q=R(1,3)}while(p===q);const A=b**p,Bb=b**q,s=R(-3,3),t=R(-3,3),x=Fr(q*t-p*s,p-q);
+  return {q:`Resuelve: <span class="m">${A}<sup>${pl('x',s)}</sup> = ${Bb}<sup>${pl('x',t)}</sup></span>`,a:numF(x),st:[`Escribimos las dos bases como potencias de ${b}: ${A} = ${b}${sup(p)} y ${Bb} = ${b}${sup(q)}.`,`Queda ${b}<sup>${p}(${pl('x',s)})</sup> = ${b}<sup>${q}(${pl('x',t)})</sup>, así que ${p}(${pl('x',s)}) = ${q}(${pl('x',t)}).`,`${pl(p+'x',p*s)} = ${pl(q+'x',q*t)} → ${tm(p-q,'x',true)} = ${n(q*t-p*s)} → x = <b>${fh(x)}</b>.`]};
+});
+
+add('comb','Combinatoria',['e4','b1','b2'],d=>{
+  if(d===1){const k=R(4,8);return {q:`¿De cuántas formas distintas pueden sentarse ${k} amigos en ${k} butacas de una fila?`,a:num(fact(k)),st:[`Importa el orden y están todos: son <b>permutaciones</b>, P<sub>${k}</sub> = ${k}!`,`${k}! = ${Array.from({length:k},(_,i)=>k-i).join(' · ')} = <b>${fact(k)}</b>.`]}}
+  if(d===2){if(R(0,1)){const k=R(5,12),v=k*(k-1)*(k-2);return {q:`En una carrera participan ${k} corredores. ¿De cuántas formas se pueden repartir las medallas de oro, plata y bronce?`,a:num(v),st:[`Importa el orden (no es lo mismo oro que plata) y no se repite: <b>variaciones sin repetición</b> de ${k} elementos tomados de 3 en 3.`,`Oro: ${k} opciones, plata: ${k-1}, bronce: ${k-2}. ${k} · ${k-1} · ${k-2} = <b>${v}</b>.`]}}
+    const k=R(3,6);return {q:`¿Cuántas contraseñas de ${k} cifras (del 0 al 9) se pueden formar si las cifras se pueden repetir?`,a:num(10**k),st:[`Cada posición puede ser cualquiera de las 10 cifras: <b>variaciones con repetición</b>.`,`10${sup(k)} = <b>${10**k}</b>.`]}}
+  if(d===3){if(R(0,1)){const k=R(5,15);return {q:`En una reunión hay ${k} personas y cada una saluda a todas las demás con un apretón de manos. ¿Cuántos apretones hay en total?`,a:num(C(k,2)),st:[`Cada saludo es una pareja y no importa el orden (A con B es lo mismo que B con A): <b>combinaciones</b> de ${k} tomadas de 2 en 2.`,`C(${k}, 2) = ${fq(`${k} · ${k-1}`,'2')} = <b>${C(k,2)}</b>.`]}}
+    const N=R(6,15),k=R(2,4);return {q:`¿Cuántos equipos distintos de ${k} personas se pueden formar con ${N} alumnos?`,a:num(C(N,k)),st:[`No importa el orden dentro del equipo: <b>combinaciones</b> de ${N} tomadas de ${k} en ${k}.`,`C(${N}, ${k}) = ${fq(Array.from({length:k},(_,i)=>N-i).join(' · '),`${k}!`)} = ${fq(Array.from({length:k},(_,i)=>N-i).reduce((a,b)=>a*b,1),fact(k))} = <b>${C(N,k)}</b>.`]}}
+  const H=R(4,8),Mj=R(3,7),k=R(3,4);
+  if(R(0,1)){const j=R(1,Math.min(Mj,k-1)),v=C(Mj,j)*C(H,k-j);return {q:`En una clase hay ${H} chicos y ${Mj} chicas. ¿Cuántos comités de ${k} personas se pueden formar con exactamente ${j} chica${j>1?'s':''}?`,a:num(v),st:[`Elegimos por separado las chicas y los chicos, y multiplicamos.`,`Chicas: C(${Mj}, ${j}) = ${C(Mj,j)}. Chicos: C(${H}, ${k-j}) = ${C(H,k-j)}.`,`${C(Mj,j)} · ${C(H,k-j)} = <b>${v}</b>.`]}}
+  const v=C(H+Mj,k)-C(H,k);return {q:`En una clase hay ${H} chicos y ${Mj} chicas. ¿Cuántos comités de ${k} personas se pueden formar con <b>al menos una chica</b>?`,a:num(v),st:[`Calculamos todos los comités y quitamos los que no tienen ninguna chica.`,`Todos: C(${H+Mj}, ${k}) = ${C(H+Mj,k)}. Solo chicos: C(${H}, ${k}) = ${C(H,k)}.`,`${C(H+Mj,k)} ${M} ${C(H,k)} = <b>${v}</b>.`]};
+});
+
+const lim=a=>`lim<sub>x→${a}</sub>`;
+add('lim','Límites',['b1','b2'],d=>{
+  if(d===1){const c=[RN(-3,3),R(-5,5),R(-6,6)],a=R(-3,3),v=peval(c,a);return {q:`Calcula: <span class="m">${lim(n(a))} (${poly(c)})</span>`,a:num(v),st:[`Un polinomio es continuo: basta con sustituir x por ${n(a)}.`,`${subst(c,a)} = <b>${n(v)}</b>.`]}}
+  if(d===2){const a=RN(-6,6),b=R(-5,5),c=R(-5,5),e=RN(-6,6),f=R(-5,5),g=R(-5,5);
+    if(R(0,3)){const r=Fr(a,e);return {q:`Calcula: <span class="m">${lim('∞')} ${fq(poly([a,b,c]),poly([e,f,g]))}</span>`,a:numF(r),st:[`Cuando x → ∞, mandan los términos de mayor grado. Los dos polinomios son de grado 2.`,`Si los grados son iguales, el límite es el cociente de los coeficientes principales: ${fq(n(a),n(e))}.`,`Resultado: <b>${fh(r)}</b>.`]}}
+    return {q:`Calcula: <span class="m">${lim('∞')} ${fq(poly([b||1,c]),poly([e,f,g]))}</span>`,a:num(0),st:[`El numerador es de grado 1 y el denominador de grado 2.`,`Si el denominador tiene mayor grado, crece mucho más rápido y el cociente tiende a 0.`,`Resultado: <b>0</b>.`]}}
+  if(d===3){const r1=R(-5,5);let r2;do r2=R(-5,5);while(r2===r1);return {q:`Calcula: <span class="m">${lim(n(r1))} ${fq(poly([1,-(r1+r2),r1*r2]),`x${sg(-r1)}`)}</span>`,a:num(r1-r2),st:[`Si sustituimos sale ${fq(0,0)}: indeterminación. Hay que factorizar.`,`El numerador se anula en x = ${n(r1)}, así que tiene el factor (x${sg(-r1)}): ${poly([1,-(r1+r2),r1*r2])} = (x${sg(-r1)})(x${sg(-r2)}).`,`Simplificamos: ${lim(n(r1))} (x${sg(-r2)}) = ${n(r1)}${sg(-r2)} = <b>${n(r1-r2)}</b>.`]}}
+  if(R(0,1)){const k=R(1,6),r=Fr(1,2*k);return {q:`Calcula: <span class="m">${lim(0)} ${fq(`${sq('x + '+k*k)} ${M} ${k}`,'x')}</span>`,a:numF(r),st:[`Al sustituir sale ${fq(0,0)}. Multiplicamos arriba y abajo por el conjugado: ${sq('x + '+k*k)} + ${k}.`,`Arriba queda (x + ${k*k}) ${M} ${k*k} = x. Entonces ${fq('x',`x · (${sq('x + '+k*k)} + ${k})`)} = ${fq(1,`${sq('x + '+k*k)} + ${k}`)}.`,`Sustituimos x = 0: ${fq(1,`${k} + ${k}`)} = <b>${fh(r)}</b>.`]}}
+  const k=R(1,6),a=k*k,r=Fr(1,2*k);return {q:`Calcula: <span class="m">${lim(a)} ${fq(`${sq('x')} ${M} ${k}`,`x ${M} ${a}`)}</span>`,a:numF(r),st:[`Sale ${fq(0,0)}. Escribimos x ${M} ${a} = (${sq('x')} ${M} ${k})(${sq('x')} + ${k}) (suma por diferencia).`,`Simplificamos: ${fq(1,`${sq('x')} + ${k}`)}.`,`Sustituimos x = ${a}: ${fq(1,`${k} + ${k}`)} = <b>${fh(r)}</b>.`]};
+});
+
+add('der','Derivadas',['b1','b2'],d=>{
+  if(d===1){const c=[RN(-3,3),R(-5,5),R(-6,6),R(-9,9)],x=R(-3,3),dc=[3*c[0],2*c[1],c[2]],v=peval(dc,x);return {q:`Si <span class="m">f(x) = ${poly(c)}</span>, calcula <span class="m">f′(${n(x)})</span>.`,a:num(v),st:[`Derivamos término a término: la derivada de x<sup>n</sup> es n·x<sup>n${M}1</sup> y la de un número es 0.`,`f′(x) = ${poly(dc)}.`,`f′(${n(x)}) = ${subst(dc,x)} = <b>${n(v)}</b>.`]}}
+  if(d===2){if(R(0,1)){const a=RN(-3,3),b=R(-4,4),k=R(2,4),x=R(-2,2),v=k*a*(a*x+b)**(k-1);return {q:`Si <span class="m">f(x) = (${tm(a,'x',true)}${tm(b,'')})${sup(k)}</span>, calcula <span class="m">f′(${n(x)})</span>.`,a:num(v),st:[`Regla de la cadena: la derivada de u<sup>n</sup> es n · u<sup>n${M}1</sup> · u′. Aquí u = ${tm(a,'x',true)}${tm(b,'')} y u′ = ${n(a)}.`,`f′(x) = ${k} · (${tm(a,'x',true)}${tm(b,'')})${sup(k-1)} · ${pn(a)}.`,`En x = ${n(x)}: u = ${n(a*x+b)}, así que f′(${n(x)}) = ${k} · ${pn(a*x+b)}${sup(k-1)} · ${pn(a)} = <b>${n(v)}</b>.`]}}
+    const a=R(-4,4),b=R(-5,5),x=R(-3,3),v=(x*x+b)+(x+a)*2*x;return {q:`Si <span class="m">f(x) = (${pl('x',a)})(${pl('x<sup>2</sup>',b)})</span>, calcula <span class="m">f′(${n(x)})</span>.`,a:num(v),st:[`Regla del producto: (u · v)′ = u′ · v + u · v′.`,`u = ${pl('x',a)}, u′ = 1; v = ${pl('x²',b)}, v′ = 2x. f′(x) = (${pl('x²',b)}) + (${pl('x',a)}) · 2x.`,`f′(${n(x)}) = ${n(x*x+b)} + ${pn(x+a)} · ${pn(2*x)} = <b>${n(v)}</b>.`]}}
+  if(d===3){let a,b,c,e,x;do{a=RN(-4,4);b=R(-5,5);c=RN(-3,3);e=R(-5,5);x=R(-3,3)}while(c*x+e===0||a*e-b*c===0);const den=(c*x+e)**2,r=Fr(a*e-b*c,den);
+    return {q:`Si <span class="m">f(x) = ${fq(poly([a,b]),poly([c,e]))}</span>, calcula <span class="m">f′(${n(x)})</span>.`,a:numF(r),st:[`Regla del cociente: (${fq('u','v')})′ = ${fq("u′·v "+M+" u·v′",'v²')}.`,`u′ = ${n(a)}, v′ = ${n(c)}: f′(x) = ${fq(`${pn(a)}(${poly([c,e])}) ${M} ${pn(c)}(${poly([a,b])})`,`(${poly([c,e])})²`)} = ${fq(n(a*e-b*c),`(${poly([c,e])})²`)}.`,`En x = ${n(x)}: ${fq(n(a*e-b*c),`${pn(c*x+e)}²`)} = ${eqB(fraw(a*e-b*c,den),fh(r))}.`]}}
+  const c=[RN(-3,3),R(-5,5),R(-6,6)],x0=R(-3,3),m=2*c[0]*x0+c[1],y0=peval(c,x0),b=y0-m*x0;
+  return {q:`Halla la recta tangente a <span class="m">f(x) = ${poly(c)}</span> en x = ${n(x0)}. Escríbela como y = mx + n.`,a:tup(['m','n'],[m,b]),st:[`La pendiente de la tangente es la derivada: f′(x) = ${poly([2*c[0],c[1]])}, m = f′(${n(x0)}) = ${n(m)}.`,`Punto de tangencia: f(${n(x0)}) = ${n(y0)}.`,`Ecuación: y ${M} ${pn(y0)} = ${n(m)}(x ${M} ${pn(x0)}) → y = ${tm(m,'x',true)}${tm(b,'')}. Así <b>m = ${n(m)}, n = ${n(b)}</b>.`]};
+});
+
+const intg=(a,b)=>`<span class="int">∫</span><span class="il"><span>${n(b)}</span><span>${n(a)}</span></span>`;
+add('int','Integrales',['b2'],d=>{
+  if(d===1){const c=RN(-4,6),e=R(-5,5),a=R(-2,2),b=a+R(1,4),r=Fr(c*(b*b-a*a)+2*e*(b-a),2);const F=x=>Fr(c*x*x+2*e*x,2);
+    return {q:`Calcula: <span class="m">${intg(a,b)} (${poly([c,e])}) dx</span>`,a:numF(r),st:[`Primitiva: F(x) = ${ftm([c,2],'x<sup>2</sup>',true)}${ftm([e,1],'x')}.`,`Regla de Barrow: F(${n(b)}) ${M} F(${n(a)}) = ${fh(F(b))} ${M} ${fhp(F(a))}.`,`= <b>${fh(r)}</b>.`]}}
+  if(d===2){const p=RN(-3,3),q=R(-4,4),s=R(-5,5),a=R(-2,1),b=a+R(1,3);const F=x=>Fr(2*p*x**3+3*q*x*x+6*s*x,6),r=fs_(F(b),F(a));
+    return {q:`Calcula: <span class="m">${intg(a,b)} (${poly([p,q,s])}) dx</span>`,a:numF(r),st:[`Primitiva (sumamos 1 al exponente y dividimos entre el nuevo exponente): F(x) = ${ftm([p,3],'x<sup>3</sup>',true)}${ftm([q,2],'x<sup>2</sup>')}${ftm([s,1],'x')}.`,`F(${n(b)}) = ${fh(F(b))}; F(${n(a)}) = ${fh(F(a))}.`,`Barrow: ${fh(F(b))} ${M} ${fhp(F(a))} = <b>${fh(r)}</b>.`]}}
+  if(d===3){const r1=R(-4,2),r2=r1+R(1,5),A=Fr((r2-r1)**3,6);return {q:`Calcula el área del recinto limitado por la parábola <span class="m">y = ${poly([-1,r1+r2,-r1*r2])}</span> y el eje X.`,a:numF(A),st:[`Cortes con el eje X: ${poly([-1,r1+r2,-r1*r2])} = 0 → x = ${n(r1)} y x = ${n(r2)}. Entre ellos la parábola está por encima del eje.`,`Área = ${intg(r1,r2)} (${poly([-1,r1+r2,-r1*r2])}) dx. Primitiva: F(x) = ${ftm([-1,3],'x<sup>3</sup>',true)}${ftm([r1+r2,2],'x<sup>2</sup>')}${ftm([-r1*r2,1],'x')}.`,`F(${n(r2)}) ${M} F(${n(r1)}) = <b>${fh(A)}</b> unidades cuadradas.`]}}
+  if(R(0,1)){const k=R(1,6),A=Fr(k**3,6);return {q:`Calcula el área encerrada entre la parábola <span class="m">y = x<sup>2</sup></span> y la recta <span class="m">y = ${tm(k,'x',true)}</span>.`,a:numF(A),st:[`Cortes: x² = ${k}x → x(x ${M} ${k}) = 0 → x = 0 y x = ${k}. Entre ellos la recta está por encima.`,`Área = ${intg(0,k)} (${tm(k,'x',true)} ${M} x²) dx = [${ftm([k,2],'x<sup>2</sup>',true)} ${M} ${fq('x³',3)}] de 0 a ${k}.`,`= ${fh([k**3,2])} ${M} ${fh([k**3,3])} = <b>${fh(A)}</b> unidades cuadradas.`]}}
+  const m=R(1,4),A=Fr(4*m**3,3);return {q:`Calcula el área encerrada entre la parábola <span class="m">y = x<sup>2</sup></span> y la recta <span class="m">y = ${m*m}</span>.`,a:numF(A),st:[`Cortes: x² = ${m*m} → x = ${M}${m} y x = ${m}. La recta está por encima.`,`Área = ${intg(-m,m)} (${m*m} ${M} x²) dx = [${m*m}x ${M} ${fq('x³',3)}] de ${M}${m} a ${m}.`,`= ${fh(fs_([m**3,1],[m**3,3]))} ${M} (${fh(fs_([-(m**3),1],[-(m**3),3]))}) = <b>${fh(A)}</b> unidades cuadradas.`]};
+});
+
+const det3=m=>m[0][0]*(m[1][1]*m[2][2]-m[1][2]*m[2][1])-m[0][1]*(m[1][0]*m[2][2]-m[1][2]*m[2][0])+m[0][2]*(m[1][0]*m[2][1]-m[1][1]*m[2][0]);
+add('mat','Matrices y determinantes',['b2'],d=>{
+  if(d===1){const a=R(-6,9),b=R(-6,9),c=R(-6,9),e=R(-6,9),v=a*e-b*c;return {q:`Calcula el determinante: <span class="m">|A|</span> con A = ${mx([[a,b],[c,e]])}`,a:num(v),st:[`Determinante 2×2: diagonal principal menos diagonal secundaria: a·d ${M} b·c.`,`${pn(a)} · ${pn(e)} ${M} ${pn(b)} · ${pn(c)} = ${n(a*e)} ${M} ${pn(b*c)} = <b>${n(v)}</b>.`]}}
+  if(d===2){const A=[[R(-3,5),R(-3,5)],[R(-3,5),R(-3,5)]],B=[[R(-3,5),R(-3,5)],[R(-3,5),R(-3,5)]];const Cm=[0,1].map(i=>[0,1].map(j=>A[i][0]*B[0][j]+A[i][1]*B[1][j]));
+    return {q:`Calcula el producto A · B, con A = ${mx(A)} y B = ${mx(B)}. Escribe los cuatro elementos del resultado.`,a:tup(['c₁₁','c₁₂','c₂₁','c₂₂'],Cm.flat()),st:[`Cada elemento c<sub>ij</sub> es la fila i de A por la columna j de B (se multiplican uno a uno y se suman).`,...[0,1].flatMap(i=>[0,1].map(j=>`c<sub>${i+1}${j+1}</sub> = ${pn(A[i][0])}·${pn(B[0][j])} + ${pn(A[i][1])}·${pn(B[1][j])} = <b>${n(Cm[i][j])}</b>`)),`Resultado: ${mx(Cm)}.`]}}
+  if(d===3){const m=[0,1,2].map(()=>[0,1,2].map(()=>R(-3,4))),v=det3(m);const p=[m[0][0]*m[1][1]*m[2][2],m[0][1]*m[1][2]*m[2][0],m[0][2]*m[1][0]*m[2][1]],q=[m[0][2]*m[1][1]*m[2][0],m[0][0]*m[1][2]*m[2][1],m[0][1]*m[1][0]*m[2][2]];
+    return {q:`Calcula el determinante de A = ${mx(m)}`,a:num(v),st:[`Regla de Sarrus: sumamos los productos de la diagonal principal y sus «paralelas», y restamos los de la diagonal secundaria y sus paralelas.`,`Positivos: ${p.map(pn).join(' + ')} = ${n(p[0]+p[1]+p[2])}.`,`Negativos: ${q.map(pn).join(' + ')} = ${n(q[0]+q[1]+q[2])}.`,`|A| = ${n(p[0]+p[1]+p[2])} ${M} ${pn(q[0]+q[1]+q[2])} = <b>${n(v)}</b>.`]}}
+  let m,al,be;do{m=[0,1,2].map(()=>[0,1,2].map(()=>R(-3,4)));m[0][0]=0;be=det3(m);al=m[1][1]*m[2][2]-m[1][2]*m[2][1]}while(al===0);const k=Fr(-be,al);
+  const show=m.map((r,i)=>r.map((x,j)=>i===0&&j===0?'k':n(x)));
+  return {q:`¿Para qué valor de k el determinante de esta matriz es 0? <span class="mx" style="grid-template-columns:repeat(3,auto)">${show.flat().map(x=>`<span>${x}</span>`).join('')}</span>`,a:numF(k),st:[`Desarrollamos por la primera fila. El término con k es k · (${pn(m[1][1])}·${pn(m[2][2])} ${M} ${pn(m[1][2])}·${pn(m[2][1])}) = ${n(al)}k.`,`El resto de términos (lo que vale el determinante con k = 0) suma ${n(be)}.`,`|A| = ${tm(al,'k',true)}${tm(be,'')} = 0 → k = <b>${fh(k)}</b>.`]};
+});
+
+add('vec','Vectores y geometría analítica',['e4','b1'],d=>{
+  if(d===1){const x1=R(-6,6),y1=R(-6,6);let dx,dy;if(R(0,1)){const t=P(TRI.slice(0,3));dx=t[0]*P([1,-1]);dy=t[1]*P([1,-1])}else{dx=RN(-7,7);dy=RN(-7,7)}const x2=x1+dx,y2=y1+dy,D=Math.sqrt(dx*dx+dy*dy);
+    return {q:`Calcula la distancia entre los puntos A(${n(x1)}, ${n(y1)}) y B(${n(x2)}, ${n(y2)}).${Number.isInteger(D)?'':' '+RD}`,a:Number.isInteger(D)?num(D):rnd(D),st:[`d(A, B) = ${sq('(x<sub>2</sub> '+M+' x<sub>1</sub>)² + (y<sub>2</sub> '+M+' y<sub>1</sub>)²')}.`,`= ${sq(`${pn(dx)}² + ${pn(dy)}²`)} = ${sq(`${dx*dx} + ${dy*dy}`)} = ${sq(dx*dx+dy*dy)}.`,`d ${Number.isInteger(D)?'=':'≈'} <b>${n(D)}</b>.`]}}
+  if(d===2){if(R(0,1)){const x1=R(-8,8),y1=R(-8,8),x2=R(-8,8),y2=R(-8,8),mxx=(x1+x2)/2,my=(y1+y2)/2;return {q:`Halla el punto medio del segmento de extremos A(${n(x1)}, ${n(y1)}) y B(${n(x2)}, ${n(y2)}).`,a:tup(['x','y'],[mxx,my]),st:[`Punto medio: la media de las coordenadas: (${fq('x<sub>1</sub> + x<sub>2</sub>',2)}, ${fq('y<sub>1</sub> + y<sub>2</sub>',2)}).`,`x = (${n(x1)} + ${pn(x2)}) : 2 = ${n(mxx)}; y = (${n(y1)} + ${pn(y2)}) : 2 = ${n(my)}.`,`M = <b>(${n(mxx)}, ${n(my)})</b>.`]}}
+    const a=RN(-9,9),b=RN(-9,9),m=Math.sqrt(a*a+b*b),ex=Number.isInteger(m);return {q:`Calcula el módulo del vector u = (${n(a)}, ${n(b)}).${ex?'':' '+RD}`,a:ex?num(m):rnd(m),st:[`|u| = ${sq('u<sub>1</sub>² + u<sub>2</sub>²')}.`,`= ${sq(`${pn(a)}² + ${pn(b)}²`)} = ${sq(a*a+b*b)} ${ex?'=':'≈'} <b>${n(m)}</b>.`]}}
+  if(d===3){if(R(0,1)){const a=R(-6,6),b=R(-6,6),c=R(-6,6),e=R(-6,6),v=a*c+b*e;return {q:`Calcula el producto escalar u · v, con u = (${n(a)}, ${n(b)}) y v = (${n(c)}, ${n(e)}).`,a:num(v),st:[`u · v = u<sub>1</sub>·v<sub>1</sub> + u<sub>2</sub>·v<sub>2</sub>.`,`${pn(a)}·${pn(c)} + ${pn(b)}·${pn(e)} = ${n(a*c)} + ${pn(b*e)} = <b>${n(v)}</b>.`]}}
+    const a=RN(-6,6),b=RN(-6,6),c=RN(-6,6),k=Fr(-a*b,c);return {q:`Halla k para que los vectores u = (${n(a)}, k) y v = (${n(b)}, ${n(c)}) sean perpendiculares.`,a:numF(k),st:[`Dos vectores son perpendiculares si su producto escalar es 0.`,`u · v = ${pn(a)}·${pn(b)} + k·${pn(c)} = ${n(a*b)}${tm(c,'k')} = 0.`,`${tm(c,'k',true)} = ${n(-a*b)} → k = <b>${fh(k)}</b>.`]}}
+  let a,b,c,e;do{a=R(-6,6);b=R(-6,6);c=R(-6,6);e=R(-6,6)}while((a===0&&b===0)||(c===0&&e===0)||a*e-b*c===0);const dt=a*c+b*e,mu=Math.sqrt(a*a+b*b),mv=Math.sqrt(c*c+e*e),ang=Math.acos(dt/(mu*mv))/deg;
+  return {q:`Calcula el ángulo que forman los vectores u = (${n(a)}, ${n(b)}) y v = (${n(c)}, ${n(e)}), en grados. ${RD}`,a:rnd(ang),st:[`cos α = ${fq('u · v','|u| · |v|')}.`,`u · v = ${n(dt)}; |u| = ${sq(a*a+b*b)} ≈ ${n(mu,4)}; |v| = ${sq(c*c+e*e)} ≈ ${n(mv,4)}.`,`cos α = ${n(dt)} : ${n(mu*mv,4)} ≈ ${n(dt/(mu*mv),4)} → α = arccos(${n(dt/(mu*mv),4)}) ≈ <b>${n(ang)}°</b>.`]};
+});
+
+/* ---------- temas añadidos ---------- */
+const rnd4=v=>({t:'num',v:Math.round(v*1e4)/1e4,tol:0.00011,s:n(v,4)});
+const RD4='Redondea el resultado a cuatro decimales.';
+const prec=x=>Number(x.toPrecision(12));
+
+add('dec','Números decimales',['e1','e2'],d=>{
+  if(d===1){let x=R(100,9999)/100,y=R(10,999)/10;const op=P(['+','-']);if(op==='-'&&x<y)[x,y]=[y,x];const r=r2(op==='+'?x+y:x-y);
+    return {q:`Calcula: <span class="m">${n(x)} ${op==='+'?'+':M} ${n(y)}</span>`,a:num(r),st:[`Colocamos los números con la <b>coma debajo de la coma</b> y completamos con ceros: ${x.toFixed(2).replace('.',',')} y ${y.toFixed(2).replace('.',',')}.`,`${op==='+'?'Sumamos':'Restamos'} como si fueran números enteros y bajamos la coma: <b>${n(r)}</b>.`]}}
+  if(d===2){let A,B;do A=R(11,99);while(A%10===0);do B=R(2,99);while(B%10===0);const r=r2(A*B/100);
+    return {q:`Calcula: <span class="m">${n(A/10)} · ${n(B/10)}</span>`,a:num(r),st:[`Multiplicamos sin fijarnos en las comas: ${A} · ${B} = ${A*B}.`,`Entre los dos factores hay 2 cifras decimales (una en cada uno), así que el resultado lleva 2: <b>${n(r)}</b>.`]}}
+  if(d===3){const B=R(2,9),q=R(11,99)/10,a=r2(q*B/10);
+    return {q:`Calcula: <span class="m">${n(a)} : ${n(B/10)}</span>`,a:num(q),st:[`Para dividir entre un decimal, quitamos la coma del divisor multiplicando los dos números por 10: ${n(a)} : ${n(B/10)} = ${n(a*10)} : ${B}.`,`Dividimos: ${n(a*10)} : ${B} = <b>${n(q)}</b>.`,`Comprobación: ${n(q)} · ${n(B/10)} = ${n(a)}. ✓`]}}
+  const i=R(0,4);
+  if(R(0,1)){let ab;do ab=R(1,98);while(ab%11===0);const ps=String(ab).padStart(2,'0'),N=i*100+ab,f=Fr(N-i,99);
+    return {q:`Escribe como fracción irreducible el decimal periódico <span class="m">${i},<span class="ov">${ps}</span></span> (el ${ps} se repite sin fin).`,a:{...numF(f),tol:1e-7},st:[`Llamamos x = ${i},${ps}${ps}${ps}… El periodo tiene 2 cifras, así que multiplicamos por 100: 100x = ${i}${ps},${ps}${ps}…`,`Restamos para eliminar la parte que se repite: 100x ${M} x = ${N} ${M} ${i} → 99x = ${N-i}.`,`x = ${eqB(fraw(N-i,99),fh(f))}.`]}}
+  let a,b;do{a=R(0,9);b=R(1,9)}while(a===b);const N=i*100+a*10+b,N2=i*10+a,f=Fr(N-N2,90);
+  return {q:`Escribe como fracción irreducible el decimal periódico mixto <span class="m">${i},${a}<span class="ov">${b}</span></span> (solo se repite el ${b}).`,a:{...numF(f),tol:1e-7},st:[`x = ${i},${a}${b}${b}${b}… Multiplicamos por 100 y por 10 para que las dos queden con la misma parte periódica: 100x = ${N},${b}${b}… y 10x = ${N2},${b}${b}…`,`Restamos: 100x ${M} 10x = ${N} ${M} ${N2} → 90x = ${N-N2}.`,`x = ${eqB(fraw(N-N2,90),fh(f))}.`]};
+});
+
+const PRE=['k','h','da','','d','c','m'];
+const BASES=[['m','metros'],['g','gramos'],['L','litros']];
+add('uni','Unidades de medida',['e1','e2'],d=>{
+  if(d<=2){const [b]=P(BASES);let i,j;do{i=R(0,6);j=R(0,6)}while(i===j||Math.abs(i-j)>(d===1?3:4));const e=j-i;
+    if(d===2&&R(0,2)===0&&b==='m'){const km=R(1,9),m=R(1,999);return {q:`Expresa en metros: <span class="m">${km} km ${m} m</span>`,a:num(km*1000+m),st:[`1 km = 1000 m, así que ${km} km = ${km*1000} m.`,`Sumamos: ${km*1000} + ${m} = <b>${km*1000+m} m</b>.`]}}
+    const v=d===1?R(2,950):R(11,9999)/10,r=prec(v*10**e),u1=PRE[i]+b,u2=PRE[j]+b;
+    return {q:`Expresa <span class="m">${n(v,3)} ${u1}</span> en <span class="m">${u2}</span>.`,a:num(r),st:[`Escalera de unidades: ${PRE.map(p=>p+b).join(' → ')}. Cada escalón hacia abajo multiplica por 10 y hacia arriba divide entre 10.`,`De ${u1} a ${u2} hay ${Math.abs(e)} ${Math.abs(e)>1?'escalones':'escalón'} ${e>0?'hacia abajo':'hacia arriba'}: ${e>0?'multiplicamos':'dividimos'} por ${10**Math.abs(e)}.`,`${n(v,3)} ${e>0?'·':':'} ${10**Math.abs(e)} = <b>${n(r,6)} ${u2}</b>.`]}}
+  if(d===3){if(R(0,2)===0){const v=R(5,95)/10,r=prec(v*10000);return {q:`Expresa <span class="m">${n(v)} ha</span> (hectáreas) en <span class="m">m²</span>.`,a:num(r),st:[`1 hectárea = 1 hm² = 10 000 m².`,`${n(v)} · 10 000 = <b>${n(r)} m²</b>.`]}}
+    const U=['km²','hm²','dam²','m²','dm²','cm²','mm²'];let i,j;do{i=R(1,6);j=R(1,6)}while(i===j||Math.abs(i-j)>2);const e=j-i,v=R(2,950)/(R(0,1)?1:10),r=prec(v*100**e);
+    return {q:`Expresa <span class="m">${n(v,3)} ${U[i]}</span> en <span class="m">${U[j]}</span>.`,a:num(r),st:[`En las unidades de superficie cada escalón vale <b>100</b> (no 10).`,`De ${U[i]} a ${U[j]} hay ${Math.abs(e)} ${Math.abs(e)>1?'escalones':'escalón'} ${e>0?'hacia abajo: multiplicamos':'hacia arriba: dividimos'} por ${100**Math.abs(e)}.`,`${n(v,3)} ${e>0?'·':':'} ${100**Math.abs(e)} = <b>${n(r,6)} ${U[j]}</b>.`]}}
+  const t=R(0,2);
+  if(t===0){const v=R(5,95)/10,r=prec(v*1000);return {q:`¿Cuántos litros caben en un depósito de <span class="m">${n(v)} m³</span>?`,a:num(r),st:[`1 dm³ = 1 litro, y 1 m³ = 1000 dm³.`,`${n(v)} m³ = ${n(v)} · 1000 = <b>${n(r)} litros</b>.`]}}
+  if(t===1){const k=R(1,8),v=18*k;return {q:`Un coche va a <span class="m">${v} km/h</span>. ¿A cuántos metros por segundo (m/s) va?`,a:num(5*k),st:[`1 km = 1000 m y 1 h = 3600 s, así que para pasar de km/h a m/s se divide entre 3,6.`,`${v} : 3,6 = <b>${5*k} m/s</b>.`]}}
+  const v=R(2,40);return {q:`Un corredor va a <span class="m">${v} m/s</span>. ¿A cuántos km/h va?`,a:num(prec(v*3.6)),st:[`De m/s a km/h se multiplica por 3,6 (3600 s en una hora y 1000 m en un km).`,`${v} · 3,6 = <b>${n(v*3.6)} km/h</b>.`]};
+});
+
+add('ang','Ángulos',['e1','e2'],d=>{
+  if(d===1){if(R(0,1)){const a=R(5,85);return {q:`¿Cuánto mide el ángulo <b>complementario</b> de uno de ${a}° (en grados)?`,a:num(90-a),st:[`Dos ángulos son complementarios si suman 90°.`,`90° ${M} ${a}° = <b>${90-a}°</b>.`]}}
+    const a=R(5,175);return {q:`¿Cuánto mide el ángulo <b>suplementario</b> de uno de ${a}° (en grados)?`,a:num(180-a),st:[`Dos ángulos son suplementarios si suman 180°.`,`180° ${M} ${a}° = <b>${180-a}°</b>.`]}}
+  if(d===2){if(R(0,1)){const a=R(20,100),b=R(20,160-a);return {q:`Dos ángulos de un triángulo miden ${a}° y ${b}°. ¿Cuánto mide el tercero (en grados)?`,a:num(180-a-b),st:[`Los tres ángulos de cualquier triángulo suman 180°.`,`180° ${M} ${a}° ${M} ${b}° = <b>${180-a-b}°</b>.`]}}
+    const a=R(10,80)*2;return {q:`En un triángulo isósceles, el ángulo desigual mide ${a}°. ¿Cuánto mide cada uno de los otros dos (en grados)?`,a:num((180-a)/2),st:[`Los ángulos suman 180° y los dos que quedan son iguales.`,`(180° ${M} ${a}°) : 2 = ${180-a} : 2 = <b>${(180-a)/2}°</b>.`]}}
+  if(d===3){const k=P([5,6,8,9,10,12]);if(R(0,1))return {q:`¿Cuánto suman los ángulos interiores de un polígono de ${k} lados (en grados)?`,a:num(180*(k-2)),st:[`Desde un vértice se puede dividir un polígono de n lados en n ${M} 2 triángulos.`,`Suma = 180° · (${k} ${M} 2) = 180° · ${k-2} = <b>${180*(k-2)}°</b>.`]};
+    return {q:`¿Cuánto mide cada ángulo interior de un polígono regular de ${k} lados (en grados)?`,a:num(180*(k-2)/k),st:[`Suma de los ángulos: 180° · (${k} ${M} 2) = ${180*(k-2)}°.`,`Al ser regular, todos son iguales: ${180*(k-2)} : ${k} = <b>${180*(k-2)/k}°</b>.`]}}
+  const g1=R(10,80),m1=R(10,59),g2=R(10,80),m2=R(10,59);
+  if(R(0,1)){const tm_=m1+m2,G=g1+g2+Math.floor(tm_/60),Mn=tm_%60;return {q:`Suma estos ángulos: <span class="m">${g1}° ${m1}′ + ${g2}° ${m2}′</span>. Da el resultado en grados y minutos.`,a:tup(['Grados','Minutos'],[G,Mn]),st:[`Sumamos por separado: grados ${g1} + ${g2} = ${g1+g2}°, minutos ${m1} + ${m2} = ${tm_}′.`,tm_>=60?`Como 60′ = 1°, ${tm_}′ = 1° ${Mn}′. Lo pasamos a los grados.`:`Los minutos no llegan a 60, así que no hay que pasar nada.`,`Resultado: <b>${G}° ${Mn}′</b>.`]}}
+  let A=[g1,m1],B=[g2,m2];if(A[0]*60+A[1]<B[0]*60+B[1])[A,B]=[B,A];if(A[0]===B[0])A[0]+=10;const tot=A[0]*60+A[1]-(B[0]*60+B[1]),G=Math.floor(tot/60),Mn=tot%60;
+  return {q:`Resta estos ángulos: <span class="m">${A[0]}° ${A[1]}′ ${M} ${B[0]}° ${B[1]}′</span>. Da el resultado en grados y minutos.`,a:tup(['Grados','Minutos'],[G,Mn]),st:[A[1]<B[1]?`No podemos restar ${A[1]}′ ${M} ${B[1]}′: pedimos 1° = 60′. Queda ${A[0]-1}° ${A[1]+60}′.`:`Los minutos se pueden restar directamente.`,`Minutos: ${A[1]<B[1]?A[1]+60:A[1]} ${M} ${B[1]} = ${Mn}′. Grados: ${A[1]<B[1]?A[0]-1:A[0]} ${M} ${B[0]} = ${G}°.`,`Resultado: <b>${G}° ${Mn}′</b>.`]};
+});
+
+const MULT={2:'doble',3:'triple',4:'cuádruple'};
+add('alg','Lenguaje algebraico',['e1','e2','e3'],d=>{
+  if(d===1){const x=RN(-5,5),y=RN(-5,5),a=RN(-5,5),b=RN(-5,5),c=R(-9,9),v=a*x+b*y+c;
+    return {q:`Calcula el valor de <span class="m">${tm(a,'x',true)}${tm(b,'y')}${tm(c,'')}</span> cuando x = ${n(x)} e y = ${n(y)}.`,a:num(v),st:[`Sustituimos cada letra por su valor (los negativos entre paréntesis): ${n(a)} · ${pn(x)} + ${pn(b)} · ${pn(y)}${c?' + '+pn(c):''}.`,`= ${n(a*x)} + ${pn(b*y)}${c?' + '+pn(c):''} = <b>${n(v)}</b>.`]}}
+  if(d===2){const xs=[RN(-6,6),RN(-6,6),RN(-6,6)],cs=[RN(-9,9),RN(-9,9)],X=xs[0]+xs[1]+xs[2],K=cs[0]+cs[1];
+    const e=`${tm(xs[0],'x',true)}${tm(cs[0],'')}${tm(xs[1],'x')}${tm(xs[2],'x')}${tm(cs[1],'')}`;
+    return {q:`Reduce los términos semejantes: <span class="m">${e}</span>`,a:mkch(poly([X,K]),[poly([X,-K]),poly([X-2*xs[1],K]),poly([X,K-2*cs[1]]),poly([-X,K]),poly([X+1,K]),poly([X,K+1])]),st:[`Juntamos por un lado los términos con x y por otro los números.`,`Con x: ${xs.map(pn).join(' + ')} = ${n(X)} → ${tm(X,'x',true)||'0'}.`,`Números: ${cs.map(pn).join(' + ')} = ${n(K)}.`,`Resultado: <b>${poly([X,K])}</b>.`]}}
+  if(d===3){const k=R(2,4),c=R(2,9),F=[
+      [`El ${MULT[k]} de un número menos ${c}`,`${k}x ${M} ${c}`,[`${k}(x ${M} ${c})`,`x${sup(k)} ${M} ${c}`,`${c} ${M} ${k}x`],`«El ${MULT[k]} de un número» es ${k}x; luego le restamos ${c}.`],
+      [`La mitad de un número más ${c}`,`${fq('x',2)} + ${c}`,[fq(`x + ${c}`,2),`2x + ${c}`,`${fq('x',2)} ${M} ${c}`],`«La mitad de un número» es x/2; luego le sumamos ${c}.`],
+      [`El cuadrado de un número más su doble`,`x² + 2x`,[`(x + 2x)²`,`2x² + x`,`x² + 2`],`«El cuadrado de un número» es x² y «su doble» es 2x.`],
+      [`Un número más su consecutivo`,`x + (x + 1)`,[`x + 1`,`x · (x + 1)`,`x + (x ${M} 1)`],`El consecutivo de x es el siguiente: x + 1.`],
+      [`El ${MULT[k]} de la suma de un número y ${c}`,`${k}(x + ${c})`,[`${k}x + ${c}`,`x + ${k} · ${c}`,`${k} + x + ${c}`],`Primero la suma (x + ${c}) y después se multiplica todo por ${k}: hace falta el paréntesis.`],
+      [`La diferencia entre el cuadrado de un número y ${c}`,`x² ${M} ${c}`,[`(x ${M} ${c})²`,`${c} ${M} x²`,`2x ${M} ${c}`],`«El cuadrado de un número» es x² y luego restamos ${c}.`]];const f=P(F);
+    return {q:`Llamando x al número, ¿qué expresión corresponde a: «${f[0]}»?`,a:mkch(f[1],f[2]),st:[f[3],`La expresión es <b>${f[1]}</b>.`]}}
+  const a=R(2,6),b=RN(-6,6),c=R(2,5),dd=R(1,4),e=RN(-6,6),X=a-c*dd,K=a*b+c*e;
+  return {q:`Quita paréntesis y simplifica: <span class="m">${a}(${pl('x',b)}) ${M} ${c}(${tm(dd,'x',true)}${tm(-e,'')})</span>`,a:mkch(poly([X,K]),[poly([X,a*b-c*e]),poly([a+c*dd,a*b+c*e]),poly([a-c*dd,b+c*e]),poly([X,-K])]),st:[`${a}(${pl('x',b)}) = ${poly([a,a*b])}.`,`${M}${c}(${tm(dd,'x',true)}${tm(-e,'')}) = ${poly([-c*dd,c*e])}. ¡El signo menos cambia el signo de los dos términos!`,`Juntamos: ${poly([a,a*b])}${tm(-c*dd,'x')}${tm(c*e,'')} = <b>${poly([X,K])}</b>.`]};
+});
+
+add('sem','Semejanza y escalas',['e2','e3'],d=>{
+  if(d===1){if(R(0,1)){const E=P([10000,25000,50000,100000,200000]),c=R(2,15),km=c*E/100000;return {q:`En un mapa a escala 1 : ${E}, dos pueblos están separados ${c} cm. ¿Cuál es la distancia real en kilómetros?`,a:num(km),st:[`Escala 1 : ${E} significa que 1 cm del mapa son ${E} cm reales.`,`${c} · ${E} = ${c*E} cm.`,`1 km = 100 000 cm, así que ${c*E} : 100 000 = <b>${n(km)} km</b>.`]}}
+    const E=P([50,100,200,250]),c=R(3,25)/2,m=c*E/100;return {q:`En un plano a escala 1 : ${E}, una habitación mide ${n(c)} cm de largo. ¿Cuánto mide en realidad (en metros)?`,a:num(m),st:[`Cada cm del plano son ${E} cm reales: ${n(c)} · ${E} = ${n(c*E)} cm.`,`En metros: ${n(c*E)} : 100 = <b>${n(m)} m</b>.`]}}
+  if(d===2){const a=R(2,9),b=R(2,12),k=R(2,5),c=a*k,x=b*k;return {q:`Dos triángulos son semejantes. Los lados del pequeño miden ${a} cm y ${b} cm. El lado del grande que corresponde al de ${a} cm mide ${c} cm. ¿Cuánto mide el lado del grande que corresponde al de ${b} cm?`,a:num(x),st:[`En figuras semejantes los lados son proporcionales. Razón de semejanza: ${c} : ${a} = ${k}.`,`Todos los lados del grande son ${k} veces los del pequeño: ${b} · ${k} = <b>${x} cm</b>.`]}}
+  if(d===3){const h=P([1,1.5,2]),f=P([0.5,0.75,1.25,1.5,2]),s=h*f,S=R(4,20),H=S/f;return {q:`A la misma hora, un palo de ${n(h)} m proyecta una sombra de ${n(s)} m y un árbol proyecta una sombra de ${S} m. ¿Cuánto mide el árbol (en m)? ${RD}`,a:num(r2(H),{tol:0.011}),st:[`Los rayos del sol forman triángulos semejantes: altura y sombra son proporcionales (teorema de Tales).`,`${fq('altura árbol',S)} = ${fq(n(h),n(s))} → altura = ${S} · ${n(h)} : ${n(s)}.`,`Altura = <b>${n(H)} m</b>.`]}}
+  const k=R(2,5);if(R(0,1)){const A=R(3,30);return {q:`Dos figuras son semejantes con razón ${k} (la grande es ${k} veces la pequeña). Si el área de la pequeña es ${A} cm², ¿cuál es el área de la grande (en cm²)?`,a:num(A*k*k),st:[`Si las longitudes se multiplican por k, las <b>áreas</b> se multiplican por k².`,`${k}² = ${k*k}; ${A} · ${k*k} = <b>${A*k*k} cm²</b>.`]}}
+  const V=R(2,20);return {q:`Dos cuerpos son semejantes con razón ${k}. Si el volumen del pequeño es ${V} cm³, ¿cuál es el volumen del grande (en cm³)?`,a:num(V*k**3),st:[`Si las longitudes se multiplican por k, los <b>volúmenes</b> se multiplican por k³.`,`${k}³ = ${k**3}; ${V} · ${k**3} = <b>${V*k**3} cm³</b>.`]};
+});
+
+const norm=(m,e)=>{while(m>=10){m/=10;e++}while(m<1){m*=10;e--}return [prec(m),e]};
+const sci=(m,e)=>`${n(m,4)} · 10${sup(e)}`;
+const grp=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,' ');
+add('cien','Notación científica',['e3','e4'],d=>{
+  if(d===1){const A=R(11,99),e=P([R(2,9),-R(1,7)]),dg=String(A).replace(/0$/,'');const m=A/10;
+    const s=e>=1?grp(dg+'0'.repeat(e+1-dg.length)):'0,'+'0'.repeat(-e-1)+dg;
+    return {q:`Escribe en notación científica (a · 10<sup>n</sup>, con 1 ≤ a &lt; 10): <span class="m">${s}</span>`,a:tup(['a','n'],[m,e]),st:[`Movemos la coma hasta dejar una sola cifra (distinta de 0) delante: a = ${n(m)}.`,`La coma se ha movido ${Math.abs(e)} lugares hacia la ${e>0?'izquierda → el exponente es positivo':'derecha → el exponente es negativo'}: n = ${n(e)}.`,`Resultado: <b>${sci(m,e)}</b>.`]}}
+  if(d===2){const A=R(11,99),B=R(11,99),e1=R(-8,8),e2=R(-8,8),[m,e]=norm(A*B/100,e1+e2);
+    return {q:`Calcula y da el resultado en notación científica: <span class="m">(${sci(A/10,e1)}) · (${sci(B/10,e2)})</span>. Escribe a y n.`,a:tup(['a','n'],[m,e]),st:[`Multiplicamos las partes decimales: ${n(A/10)} · ${n(B/10)} = ${n(A*B/100,4)}.`,`Sumamos los exponentes: ${n(e1)} + ${pn(e2)} = ${n(e1+e2)}.`,A*B>=1000?`Como ${n(A*B/100,4)} ≥ 10, movemos la coma un lugar y sumamos 1 al exponente: <b>${sci(m,e)}</b>.`:`Resultado: <b>${sci(m,e)}</b>.`]}}
+  if(d===3){const q=R(11,99)/10,B=R(11,99),er=R(-6,6),e2=R(-6,6),[md,ed]=norm(q*B/10,er+e2);const raw=md/(B/10),[m,e]=norm(raw,ed-e2);
+    return {q:`Calcula y da el resultado en notación científica: <span class="m">(${sci(md,ed)}) : (${sci(B/10,e2)})</span>. Escribe a y n.`,a:tup(['a','n'],[m,e]),st:[`Dividimos las partes decimales: ${n(md,4)} : ${n(B/10)} = ${n(raw,4)}.`,`Restamos los exponentes: ${n(ed)} ${M} ${pn(e2)} = ${n(ed-e2)}.`,raw<1?`Como ${n(raw,4)} &lt; 1, movemos la coma un lugar a la derecha y restamos 1 al exponente: <b>${sci(m,e)}</b>.`:`Resultado: <b>${sci(m,e)}</b>.`]}}
+  const A=R(11,99),B=R(11,99),e0=R(-5,8),[m,e]=norm((10*A+B)/100,e0);
+  return {q:`Calcula y da el resultado en notación científica: <span class="m">${sci(A/10,e0)} + ${sci(B/10,e0-1)}</span>. Escribe a y n.`,a:tup(['a','n'],[m,e]),st:[`Para sumar, los dos números deben tener el mismo exponente: ${sci(B/10,e0-1)} = ${sci(B/100,e0)}.`,`Sumamos las partes decimales: ${n(A/10)} + ${n(B/100)} = ${n((10*A+B)/100)}.`,`Resultado${(10*A+B)>=1000?' (ajustando la coma porque pasa de 10)':''}: <b>${sci(m,e)}</b>.`]};
+});
+
+const ineqS=(s,k)=>`x ${s} ${fh(k)}`;
+const FLIP={'<':'>','>':'<','≤':'≥','≥':'≤'};
+add('ineq','Inecuaciones',['e4','b1'],d=>{
+  if(d===1){const b=RN(-9,9),c=R(-10,10),s=P(['<','>','≤','≥']),k=[c-b,1];
+    return {q:`Resuelve: <span class="m">x${sg(b)} ${s} ${n(c)}</span>`,a:mkch(ineqS(s,k),[ineqS(FLIP[s],k),ineqS(s,[c+b,1]),ineqS(FLIP[s],[c+b,1])]),st:[`Se resuelve como una ecuación: pasamos el ${n(Math.abs(b))} al otro lado cambiado de signo.`,`x ${s} ${n(c)}${sg(-b)} → <b>x ${s} ${n(c-b)}</b>.`]}}
+  if(d===2){const x0=R(-6,6),a=RN(-6,6);let c;do c=RN(-6,6);while(c===a);const b=R(-9,9),e=(a-c)*x0+b,s=P(['<','>','≤','≥']),A=a-c,s2=A<0?FLIP[s]:s;
+    return {q:`Resuelve: <span class="m">${tm(a,'x',true)}${tm(b,'')} ${s} ${tm(c,'x',true)}${tm(e,'')}</span>`,a:mkch(ineqS(s2,[x0,1]),[ineqS(FLIP[s2],[x0,1]),ineqS(s2,[x0?-x0:2,1]),ineqS(FLIP[s2],[x0?-x0:2,1])]),st:[`Agrupamos: <span class="m">${tm(A,'x',true)} ${s} ${n(e-b)}</span>.`,A<0?`Dividimos entre ${n(A)}. ¡Ojo! Al dividir (o multiplicar) por un número <b>negativo</b>, el signo de la desigualdad se da la vuelta: ${s} pasa a ${s2}.`:`Dividimos entre ${n(A)}, que es positivo, así que el signo no cambia.`,`<b>x ${s2} ${n(x0)}</b>.`]}}
+  if(d===3){const a=R(2,6),b=R(-9,9),c=R(-10,20),less=R(0,1),strict=R(0,1),k=(c-b)/a,kf=Fr(c-b,a);let ans,s;
+    if(less){s=strict?'<':'≤';ans=strict?Math.ceil(k)-1:Math.floor(k)}else{s=strict?'>':'≥';ans=strict?Math.floor(k)+1:Math.ceil(k)}
+    return {q:`¿Cuál es el ${less?'mayor':'menor'} número entero que cumple <span class="m">${tm(a,'x',true)}${tm(b,'')} ${s} ${n(c)}</span>?`,a:num(ans),st:[`Resolvemos: ${a}x ${s} ${n(c-b)} → x ${s} ${fh(kf)}${kf[1]!==1?` (≈ ${n(k)})`:''}.`,`El ${less?'mayor':'menor'} entero que cumple x ${s} ${fh(kf)} es <b>${n(ans)}</b>${Number.isInteger(k)?(strict?` (el ${n(k)} no vale porque la desigualdad es estricta)`:` (el ${n(k)} sí vale porque hay igual)`):''}.`]}}
+  const r1=R(-6,3),r2=r1+R(1,6),s=P(['<','>','≤','≥']);const iv=[`(${n(r1)}, ${n(r2)})`,`[${n(r1)}, ${n(r2)}]`,`(${M}∞, ${n(r1)}) ∪ (${n(r2)}, +∞)`,`(${M}∞, ${n(r1)}] ∪ [${n(r2)}, +∞)`];const ci={'<':0,'≤':1,'>':2,'≥':3}[s];
+  return {q:`Resuelve: <span class="m">${poly([1,-(r1+r2),r1*r2])} ${s} 0</span>`,a:mkch(iv[ci],iv),st:[`Buscamos dónde se anula: x = ${n(r1)} y x = ${n(r2)} (puedes usar la fórmula de segundo grado).`,`Es una parábola que abre hacia arriba: es <b>negativa entre las raíces</b> y positiva fuera de ellas.`,`Queremos que sea ${s.includes('<')?'negativa':'positiva'}${s.length&&(s==='≤'||s==='≥')?' o cero (las raíces se incluyen, corchetes)':' (las raíces no se incluyen, paréntesis)'}: <b>${iv[ci]}</b>.`]};
+});
+
+const SQF=[2,3,5,6,7,10,11];
+add('rad','Radicales',['e4','b1'],d=>{
+  if(d===1){const m=P([2,3,5,6,7]),j=R(2,6),A=m,B=m*j*j;const sw=R(0,1);return {q:`Calcula: <span class="m">${sq(sw?B:A)} · ${sq(sw?A:B)}</span>`,a:num(m*j),st:[`Producto de raíces: ${sq('a')} · ${sq('b')} = ${sq('a · b')}.`,`${sq(`${A} · ${B}`)} = ${sq(A*B)} = <b>${m*j}</b> porque ${m*j}² = ${A*B}.`]}}
+  if(d===2){const m=P(SQF),k=R(2,9),N=k*k*m;return {q:`Extrae factores: escribe <span class="m">${sq(N)}</span> como <span class="m">a${sq('b')}</span> con b lo más pequeño posible.`,a:tup(['a','b'],[k,m]),st:[`Buscamos el mayor cuadrado que divide a ${N}: ${N} = ${k*k} · ${m}.`,`${sq(N)} = ${sq(k*k)} · ${sq(m)} = <b>${k}${sq(m)}</b>.`]}}
+  if(d===3){const m=P([2,3,5]);let k;do k=[R(1,6),R(1,6),R(1,6)];while(k[0]+k[1]-k[2]===0||new Set(k).size<3);const N=k.map(x=>x*x*m),a=k[0]+k[1]-k[2];
+    return {q:`Simplifica: <span class="m">${sq(N[0])} + ${sq(N[1])} ${M} ${sq(N[2])}</span>. Escríbelo como <span class="m">a${sq('b')}</span>.`,a:tup(['a','b'],[a,m]),st:[`Extraemos factores en cada raíz: ${N.map((x,i)=>`${sq(x)} = ${k[i]===1?'':k[i]}${sq(m)}`).join('; ')}.`,`Son radicales semejantes (todos con ${sq(m)}): se suman los números de delante: ${k[0]} + ${k[1]} ${M} ${k[2]} = ${a}.`,`Resultado: <b>${n(a)}${sq(m)}</b>.`]}}
+  const m=P([2,3,5,6,7]),k=R(1,12),f=Fr(k,m);return {q:`Racionaliza: <span class="m">${fq(k,sq(m))}</span>. Escríbelo como <span class="m">a${sq('b')}</span> (a puede ser una fracción).`,a:tup(['a','b'],[f[0]/f[1],m],[fh(f),String(m)]),st:[`Multiplicamos arriba y abajo por ${sq(m)} para quitar la raíz del denominador.`,`${fq(`${k} · ${sq(m)}`,`${sq(m)} · ${sq(m)}`)} = ${fq(`${k}${sq(m)}`,m)}.`,`= <b>${f[0]===1&&f[1]===1?'':fh(f)+' · '}${sq(m)}</b>.`]};
+});
+
+add('cuad','Funciones cuadráticas',['e3','e4','b1'],d=>{
+  if(d===1){const c=[RN(-3,3),R(-6,6),R(-9,9)],x=R(-4,4),v=peval(c,x);return {q:`Dada <span class="m">f(x) = ${poly(c)}</span>, calcula <span class="m">f(${n(x)})</span>.`,a:num(v),st:[`Sustituimos x por ${n(x)}: f(${n(x)}) = ${subst(c,x)}.`,`= <b>${n(v)}</b>.`]}}
+  if(d===2){const a=RN(-3,3),h=R(-4,4),k=R(-6,6),c=[a,-2*a*h,a*h*h+k];return {q:`Halla el vértice de la parábola <span class="m">y = ${poly(c)}</span>.`,a:tup(['x','y'],[h,k]),st:[`La x del vértice es x = ${fq(M+'b','2a')} = ${fq(n(-c[1]),n(2*a))} = ${n(h)}.`,`La y se obtiene sustituyendo: y = ${subst(c,h)} = ${n(k)}.`,`Vértice: <b>(${n(h)}, ${n(k)})</b>. ${a>0?'Como a > 0, la parábola abre hacia arriba y el vértice es un mínimo.':'Como a &lt; 0, abre hacia abajo y el vértice es un máximo.'}`]}}
+  if(d===3){const a=RN(-2,2),r1=R(-6,6);let r2;do r2=R(-6,6);while(r2===r1);const c=[a,-a*(r1+r2),a*r1*r2];return {q:`¿En qué puntos corta la parábola <span class="m">y = ${poly(c)}</span> al eje X? Escribe los valores de x.`,a:set(['x₁','x₂'],[r1,r2]),st:[`En el eje X, y = 0: resolvemos ${poly(c)} = 0.`,`Discriminante: ${pn(c[1])}² ${M} 4 · ${pn(a)} · ${pn(c[2])} = ${c[1]*c[1]-4*a*c[2]}; su raíz es ${Math.abs(a*(r1-r2))}.`,`x = ${fq(`${n(-c[1])} ± ${Math.abs(a*(r1-r2))}`,n(2*a))} → <b>x = ${n(r1)}</b> y <b>x = ${n(r2)}</b>.`]}}
+  if(R(0,1)){const k=R(1,5),b=10*k;return {q:`Lanzamos una pelota hacia arriba. Su altura (en m) a los t segundos es <span class="m">h(t) = ${M}5t² + ${b}t</span>. ¿Cuál es la altura máxima que alcanza (en m)?`,a:num(5*k*k),st:[`La altura máxima está en el vértice de la parábola: t = ${fq(M+'b','2a')} = ${fq(M+b,M+'10')} = ${k} s.`,`h(${k}) = ${M}5 · ${k*k} + ${b} · ${k} = ${M}${5*k*k} + ${b*k} = <b>${5*k*k} m</b>.`]}}
+  const Pm=R(3,15)*4,l=Pm/4;return {q:`De todos los rectángulos de perímetro ${Pm} cm, ¿cuál es el área máxima posible (en cm²)?`,a:num(l*l),st:[`Si un lado mide x, el otro mide ${Pm/2} ${M} x. Área: A(x) = x(${Pm/2} ${M} x) = ${M}x² + ${Pm/2}x.`,`Es una parábola hacia abajo; su vértice está en x = ${fq(Pm/2,2)} = ${l}. El otro lado también mide ${l}: es un cuadrado.`,`Área máxima: ${l} · ${l} = <b>${l*l} cm²</b>.`]};
+});
+
+const cs=(a,b)=>{if(!b)return n(a);const im=(Math.abs(b)===1?'':n(Math.abs(b)))+'i';return a?`${n(a)} ${b<0?M:'+'} ${im}`:`${b<0?M:''}${im}`};
+const CL=['Parte real','Parte imaginaria'];
+add('cplx','Números complejos',['b1'],d=>{
+  const a=R(-7,7),b=RN(-7,7),c=R(-7,7),e=RN(-7,7);
+  if(d===1){const op=P(['+','-']),re=op==='+'?a+c:a-c,im=op==='+'?b+e:b-e;return {q:`Calcula: <span class="m">(${cs(a,b)}) ${op==='+'?'+':M} (${cs(c,e)})</span>`,a:tup(CL,[re,im]),st:[`Se ${op==='+'?'suman':'restan'} por separado las partes reales y las imaginarias.`,`Real: ${n(a)} ${op==='+'?'+':M} ${pn(c)} = ${n(re)}. Imaginaria: ${n(b)} ${op==='+'?'+':M} ${pn(e)} = ${n(im)}.`,`Resultado: <b>${cs(re,im)}</b>.`]}}
+  if(d===2){const re=a*c-b*e,im=a*e+b*c;return {q:`Calcula: <span class="m">(${cs(a,b)}) · (${cs(c,e)})</span>`,a:tup(CL,[re,im]),st:[`Multiplicamos como polinomios y usamos que <b>i² = ${M}1</b>.`,`(${cs(a,b)})(${cs(c,e)}) = ${n(a*c)} + ${pn(a*e)}i + ${pn(b*c)}i + ${pn(b*e)}i².`,`= ${n(a*c)} ${M} ${pn(b*e)} + (${n(a*e)} + ${pn(b*c)})i = <b>${cs(re,im)}</b>.`]}}
+  if(d===3){if(R(0,1)){const t=P(TRI.slice(0,4)),k=R(1,2),x=t[0]*k*P([1,-1]),y=t[1]*k*P([1,-1]);return {q:`Calcula el módulo de <span class="m">z = ${cs(x,y)}</span>.`,a:num(t[2]*k),st:[`|z| = ${sq('a² + b²')}.`,`${sq(`${pn(x)}² + ${pn(y)}²`)} = ${sq(x*x+y*y)} = <b>${t[2]*k}</b>.`]}}
+    const N=R(5,99),r=N%4,res=['1','i',M+'1',M+'i'][r];return {q:`Calcula <span class="m">i${sup(N)}</span>.`,a:mkch(res,['1','i',M+'1',M+'i']),st:[`Las potencias de i se repiten cada 4: i¹ = i, i² = ${M}1, i³ = ${M}i, i⁴ = 1.`,`Dividimos ${N} entre 4: resto ${r}. Así i${sup(N)} = i${sup(r)} = <b>${res}</b>.`]}}
+  let cc=c,ee=e;if(!cc&&!ee)cc=1;const D=cc*cc+ee*ee,re=Fr(a*cc+b*ee,D),im=Fr(b*cc-a*ee,D);
+  return {q:`Calcula: <span class="m">${fq(cs(a,b),cs(cc,ee))}</span>`,a:tup(CL,[re[0]/re[1],im[0]/im[1]],[fh(re),fh(im)]),st:[`Multiplicamos arriba y abajo por el <b>conjugado</b> del denominador: ${cs(cc,-ee)}.`,`Denominador: (${cs(cc,ee)})(${cs(cc,-ee)}) = ${cc*cc} + ${ee*ee} = ${D}.`,`Numerador: (${cs(a,b)})(${cs(cc,-ee)}) = ${cs(a*cc+b*ee,b*cc-a*ee)}.`,`Resultado: ${fh(re)} + (${fh(im)})i → parte real <b>${fh(re)}</b>, parte imaginaria <b>${fh(im)}</b>.`]};
+});
+
+const eq3=(r,dv)=>{const t=[[r[0],'x'],[r[1],'y'],[r[2],'z']].filter(x=>x[0]);return `<span class="m">${t.map((x,i)=>tm(x[0],x[1],i===0)).join('')} = ${n(dv)}</span>`};
+const cram=(A,dv,sol)=>{const D=det3(A),rep=k=>A.map((r,i)=>r.map((x,j)=>j===k?dv[i]:x));const Ds=[0,1,2].map(k=>det3(rep(k)));
+  return [`Usamos la regla de Cramer. Determinante de los coeficientes: |A| = ${n(D)} (distinto de 0, así que hay una única solución).`,`Cambiando cada columna por los términos independientes: |A<sub>x</sub>| = ${n(Ds[0])}, |A<sub>y</sub>| = ${n(Ds[1])}, |A<sub>z</sub>| = ${n(Ds[2])}.`,`x = ${n(Ds[0])} : ${pn(D)} = <b>${n(sol[0])}</b>; y = ${n(Ds[1])} : ${pn(D)} = <b>${n(sol[1])}</b>; z = ${n(Ds[2])} : ${pn(D)} = <b>${n(sol[2])}</b>.`]};
+add('sis3','Sistemas de tres ecuaciones',['b1','b2'],d=>{
+  const s=[R(-5,5),R(-5,5),R(-5,5)];
+  if(d===1){const A=[[R(1,3),RN(-3,3),RN(-3,3)],[0,R(1,3),RN(-3,3)],[0,0,R(1,4)]],dv=A.map(r=>r[0]*s[0]+r[1]*s[1]+r[2]*s[2]);
+    return {q:`Resuelve el sistema (ya está escalonado):<br>${A.map((r,i)=>eq3(r,dv[i])).join('<br>')}`,a:tup(['x','y','z'],s),st:[`Empezamos por la última ecuación: ${A[2][2]}z = ${n(dv[2])} → z = ${n(s[2])}.`,`En la 2.ª: ${A[1][1]}y${tm(A[1][2],'')} · ${pn(s[2])} = ${n(dv[1])} → ${A[1][1]}y = ${n(dv[1]-A[1][2]*s[2])} → y = ${n(s[1])}.`,`En la 1.ª: ${tm(A[0][0],'x',true)}${tm(A[0][1],'')} · ${pn(s[1])}${tm(A[0][2],'')} · ${pn(s[2])} = ${n(dv[0])} → ${tm(A[0][0],'x',true)} = ${n(dv[0]-A[0][1]*s[1]-A[0][2]*s[2])} → x = ${n(s[0])}.`,`Solución: <b>x = ${n(s[0])}, y = ${n(s[1])}, z = ${n(s[2])}</b>.`]}}
+  if(d<=3){let A;do A=[0,1,2].map(()=>[0,1,2].map(()=>d===2?R(0,2):R(-3,3)));while(det3(A)===0||A.some(r=>r.every(x=>!x)));const dv=A.map(r=>r[0]*s[0]+r[1]*s[1]+r[2]*s[2]);
+    return {q:`Resuelve el sistema:<br>${A.map((r,i)=>eq3(r,dv[i])).join('<br>')}`,a:tup(['x','y','z'],s),st:cram(A,dv,s)}}
+  const pr=[R(1,4),R(1,4),R(1,4)];let Q;do Q=[0,1,2].map(()=>[R(1,3),R(1,3),R(1,3)]);while(det3(Q)===0||Q.some(r=>r.every(x=>!x)));const tot=Q.map(r=>r[0]*pr[0]+r[1]*pr[1]+r[2]*pr[2]),nm=sh(NOM).slice(0,3);
+  return {q:`En una frutería, ${nm.map((p,i)=>`${p} compra ${Q[i][0]} kg de manzanas, ${Q[i][1]} kg de peras y ${Q[i][2]} kg de naranjas y paga ${tot[i]} €`).join('; ')}. ¿Cuánto cuesta el kilo de cada fruta (en €)?`,a:tup(['Manzanas','Peras','Naranjas'],pr),st:[`Llamamos x, y, z al precio del kilo de manzanas, peras y naranjas. Cada compra da una ecuación: ${Q.map((r,i)=>eq3(r,tot[i])).join(', ')}.`,...cram(Q,tot,pr),`El kilo cuesta: manzanas <b>${pr[0]} €</b>, peras <b>${pr[1]} €</b>, naranjas <b>${pr[2]} €</b>.`]};
+});
+
+const QD=[[1,2,2,3],[2,3,6,7],[1,4,8,9],[4,4,7,9],[2,6,9,11],[6,6,7,11],[2,10,11,15]];
+const qv=()=>{const q=P(QD);const v=sh(q.slice(0,3)).map(x=>x*P([1,-1]));return [v,q[3]]};
+const v3=v=>`(${v.map(n).join(', ')})`;
+add('esp','Geometría en el espacio',['b2'],d=>{
+  if(d===1){const [v,N]=qv();return {q:`Calcula el módulo del vector u = ${v3(v)}.`,a:num(N),st:[`|u| = ${sq('u<sub>1</sub>² + u<sub>2</sub>² + u<sub>3</sub>²')}.`,`${sq(v.map(x=>pn(x)+'²').join(' + '))} = ${sq(N*N)} = <b>${N}</b>.`]}}
+  const u=[R(-5,5),R(-5,5),R(-5,5)],w=[R(-5,5),R(-5,5),R(-5,5)];
+  if(d===2){const dt=u[0]*w[0]+u[1]*w[1]+u[2]*w[2];return {q:`Calcula el producto escalar u · v, con u = ${v3(u)} y v = ${v3(w)}.`,a:num(dt),st:[`u · v = u<sub>1</sub>v<sub>1</sub> + u<sub>2</sub>v<sub>2</sub> + u<sub>3</sub>v<sub>3</sub>.`,`${u.map((x,i)=>`${pn(x)}·${pn(w[i])}`).join(' + ')} = <b>${n(dt)}</b>.${dt===0?' (Son perpendiculares.)':''}`]}}
+  if(d===3){const c=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];return {q:`Calcula el producto vectorial u × v, con u = ${v3(u)} y v = ${v3(w)}.`,a:tup(['1.ª','2.ª','3.ª'],c),st:[`u × v se calcula con el «determinante» de i, j, k y los dos vectores.`,`1.ª: ${pn(u[1])}·${pn(w[2])} ${M} ${pn(u[2])}·${pn(w[1])} = ${n(c[0])}. 2.ª: ${pn(u[2])}·${pn(w[0])} ${M} ${pn(u[0])}·${pn(w[2])} = ${n(c[1])}. 3.ª: ${pn(u[0])}·${pn(w[1])} ${M} ${pn(u[1])}·${pn(w[0])} = ${n(c[2])}.`,`u × v = <b>${v3(c)}</b>.`]}}
+  if(R(0,1)){const [nv,N]=qv(),D=R(-10,10),p=[R(-4,4),R(-4,4),R(-4,4)],val=nv[0]*p[0]+nv[1]*p[1]+nv[2]*p[2]+D,dist=Fr(Math.abs(val),N);
+    return {q:`Calcula la distancia del punto P${v3(p)} al plano <span class="m">${tm(nv[0],'x',true)}${tm(nv[1],'y')}${tm(nv[2],'z')}${tm(D,'')} = 0</span>.`,a:numF(dist),st:[`d(P, π) = ${fq('|A·x<sub>0</sub> + B·y<sub>0</sub> + C·z<sub>0</sub> + D|',sq('A² + B² + C²'))}.`,`Numerador: |${nv.map((x,i)=>`${pn(x)}·${pn(p[i])}`).join(' + ')} + ${pn(D)}| = |${n(val)}| = ${Math.abs(val)}. Denominador: ${sq(N*N)} = ${N}.`,`d = ${fraw(Math.abs(val),N)}${Fr(Math.abs(val),N)[1]!==N?` = ${fh(dist)}`:''} → <b>${fh(dist)}</b>.`]}}
+  const z=[R(-3,3),R(-3,3),R(-3,3)],m=[u,w,z],V=Math.abs(det3(m));return {q:`Calcula el volumen del paralelepípedo determinado por u = ${v3(u)}, v = ${v3(w)} y w = ${v3(z)}.`,a:num(V),st:[`El volumen es el valor absoluto del producto mixto [u, v, w], que es el determinante con los tres vectores como filas.`,`det = ${n(det3(m))} (regla de Sarrus).`,`Volumen = |${n(det3(m))}| = <b>${V}</b> unidades cúbicas.`]};
+});
+
+const BC=[[(P_,N)=>`Un jugador encesta el ${P_} % de sus tiros libres y lanza ${N} tiros.`,'canastas','encestar'],[(P_,N)=>`El ${P_} % de las semillas de una bolsa germinan. Plantamos ${N} semillas.`,'semillas que germinan','germinar'],[(P_,N)=>`El ${P_} % de los alumnos de un instituto va en bici. Elegimos ${N} alumnos al azar.`,'alumnos que van en bici','ir en bici']];
+add('binom','Distribución binomial',['b1','b2'],d=>{
+  const P_=P([10,20,25,30,40,50,60,70,80]),N=R(4,10),p=P_/100,q=1-p,c=P(BC),intro=c[0](P_,N)+` Sea X el número de ${c[1]}: X sigue una binomial B(${N}; ${n(p)}).`;
+  const pk=k=>C(N,k)*p**k*q**(N-k);
+  if(d===1)return {q:`${intro} ¿Qué número de ${c[1]} se espera de media?`,a:num(prec(N*p)),st:[`La media de una binomial B(n; p) es μ = n · p.`,`μ = ${N} · ${n(p)} = <b>${n(N*p)}</b>.`]};
+  if(d===2){const k=Math.max(0,Math.min(N,Math.round(N*p)+R(-1,1)));return {q:`${intro} ¿Cuál es la probabilidad de que X = ${k} (exactamente ${k} ${c[1]})? ${RD4}`,a:rnd4(pk(k)),st:[`P(X = k) = C(n, k) · p<sup>k</sup> · q<sup>n${M}k</sup>, con q = 1 ${M} p = ${n(q)}.`,`P(X = ${k}) = C(${N}, ${k}) · ${n(p)}${sup(k)} · ${n(q)}${sup(N-k)} = ${C(N,k)} · ${n(p**k,6)} · ${n(q**(N-k),6)}.`,`≈ <b>${n(pk(k),4)}</b>.`]}}
+  if(d===3){if(R(0,1))return {q:`${intro} ¿Cuál es la probabilidad de que haya al menos un caso (X ≥ 1)? ${RD4}`,a:rnd4(1-q**N),st:[`Lo contrario de «al menos uno» es «ninguno»: P(X ≥ 1) = 1 ${M} P(X = 0).`,`P(X = 0) = ${n(q)}${sup(N)} ≈ ${n(q**N,6)}.`,`1 ${M} ${n(q**N,6)} ≈ <b>${n(1-q**N,4)}</b>.`]};
+    return {q:`${intro} ¿Cuál es la probabilidad de que haya como mucho uno (X ≤ 1)? ${RD4}`,a:rnd4(pk(0)+pk(1)),st:[`P(X ≤ 1) = P(X = 0) + P(X = 1).`,`P(X = 0) = ${n(q)}${sup(N)} ≈ ${n(pk(0),6)}; P(X = 1) = ${N} · ${n(p)} · ${n(q)}${sup(N-1)} ≈ ${n(pk(1),6)}.`,`Suma ≈ <b>${n(pk(0)+pk(1),4)}</b>.`]}}
+  if(R(0,1)){const sd=Math.sqrt(N*p*q);return {q:`${intro} Calcula la desviación típica de X. ${RD}`,a:rnd(sd),st:[`En una binomial, σ = ${sq('n · p · q')}.`,`σ = ${sq(`${N} · ${n(p)} · ${n(q)}`)} = ${sq(n(N*p*q,4))} ≈ <b>${n(sd)}</b>.`]}}
+  const v=1-pk(0)-pk(1);return {q:`${intro} ¿Cuál es la probabilidad de que haya al menos dos (X ≥ 2)? ${RD4}`,a:rnd4(v),st:[`P(X ≥ 2) = 1 ${M} P(X = 0) ${M} P(X = 1).`,`P(X = 0) ≈ ${n(pk(0),6)}; P(X = 1) ≈ ${n(pk(1),6)}.`,`1 ${M} ${n(pk(0),6)} ${M} ${n(pk(1),6)} ≈ <b>${n(v,4)}</b>.`]};
+});
+
+add('opt','Optimización y monotonía',['b1','b2'],d=>{
+  if(d===1){const a=RN(-4,4),b=RN(-9,9),c=R(-9,9),x=Fr(-b,2*a);return {q:`¿En qué valor de x alcanza <span class="m">f(x) = ${poly([a,b,c])}</span> su ${a>0?'mínimo':'máximo'}?`,a:numF(x),st:[`En un máximo o un mínimo la derivada vale 0: f′(x) = ${poly([2*a,b])}.`,`${poly([2*a,b])} = 0 → x = ${eqB(fraw(-b,2*a),fh(x))}.`,`${a>0?'Como el coeficiente de x² es positivo, es un mínimo.':'Como el coeficiente de x² es negativo, es un máximo.'}`]}}
+  if(d===2){const p=R(-4,3),q=p+R(1,4),c=R(-9,9),co=[2,-3*(p+q),6*p*q,c],mx=R(0,1);return {q:`¿En qué valor de x tiene <span class="m">f(x) = ${poly(co)}</span> su <b>${mx?'máximo':'mínimo'} relativo</b>?`,a:num(mx?p:q),st:[`Derivamos: f′(x) = ${poly([6,-6*(p+q),6*p*q])} = 6(x${sg(-p)})(x${sg(-q)}).`,`f′ se anula en x = ${n(p)} y x = ${n(q)}. Antes de ${n(p)}, f′ > 0 (crece); entre ${n(p)} y ${n(q)}, f′ &lt; 0 (decrece); después de ${n(q)}, f′ > 0 (crece).`,`Crece y luego decrece → máximo en x = ${n(p)}; decrece y luego crece → mínimo en x = ${n(q)}. Respuesta: <b>x = ${n(mx?p:q)}</b>.`]}}
+  if(d===3){if(R(0,1)){const S=R(5,30)*2;return {q:`Dos números positivos suman ${S}. ¿Cuál es el mayor producto posible entre ellos?`,a:num((S/2)**2),st:[`Si uno es x, el otro es ${S} ${M} x. Producto: P(x) = x(${S} ${M} x) = ${S}x ${M} x².`,`P′(x) = ${S} ${M} 2x = 0 → x = ${S/2}. (P″ = ${M}2 &lt; 0: es un máximo.)`,`Los dos números valen ${S/2} y el producto es ${S/2} · ${S/2} = <b>${(S/2)**2}</b>.`]}}
+    const L=R(5,30)*4;return {q:`Con ${L} m de valla queremos cercar un terreno rectangular junto a un río (el lado del río no lleva valla). ¿Cuál es el área máxima que podemos cercar (en m²)?`,a:num(L*L/8),st:[`Lados perpendiculares al río: x; lado paralelo: ${L} ${M} 2x. Área: A(x) = x(${L} ${M} 2x) = ${L}x ${M} 2x².`,`A′(x) = ${L} ${M} 4x = 0 → x = ${L/4} m. El otro lado mide ${L} ${M} ${L/2} = ${L/2} m.`,`Área máxima: ${L/4} · ${L/2} = <b>${L*L/8} m²</b>.`]}}
+  const l=R(2,8)*6,x=l/6,V=x*(l-2*x)**2;
+  if(R(0,1))return {q:`De una chapa cuadrada de ${l} cm de lado se recorta un cuadrado igual en cada esquina para doblarla y hacer una caja sin tapa. ¿Cuánto debe medir el lado de cada cuadrado recortado para que el volumen sea máximo (en cm)?`,a:num(x),st:[`Si recortamos x, la base mide ${l} ${M} 2x y la altura x: V(x) = x(${l} ${M} 2x)².`,`V′(x) = (${l} ${M} 2x)² ${M} 4x(${l} ${M} 2x) = (${l} ${M} 2x)(${l} ${M} 6x).`,`V′ = 0 → x = ${l/2} (caja sin base, no vale) o x = ${l}/6 = <b>${x} cm</b>.`]};
+  return {q:`De una chapa cuadrada de ${l} cm de lado se recorta un cuadrado igual en cada esquina para hacer una caja sin tapa. ¿Cuál es el volumen máximo de la caja (en cm³)?`,a:num(V),st:[`V(x) = x(${l} ${M} 2x)², con x el lado recortado.`,`V′(x) = (${l} ${M} 2x)(${l} ${M} 6x) = 0 → x = ${x} cm (la otra solución, ${l/2}, deja la caja sin base).`,`V(${x}) = ${x} · ${l-2*x}² = <b>${V} cm³</b>.`]};
+});
+
+/* ---------- estado ---------- */
+const LV=[['e1','1º ESO'],['e2','2º ESO'],['e3','3º ESO'],['e4','4º ESO'],['b1','1º Bachillerato'],['b2','2º Bachillerato']];
+const LVN=Object.fromEntries(LV);
+const DF=['Mezclada','Fácil','Medio','Complicado','Experto'];
+const KEY='mates-ajustes-v1',SK='mates-total-v1';
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const cfg=Object.assign({lv:'e1',mode:'prac',diff:1,tp:null,cnt:10},store.get(KEY,{}));
+const tot=store.get(SK,{ok:0,n:0});
+const $=id=>document.getElementById(id);
+const tpsOf=lv=>T.filter(t=>t.lv.includes(lv));
+if(!cfg.tp||!cfg.tp.every(id=>tpsOf(cfg.lv).some(t=>t.id===id))||!cfg.tp.length)cfg.tp=tpsOf(cfg.lv).map(t=>t.id);
+const save=()=>store.set(KEY,cfg);
+const hstat=()=>{$('hstats').textContent=tot.n?`En este navegador llevas ${tot.ok} ${tot.ok===1?'acierto':'aciertos'} de ${tot.n} ${tot.n===1?'problema':'problemas'}.`:''};
+hstat();
+
+/* ---------- pantalla de inicio ---------- */
+const chip=(lab,on,attrs='')=>`<button class="chip" aria-pressed="${on}" ${attrs}>${lab}</button>`;
+function drawSetup(){
+  $('lvE').innerHTML=LV.slice(0,4).map(([id,nm])=>chip(nm,cfg.lv===id,`data-lv="${id}"`)).join('');
+  $('lvB').innerHTML=LV.slice(4).map(([id,nm])=>chip(nm,cfg.lv===id,`data-lv="${id}"`)).join('');
+  document.querySelectorAll('#modes .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===cfg.mode));
+  $('tps').innerHTML=tpsOf(cfg.lv).map(t=>chip(t.name,cfg.tp.includes(t.id),`data-tp="${t.id}"`)).join('');
+  $('dfs').innerHTML=[1,2,3,4,0].map(i=>chip(DF[i],cfg.diff===i,`data-df="${i}"`)).join('');
+  $('cntW').hidden=cfg.mode!=='quiz';
+  $('cnts').innerHTML=[5,10,15,20].map(c=>chip(c+' preguntas',cfg.cnt===c,`data-c="${c}"`)).join('');
+  $('go').textContent=cfg.mode==='quiz'?'Empezar el cuestionario':'Empezar a practicar';
+  $('gowarn').textContent='';
+}
+$('setup').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.lv){cfg.lv=b.dataset.lv;cfg.tp=tpsOf(cfg.lv).map(t=>t.id)}
+  else if(b.dataset.m)cfg.mode=b.dataset.m;
+  else if(b.dataset.tp){const i=cfg.tp.indexOf(b.dataset.tp);i<0?cfg.tp.push(b.dataset.tp):cfg.tp.splice(i,1)}
+  else if(b.dataset.df)cfg.diff=+b.dataset.df;
+  else if(b.dataset.c)cfg.cnt=+b.dataset.c;
+  else if(b.id==='allT')cfg.tp=tpsOf(cfg.lv).map(t=>t.id);
+  else if(b.id==='noT')cfg.tp=[];
+  else return;
+  save();drawSetup()});
+
+/* ---------- juego ---------- */
+let G=null;
+const show=id=>{['setup','play','result'].forEach(s=>$(s).hidden=s!==id);window.scrollTo(0,0)};
+const tById=id=>T.find(t=>t.id===id);
+function make(t,d,last){let p,i=0;do{p=t.gen(d);i++}while(last&&p.q===last&&i<10);return p}
+
+$('go').onclick=()=>{if(!cfg.tp.length){$('gowarn').textContent='Elige al menos un tema.';return}
+  if(cfg.mode==='prac'){G={kind:'prac',ok:0,n:0,streak:0,fTp:'all',hist:[]};drawSel();next()}
+  else{const order=[];const tp=sh(cfg.tp);for(let i=0;i<cfg.cnt;i++)order.push(tp[i%tp.length]);G={kind:'quiz',plan:sh(order).map(id=>({tp:id,d:cfg.diff||R(1,4),lv:cfg.lv})),i:-1,ok:0,hist:[]};next()}
+  show('play')};
+$('goTest').onclick=()=>{const plan=[];LV.forEach(([lv])=>{const ts=sh(tpsOf(lv));plan.push({tp:ts[0].id,d:1,lv},{tp:ts[1].id,d:2,lv})});G={kind:'test',plan,i:-1,ok:0,hist:[]};next();show('play')};
+$('back').onclick=()=>{drawSetup();show('setup')};
+
+function drawSel(){
+  $('sTp').innerHTML=`<option value="all">Mezclar los temas elegidos</option>`+tpsOf(cfg.lv).map(t=>`<option value="${t.id}">${t.name}</option>`).join('');
+  $('sTp').value=G.fTp;
+  $('sDf').innerHTML=[1,2,3,4,0].map(i=>`<option value="${i}">${DF[i]}</option>`).join('');$('sDf').value=String(cfg.diff);
+}
+$('sTp').onchange=()=>{G.fTp=$('sTp').value;next()};
+$('sDf').onchange=()=>{cfg.diff=+$('sDf').value;save();next()};
+
+function next(){
+  let t,d,lv=cfg.lv;
+  if(G.kind==='prac'){t=G.fTp==='all'?tById(P(cfg.tp)):tById(G.fTp);d=cfg.diff||R(1,4)}
+  else{G.i++;if(G.i>=G.plan.length)return finish();const it=G.plan[G.i];t=tById(it.tp);d=it.d;lv=it.lv}
+  const p=make(t,d,G.cur&&G.cur.p.q);
+  G.cur={p,t,d,lv,done:false,sel:null};
+  $('pracSel').hidden=G.kind!=='prac';
+  $('progW').hidden=G.kind==='prac';
+  if(G.kind!=='prac')$('prog').style.width=(G.i/G.plan.length*100)+'%';
+  drawScore();
+  $('tag').innerHTML=`<b>${t.name}</b> · ${DF[d]}${G.kind==='test'?` · ${LVN[lv]}`:''}${G.kind!=='prac'?` · Pregunta ${G.i+1} de ${G.plan.length}`:''}`;
+  $('q').innerHTML=p.q;
+  const a=p.a;
+  if(a.t==='num')$('ans').innerHTML=`<label>Respuesta <input id="in0" autocomplete="off" spellcheck="false" placeholder="Tu respuesta"></label>`;
+  else if(a.t==='ch')$('ans').innerHTML=`<div class="opts" role="radiogroup">${a.o.map((o,i)=>`<button class="opt" role="radio" aria-pressed="false" aria-checked="false" data-o="${i}"><span class="m">${o}</span></button>`).join('')}</div>`;
+  else $('ans').innerHTML=a.l.map((l,i)=>`<label>${l} = <input id="in${i}" autocomplete="off" spellcheck="false"></label>`).join('');
+  $('warn').textContent='';$('okTop').hidden=true;$('bad').hidden=true;$('sol').hidden=true;$('nextW').hidden=true;$('chkW').hidden=false;
+  $('next').textContent=G.kind==='prac'?'Siguiente problema →':(G.i+1>=G.plan.length?'Ver resultados →':'Siguiente pregunta →');
+  const f=$('in0');if(f)f.focus({preventScroll:true});
+}
+function drawScore(){
+  if(G.kind==='prac')$('score').innerHTML=G.n?`Aciertos <b>${G.ok}</b> de ${G.n} · Racha <b>${G.streak}</b>`:'Resuelve y pulsa «Comprobar solución»';
+  else $('score').innerHTML=`${G.kind==='test'?'Prueba de nivel':'Cuestionario'} · Aciertos <b>${G.ok}</b>`;
+}
+$('ans').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||G.cur.done)return;document.querySelectorAll('.opt').forEach(o=>{o.setAttribute('aria-pressed','false');o.setAttribute('aria-checked','false')});b.setAttribute('aria-pressed','true');b.setAttribute('aria-checked','true');G.cur.sel=+b.dataset.o});
+
+const parse=s=>{s=String(s).trim().replace(/[−–—]/g,'-').replace(/\s+/g,'').replace(/^[^=]*=/,'').replace(/,/g,'.').replace(/[^0-9.)]+$/,'');
+  if(/^[-+]?(\d+\.?\d*|\.\d+)\/[-+]?(\d+\.?\d*|\.\d+)$/.test(s)){const [a,b]=s.split('/');return +b===0?NaN:+a/+b}
+  if(/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s))return +s;return NaN};
+const near=(x,a,v)=>{const tol=a.tol!=null?a.tol:(Math.abs(v*100-Math.round(v*100))<1e-6?1e-6:0.006);return Math.abs(x-v)<=tol+1e-9};
+const ansText=a=>a.t==='num'?(a.s||n(a.v)):a.t==='ch'?a.o[a.i]:a.l.map((l,i)=>`${l} = ${a.s[i]}`).join(';  ');
+
+function check(skip){
+  const c=G.cur;if(c.done)return;const a=c.p.a;let ok=false,given='';
+  if(!skip){
+    if(a.t==='ch'){if(c.sel==null){$('warn').textContent='Elige una de las opciones.';return}ok=c.sel===a.i;given=a.o[c.sel]}
+    else{const k=a.t==='num'?1:a.l.length,vals=[];for(let i=0;i<k;i++){const raw=$('in'+i).value,x=parse(raw);if(raw.trim()===''||isNaN(x)){$('warn').textContent='Escribe un número en cada casilla (puedes usar fracciones como 3/4 y decimales con coma).';$('in'+i).focus();return}vals.push(x)}
+      given=a.t==='num'?$('in0').value:a.l.map((l,i)=>`${l} = ${$('in'+i).value}`).join(';  ');
+      if(a.t==='num')ok=[a.v,...(a.alt||[])].some(v=>near(vals[0],a,v));
+      else if(a.t==='tup')ok=a.v.every((v,i)=>near(vals[i],a,v));
+      else{const s1=vals.slice().sort((x,y)=>x-y),s2=a.v.slice().sort((x,y)=>x-y);ok=s2.every((v,i)=>near(s1[i],a,v))}}
+  }
+  c.done=true;$('warn').textContent='';$('chkW').hidden=true;
+  document.querySelectorAll('#ans input').forEach(i=>{i.disabled=true;i.classList.add(ok?'okk':'ko')});
+  if(a.t==='ch')document.querySelectorAll('.opt').forEach((o,i)=>{o.disabled=true;if(i===a.i)o.classList.add('okk');else if(i===c.sel)o.classList.add('ko')});
+  if(ok){$('okTop').hidden=false;$('okTop').innerHTML='¡Correcto!';}
+  else{$('bad').hidden=false;$('bad').innerHTML=`Incorrecto${skip?' (sin responder)':''}<small>Solución correcta: <span class="m">${ansText(a)}</span></small>`}
+  $('steps').innerHTML=c.p.st.map(s=>`<li>${s}</li>`).join('');$('sol').hidden=false;$('nextW').hidden=false;
+  G.hist.push({t:c.t.name,lv:c.lv,d:c.d,q:c.p.q,st:c.p.st,ans:ansText(a),given:skip?'(sin responder)':given,ok});
+  if(ok)G.ok++;
+  if(G.kind==='prac'){G.n++;G.streak=ok?G.streak+1:0}
+  tot.n++;if(ok)tot.ok++;store.set(SK,tot);hstat();
+  drawScore();
+  (ok?$('okTop'):$('bad')).scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+  $('next').focus({preventScroll:true});
+}
+$('chk').onclick=()=>check(false);
+$('skip').onclick=()=>check(true);
+$('next').onclick=()=>next();
+$('card').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.tagName==='INPUT'){e.preventDefault();if(!G.cur.done)check(false)}});
+
+/* ---------- resultados ---------- */
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rowsHtml=items=>`<div class="rows">${items.map(([lab,ok,tt])=>`<div class="row"><div class="t"><span>${lab}</span><b>${ok} de ${tt}</b></div><div class="tr"><i class="${ok/tt<.5?'lo':''}" style="width:${tt?Math.max(ok/tt*100,2):0}%"></i></div></div>`).join('')}</div>`;
+const review=()=>G.hist.map((h,i)=>`<details><summary><span class="${h.ok?'okt':'kot'}">${h.ok?'Correcto':'Incorrecto'}</span> ${i+1}. ${h.t} · ${DF[h.d]}</summary><div class="q" style="font-size:17px;margin:8px 0">${h.q}</div><p>Tu respuesta: <span class="m">${esc(h.given)}</span><br>Solución: <span class="m">${h.ans}</span></p><ol>${h.st.map(s=>`<li>${s}</li>`).join('')}</ol></details>`).join('');
+function finish(){
+  const N=G.hist.length,ok=G.ok,r=$('result');
+  if(G.kind==='quiz'){
+    const by={};G.hist.forEach(h=>{by[h.t]=by[h.t]||[0,0];by[h.t][1]++;if(h.ok)by[h.t][0]++});
+    const nota=Math.round(ok/N*100)/10;
+    const msg=nota>=9?'¡Excelente! Prueba con una dificultad más alta.':nota>=7?'¡Muy bien! Repasa los fallos de abajo.':nota>=5?'Aprobado. Mira las soluciones de los fallos y vuelve a intentarlo.':'Toca practicar un poco más. Usa el modo práctica con estos temas.';
+    r.innerHTML=`<div class="res"><div class="sheet"><p class="tag">Cuestionario · ${LVN[cfg.lv]} · ${DF[cfg.diff]}</p><div class="big">${ok}/${N}</div><p style="font-size:20px;margin:6px 0 4px">Nota: <b>${n(nota,1)}</b></p><p>${msg}</p><div class="btns"><button class="btn" id="again">Otro cuestionario igual</button><button class="btn ghost" id="toSet">Cambiar opciones</button></div></div>
+    <div class="sheet"><h2>Aciertos por tema</h2>${rowsHtml(Object.entries(by).map(([k,v])=>[k,v[0],v[1]]))}</div></div><div class="sheet" style="margin-top:22px"><h2>Repaso de las preguntas</h2>${review()}</div>`;
+    $('again').onclick=()=>$('go').click();
+  }else{
+    const per=LV.map(([id])=>G.hist.filter(h=>h.lv===id&&h.ok).length);let rec=-1;for(let i=0;i<6;i++){if(per[i]>=1)rec=i;else break}
+    let rl,rd;if(rec<0){rl=0;rd=1}else{rl=rec;rd=per[rec]===2?(rec===5?3:2):1}
+    r.innerHTML=`<div class="res"><div class="sheet"><p class="tag">Prueba de nivel terminada</p><div class="big">${ok}/${N}</div><div class="rec">Te recomendamos empezar en<br><b>${LVN[LV[rl][0]]} · ${DF[rd]}</b></div><p class="small">Subimos curso a curso mientras aciertes al menos una de sus dos preguntas; nos paramos en el primer curso en el que fallas las dos. Si te resulta fácil, sube la dificultad.</p><div class="btns"><button class="btn" id="useRec">Practicar con este nivel</button><button class="btn ghost" id="toSet">Elegir otra cosa</button></div></div>
+    <div class="sheet"><h2>Resultado por curso</h2>${rowsHtml(LV.map(([id,nm],i)=>[nm,per[i],2]))}</div></div><div class="sheet" style="margin-top:22px"><h2>Repaso de las preguntas</h2>${review()}</div>`;
+    $('useRec').onclick=()=>{cfg.lv=LV[rl][0];cfg.tp=tpsOf(cfg.lv).map(t=>t.id);cfg.diff=rd;cfg.mode='prac';save();G={kind:'prac',ok:0,n:0,streak:0,fTp:'all',hist:[]};drawSel();next();show('play')};
+  }
+  $('toSet').onclick=()=>{drawSetup();show('setup')};
+  show('result');
+}
+
+drawSetup();
+}
+</script>
+</body>
+</html>
