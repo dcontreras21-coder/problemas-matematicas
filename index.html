@@ -85,6 +85,22 @@ table.ft th{background:var(--chip);font-weight:500}
 .ans label{display:flex;align-items:center;gap:8px;font-weight:500}
 .ans input{font:inherit;font-size:18px;width:9em;min-height:46px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
 .ans input.wide{width:16em;max-width:100%}
+#pkW{margin-top:14px}
+.acot{position:relative;max-width:520px;margin:12px 0 4px}.acot svg{display:block;width:100%;height:auto}
+.acot .gl{stroke:var(--line);stroke-width:.7}.acot .pc{fill:color-mix(in srgb,var(--blue) 14%,transparent);stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
+.acot .hole{fill:var(--card);stroke:var(--ink);stroke-width:2.4}.acot .ax{stroke:var(--mute);stroke-width:1;stroke-dasharray:8 3 2 3}
+.acot .dl,.acot .el{stroke:var(--blue);stroke-width:1.3}.acot .el{stroke-width:.9}.acot .ar{fill:var(--blue)}
+.acot .vb{fill:var(--card);stroke:var(--blue);stroke-width:1}.acot .vt{fill:var(--ink);font:600 13px system-ui,sans-serif;text-anchor:middle}
+.acot .ci{position:absolute;transform:translate(-50%,-50%);width:4.4em;min-height:0;padding:3px 4px;font-size:15px;text-align:center;border-radius:7px;border:2px solid var(--blue);background:var(--card);color:var(--ink)}
+.acot .ci.okk{border-color:var(--green)}.acot .ci.ko{border-color:var(--red)}
+.vw{display:flex;flex-wrap:wrap;gap:18px;align-items:flex-start;margin-top:12px}.isow{flex:1 1 180px;max-width:280px;position:sticky;top:10px}.vw .gds{flex:0 0 auto;flex-direction:column}.iso{width:100%;height:auto;display:block}
+.iso .ft{fill:#dbe7ff;stroke:#1b2a4a;stroke-width:1.3;stroke-linejoin:round}.iso .ff{fill:#93b6f3;stroke:#1b2a4a;stroke-width:1.3;stroke-linejoin:round}.iso .fl{fill:#5d87d6;stroke:#1b2a4a;stroke-width:1.3;stroke-linejoin:round}
+.iso .ia{stroke:var(--red);stroke-width:2}.iso .iah{fill:var(--red)}.iso .it{fill:var(--red);font:700 15px system-ui,sans-serif;text-anchor:middle}
+.gds{display:flex;flex-wrap:wrap;gap:16px}.gd{display:flex;flex-direction:column;gap:6px;font-size:15px}
+.gg{display:grid;gap:0;border:2px solid var(--line);border-radius:6px;overflow:hidden;width:max-content;background:var(--card)}
+.gg .gc{width:30px;height:30px;padding:0;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;cursor:pointer}
+.gg .gc[aria-pressed="true"],.gg .gc.on{background:var(--blue)}.gg .gc:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
+.gg.st .gc{width:22px;height:22px;cursor:default}.gg.okk{border-color:var(--green)}.gg.ko{border-color:var(--red)}
 .cd{display:block;white-space:pre;font-family:ui-monospace,Consolas,monospace;font-size:16px;background:var(--chip);padding:10px 14px;border-radius:8px;margin-top:10px;overflow-x:auto;line-height:1.5}
 .ans input.okk{border-color:var(--green)}.ans input.ko{border-color:var(--red)}
 .opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;width:100%}
@@ -145,6 +161,7 @@ summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:8px}
       <button class="chip" data-m="prac" aria-pressed="true"><b>Practicar</b><span>Problemas sin fin, uno tras otro, a tu ritmo.</span></button>
       <button class="chip" data-m="quiz" aria-pressed="false"><b>Cuestionario</b><span>Un número fijo de preguntas y tu nota al final.</span></button>
     </div>
+    <div id="pkW" hidden><p class="grp">¿Qué quieres practicar?</p><div class="mode pk" id="pks"></div></div>
   </div>
   <div class="step"><p class="lab">4. ¿Qué temas quieres?</p>
     <div class="chips" id="tps"></div>
@@ -254,7 +271,7 @@ const add=(id,name,lv,gen)=>T.push({id,name,lv,gen,sub:SUB});
 const used={};
 const bank=(id,items)=>d=>{let pool=items.filter(x=>x[0]===d);if(pool.length<3)pool=items.filter(x=>Math.abs(x[0]-d)<=1);if(!pool.length)pool=items;
   used[id]=used[id]||[];let free=pool.filter(x=>!used[id].includes(x));if(!free.length){used[id]=used[id].filter(x=>!pool.includes(x));free=pool}
-  const it=P(free);used[id].push(it);return {q:it[1],a:mkch(it[2],it[3]),st:[it[4],`Respuesta correcta: <b>${it[2]}</b>.`]}};
+  const it=P(free);used[id].push(it);return {q:it[1],a:mkch(it[2],it[3]),st:[it[4],`Respuesta correcta: <b>${it[2]}</b>.`],kind:'eje'}};
 
 add('ent','Operaciones con enteros',['e1','e2'],d=>{
   if(d===1){const a=R(-20,20),b=RN(-15,15),c=RN(-15,15),r=a+b-c;
@@ -1046,6 +1063,86 @@ const MTL=[[1,'¿De qué material está hecha principalmente una mesa de pino?',
 [3,'¿Por qué se usan triángulos en las estructuras (grúas, puentes)?','Porque el triángulo es una figura que no se deforma',['Porque pesan menos que los cuadrados','Porque son más bonitos','Porque usan menos tornillos'],'Triangular una estructura la hace rígida.'],[3,'¿Qué es la dureza de un material?','La resistencia a ser rayado',['La facilidad para estirarse en hilos','La capacidad de volver a su forma','La resistencia a la corrosión'],'El diamante es el material más duro.'],[3,'¿Qué es la ductilidad?','La facilidad para estirarse en hilos',['La facilidad para hacer láminas','La resistencia a los golpes','La capacidad de conducir el calor'],'El cobre es muy dúctil: con él se hacen cables.'],[3,'¿Qué metal es ligero y se usa en latas y aviones?','Aluminio',['Plomo','Hierro','Oro'],'El aluminio tiene poca densidad y no se oxida fácilmente.'],[3,'¿Qué es la tenacidad?','La resistencia a romperse por golpes',['La resistencia a ser rayado','La facilidad para hacer láminas','La capacidad de flotar'],'Un material frágil, como el vidrio, es lo contrario de tenaz.'],
 [4,'¿Qué es el acero?','Una aleación de hierro con un poco de carbono',['Un metal puro','Una aleación de cobre y cinc','Un plástico duro'],'El latón es cobre con cinc; el bronce, cobre con estaño.'],[4,'¿Qué es un material termoestable?','Un plástico que no se puede volver a fundir y moldear',['Un plástico que se ablanda con el calor','Un metal resistente al calor','Una cerámica'],'Los termoplásticos sí se pueden volver a fundir y reciclar más fácilmente.'],[4,'¿Qué es un material compuesto?','La combinación de dos o más materiales con propiedades mejores',['Un metal puro','Un material reciclado','Un mineral'],'Ejemplos: fibra de carbono, hormigón armado.'],[4,'¿Qué significa que un material sea biodegradable?','Que los seres vivos lo descomponen de forma natural',['Que es reciclable','Que no se rompe','Que se disuelve en agua'],'El papel es biodegradable; la mayoría de plásticos no lo son.']];
 add('mtl','Materiales y estructuras',['e1','e2','e3'],bank('mtl',MTL));
+/* ---------- Tecnología: acotación ---------- */
+const CP=26,AM_=3;
+const acSvg=(W,H,poly,holes,dims,vals,unitTxt)=>{
+  const VW=(W+2*AM_)*CP,VH=(H+2*AM_)*CP,X=x=>(AM_+x)*CP,Y=y=>(AM_+y)*CP;let s='';
+  for(let i=0;i<=W+2*AM_;i++)s+=`<line class="gl" x1="${i*CP}" y1="0" x2="${i*CP}" y2="${VH}"/>`;
+  for(let j=0;j<=H+2*AM_;j++)s+=`<line class="gl" x1="0" y1="${j*CP}" x2="${VW}" y2="${j*CP}"/>`;
+  s+=`<polygon class="pc" points="${poly.map(([x,y])=>X(x)+','+Y(y)).join(' ')}"/>`;
+  holes.forEach(h=>{s+=`<circle class="hole" cx="${X(h.cx)}" cy="${Y(h.cy)}" r="${h.r*CP}"/><line class="ax" x1="${X(h.cx-h.r-.6)}" y1="${Y(h.cy)}" x2="${X(h.cx+h.r+.6)}" y2="${Y(h.cy)}"/><line class="ax" x1="${X(h.cx)}" y1="${Y(h.cy-h.r-.6)}" x2="${X(h.cx)}" y2="${Y(h.cy+h.r+.6)}"/>`});
+  const ar=(x,y,dx,dy)=>{const px=-dy,py=dx;return `<polygon class="ar" points="${x},${y} ${x+dx*8+px*3.2},${y+dy*8+py*3.2} ${x+dx*8-px*3.2},${y+dy*8-py*3.2}"/>`};
+  let inp='';
+  dims.forEach((m,i)=>{let mx,my;
+    if(m.t==='h'){const y=Y(m.y),x1=X(m.a),x2=X(m.b),e=Y(m.e),sg=m.y>m.e?1:-1;
+      s+=`<line class="el" x1="${x1}" y1="${e+sg*3}" x2="${x1}" y2="${y+sg*6}"/><line class="el" x1="${x2}" y1="${e+sg*3}" x2="${x2}" y2="${y+sg*6}"/><line class="dl" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>`+ar(x1,y,1,0)+ar(x2,y,-1,0);mx=(x1+x2)/2;my=y}
+    else if(m.t==='v'){const x=X(m.x),y1=Y(m.a),y2=Y(m.b),e=X(m.e),sg=m.x>m.e?1:-1;
+      s+=`<line class="el" x1="${e+sg*3}" y1="${y1}" x2="${x+sg*6}" y2="${y1}"/><line class="el" x1="${e+sg*3}" y1="${y2}" x2="${x+sg*6}" y2="${y2}"/><line class="dl" x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/>`+ar(x,y1,0,1)+ar(x,y2,0,-1);mx=x;my=(y1+y2)/2}
+    else{const h=m.h,c=Math.SQRT1_2,ax=X(h.cx-h.r*c),ay=Y(h.cy+h.r*c),bx=X(h.cx+h.r*c),by=Y(h.cy-h.r*c),ex=bx+1.5*CP,ey=by-1.5*CP;
+      s+=`<line class="dl" x1="${ax}" y1="${ay}" x2="${ex}" y2="${ey}"/>`+ar(ax,ay,c,-c)+ar(bx,by,-c,c);mx=ex+.9*CP;my=ey-.25*CP}
+    const lab=m.t==='d'?'Ø ':'';
+    if(vals)s+=`<rect class="vb" x="${mx-24}" y="${my-10}" width="48" height="20" rx="4"/><text class="vt" x="${mx}" y="${my+5}">${lab}${vals[i]}</text>`;
+    else inp+=`<input id="in${i}" class="ci" style="left:${mx/VW*100}%;top:${my/VH*100}%" inputmode="decimal" autocomplete="off" placeholder="${m.l}" aria-label="Cota ${m.l}${lab?' (diámetro)':''} en mm">`});
+  return `<div class="acot"${vals?' style="max-width:420px"':''}><svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Pieza para acotar">${s}</svg>${inp}</div>${unitTxt?`<p class="small">${unitTxt}</p>`:''}`};
+add('acot','Acotación de piezas',['e1','e2','e3','e4'],d=>{
+  let W,H,poly,holes=[],dims,u=10,esc='';
+  if(d===1){W=R(3,8);H=R(2,5);poly=[[0,0],[W,0],[W,H],[0,H]];dims=[{t:'h',a:0,b:W,y:H+1.5,e:H,v:W,n:'ancho total'},{t:'v',a:0,b:H,x:W+1.5,e:W,v:H,n:'alto total'}]}
+  else if(d===2){W=R(5,8);H=R(4,6);const cw=R(2,W-2),ch=R(1,H-2);poly=[[0,0],[W-cw,0],[W-cw,ch],[W,ch],[W,H],[0,H]];
+    dims=[{t:'h',a:0,b:W,y:H+1.5,e:H,v:W,n:'ancho total'},{t:'v',a:0,b:H,x:-1.5,e:0,v:H,n:'alto total'},{t:'h',a:0,b:W-cw,y:-1.5,e:0,v:W-cw,n:'ancho de la parte alta'},{t:'v',a:ch,b:H,x:W+1.5,e:W,v:H-ch,n:'alto del escalón de la derecha'}]}
+  else if(d===3){u=5;W=R(6,9);H=R(5,7);const D=P([2,2,4]),r=D/2,cx=R(r+1,W-r-1),cy=R(r+1,H-r-1),h={cx,cy,r};holes=[h];poly=[[0,0],[W,0],[W,H],[0,H]];
+    dims=[{t:'h',a:0,b:cx,y:H+1.2,e:H,v:cx,n:'distancia del borde izquierdo al centro del agujero'},{t:'h',a:0,b:W,y:H+2.5,e:H,v:W,n:'ancho total'},{t:'v',a:0,b:H,x:-1.5,e:0,v:H,n:'alto total'},{t:'v',a:cy,b:H,x:W+1.5,e:W,v:H-cy,n:'altura del centro del agujero sobre la base'},{t:'d',h,v:D,n:'diámetro del agujero'}]}
+  else{u=10;esc='El dibujo está a escala 1:2 (lo dibujado mide la mitad que la pieza real). En el papel cada cuadro mide 5 mm.';W=R(6,8);H=R(5,7);const cw=R(2,W-4),ch=R(1,H-4),h={cx:R(2,W-cw-2>2?W-cw-2:2),cy:R(ch+2,H-2),r:1};holes=[h];
+    poly=[[0,0],[W-cw,0],[W-cw,ch],[W,ch],[W,H],[0,H]];
+    dims=[{t:'h',a:0,b:h.cx,y:H+1.2,e:H,v:h.cx,n:'distancia del borde izquierdo al centro del agujero'},{t:'h',a:0,b:W,y:H+2.5,e:H,v:W,n:'ancho total'},{t:'v',a:0,b:H,x:-1.5,e:0,v:H,n:'alto total'},{t:'v',a:ch,b:H,x:W+1.5,e:W,v:H-ch,n:'alto del escalón de la derecha'},{t:'d',h,v:2,n:'diámetro del agujero'}]}
+  const L='abcdefgh';dims.forEach((m,i)=>m.l=L[i]);const vals=dims.map(m=>m.v*u),cel=d===4?'5 mm en el papel = 10 mm reales':`${u} mm`;
+  const info=d===4?esc:`Cada cuadro de la cuadrícula mide ${u} mm.`;
+  return {q:`Acota la pieza: escribe en cada casilla la medida en milímetros (solo el número). ${info}${acSvg(W,H,poly,holes,dims,null,'')}`,
+    a:{t:'cota',l:dims.map(m=>m.l),v:vals,s:vals.map((v,i)=>(dims[i].t==='d'?'Ø ':'')+v+' mm')},kind:'eje',
+    st:[`Cuenta los cuadros que abarca cada cota${d===4?' y multiplica por 10 mm (5 mm del papel × 2 por la escala). Las cotas siempre indican la medida real de la pieza, no la del dibujo':`: cada cuadro son ${u} mm`}.`,
+      ...dims.map(m=>`<b>${m.l}</b> (${m.n}): ${m.v} cuadro${m.v===1?'':'s'} × ${u} mm = <b>${m.v*u} mm</b>${m.t==='d'?' (se escribe con el símbolo Ø)':''}.`),
+      `Así queda la pieza acotada:${acSvg(W,H,poly,holes,dims,vals,'')}`]};
+});
+
+/* ---------- Tecnología: vistas ---------- */
+const isoSvg=(Hm,X,Y)=>{const c=Math.cos(Math.PI/6),S=24,pr=(x,y,z)=>[(x-y)*c*S,(-(x+y)*.5-z)*S];
+  const cubes=[];for(let x=0;x<X;x++)for(let y=0;y<Y;y++)for(let z=0;z<Hm[x][y];z++)cubes.push([x,y,z]);
+  const has=(x,y,z)=>x>=0&&y>=0&&x<X&&y<Y&&z<Hm[x][y]&&z>=0;
+  cubes.sort((a,b)=>(b[0]+b[1])-(a[0]+a[1])||a[2]-b[2]);
+  const pts=[];let body='';const pg=(cl,arr)=>{arr.forEach(p=>pts.push(pr(...p)));return `<polygon class="${cl}" points="${arr.map(p=>pr(...p).map(v=>v.toFixed(1)).join(',')).join(' ')}"/>`};
+  cubes.forEach(([x,y,z])=>{if(!has(x,y,z+1))body+=pg('ft',[[x,y,z+1],[x+1,y,z+1],[x+1,y+1,z+1],[x,y+1,z+1]]);
+    if(!has(x,y-1,z))body+=pg('ff',[[x,y,z],[x+1,y,z],[x+1,y,z+1],[x,y,z+1]]);
+    if(!has(x-1,y,z))body+=pg('fl',[[x,y,z],[x,y+1,z],[x,y+1,z+1],[x,y,z+1]])});
+  const arrow=(p1,p2,t)=>{const a=pr(...p1),b=pr(...p2);pts.push(a,b);const dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L;
+    return `<line class="ia" x1="${a[0]}" y1="${a[1]}" x2="${b[0]-ux*6}" y2="${b[1]-uy*6}"/><polygon class="iah" points="${b[0]},${b[1]} ${b[0]-ux*10-uy*5},${b[1]-uy*10+ux*5} ${b[0]-ux*10+uy*5},${b[1]-uy*10-ux*5}"/><text class="it" x="${a[0]+(a[0]<b[0]?-4:4)-ux*8}" y="${a[1]-uy*8+5}">${t}</text>`};
+  const extra=arrow([X/2,-2.2,.3],[X/2,-.4,.3],'A')+arrow([-2.2,Y/2,.3],[-.4,Y/2,.3],'P');
+  const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]),x0=Math.min(...xs)-16,y0=Math.min(...ys)-10,w=Math.max(...xs)-x0+16,h=Math.max(...ys)-y0+10;
+  return `<svg class="iso" viewBox="${x0.toFixed(0)} ${y0.toFixed(0)} ${w.toFixed(0)} ${h.toFixed(0)}" role="img" aria-label="Pieza hecha con cubos en perspectiva">${body}${extra}</svg>`};
+const VW_={alzado:'Alzado',planta:'Planta',perfil:'Perfil izquierdo'};
+const views=(Hm,X,Y)=>{const Z=Math.max(...Hm.flat()),o={alzado:{w:X,h:Z,s:[]},planta:{w:X,h:Y,s:[]},perfil:{w:Y,h:Z,s:[]}};
+  for(let x=0;x<X;x++)for(let z=0;z<Z;z++)if(Hm[x].some(v=>v>z))o.alzado.s.push(`${x},${Z-1-z}`);
+  for(let x=0;x<X;x++)for(let y=0;y<Y;y++)if(Hm[x][y]>0)o.planta.s.push(`${x},${Y-1-y}`);
+  for(let y=0;y<Y;y++)for(let z=0;z<Z;z++)if(Hm.some(col=>col[y]>z))o.perfil.s.push(`${Y-1-y},${Z-1-z}`);return o};
+const gridHtml=(i,name,w,h,on)=>`<div class="gd"><b>${name}</b><div class="gg${on?' st':''}" ${on?'':`data-g="${i}" `}style="grid-template-columns:repeat(${w},1fr)">${Array.from({length:w*h},(_,k)=>{const c=k%w,r=Math.floor(k/w),f=on&&on.includes(`${c},${r}`);return on?`<span class="gc${f?' on':''}"></span>`:`<button type="button" class="gc" data-c="${c}" data-r="${r}" aria-pressed="false" aria-label="${name}: columna ${c+1}, fila ${r+1}"></button>`}).join('')}</div></div>`;
+const hidden=(Hm,X,Y)=>{const H=(a,b)=>a>=0&&b>=0&&a<X&&b<Y?Hm[a][b]:0;
+  for(let x=0;x<X;x++)for(let y=0;y<Y;y++){const h=Hm[x][y];let vis=false;
+    for(const fx of [.2,.5,.8])for(const fy of [.2,.5,.8]){let oc=false;for(let t=.05;t<9&&!oc;t+=.05)if(H(Math.floor(x+fx-t),Math.floor(y+fy-t))>h+t)oc=true;if(!oc)vis=true}
+    if(!vis)return true}return false};
+const connected=(Hm,X,Y)=>{const cells=[];for(let x=0;x<X;x++)for(let y=0;y<Y;y++)if(Hm[x][y])cells.push(x+','+y);if(!cells.length)return false;const seen=new Set([cells[0]]),st=[cells[0]];
+  while(st.length){const [x,y]=st.pop().split(',').map(Number);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{const k=(x+a)+','+(y+b);if(cells.includes(k)&&!seen.has(k)){seen.add(k);st.push(k)}})}return seen.size===cells.length};
+add('vistas','Vistas: planta, alzado y perfil',['e1','e2','e3','e4'],d=>{
+  const X=d===1?R(2,3):d===2?3:d===3?3:R(3,4),Y=d===1?2:d===2?R(2,3):3,hm=d<=2?2:3,want=d===1?['alzado']:d===2?[P(['planta','perfil'])]:d===3?['alzado','planta']:['alzado','planta','perfil'];
+  let Hm,V,k=0;
+  do{Hm=Array.from({length:X},()=>Array.from({length:Y},()=>d>=3&&Math.random()<.2?0:R(1,hm)));
+    for(let x=1;x<X;x++)for(let y=1;y<Y;y++)Hm[x][y]=Math.max(Hm[x][y],Hm[x-1][y-1]);V=views(Hm,X,Y);k++}
+  while(k<400&&(!connected(Hm,X,Y)||hidden(Hm,X,Y)||Hm[0][0]===0||want.some(n=>n!=='planta'&&V[n].s.length===V[n].w*V[n].h)||(d>=3&&Hm.flat().every(v=>v===Hm[0][0]))));
+  const gw=Math.max(X,Y)+2,gh=Math.max(...Hm.flat(),Y)+2;
+  return {q:`<p>Mira la pieza hecha con cubos. La flecha <b>A</b> indica desde dónde se mira el <b>alzado</b> y la <b>P</b> el <b>perfil izquierdo</b>; la <b>planta</b> se ve desde arriba. Dibuja ${want.length>1?'las vistas':'la vista'} que se pide${want.length>1?'n':''} pulsando los cuadrados de la plantilla: cada cubo es un cuadrado.</p><div class="vw"><div class="isow">${isoSvg(Hm,X,Y)}</div><div class="gds">${want.map((n,i)=>gridHtml(i,VW_[n],gw,gh)).join('')}</div></div><p class="small">Sistema europeo: en la planta, la parte delantera de la pieza queda abajo; en el perfil izquierdo, queda a la derecha. Puedes dibujar en cualquier parte de la plantilla.</p>`,
+    a:{t:'grid',g:want.map(n=>({n:VW_[n],s:V[n].s,w:V[n].w,h:V[n].h}))},kind:'eje',
+    st:[`Alzado: miramos la pieza de frente (flecha A) y vemos su silueta, con la altura de cada columna. Planta: desde arriba, un cuadrado por cada columna de cubos. Perfil izquierdo: desde la izquierda (flecha P).`,
+      `Un cubo que está detrás de otro no añade cuadrados: en cada vista solo cuenta lo que se ve.`,
+      `Solución:<div class="gds">${want.map((n,i)=>gridHtml(i,VW_[n],V[n].w,V[n].h,V[n].s)).join('')}</div>`]};
+});
+
 /* ================= BIOLOGÍA Y GEOLOGÍA ================= */
 SUB='bio';
 const CEL=[[1,'¿Cuál es la unidad más pequeña de un ser vivo?','La célula',['El átomo','El órgano','El tejido'],'Todos los seres vivos están formados por una o más células.'],[1,'¿Qué parte de la célula contiene el material genético en las células eucariotas?','El núcleo',['La membrana','El citoplasma','La pared celular'],'En las eucariotas el ADN está dentro del núcleo.'],[1,'¿Qué estructura rodea a todas las células y controla lo que entra y sale?','La membrana plasmática',['La pared celular','El núcleo','El cloroplasto'],'Todas las células tienen membrana; la pared solo la tienen algunas.'],[1,'¿Qué orgánulo hace la fotosíntesis?','El cloroplasto',['La mitocondria','El ribosoma','El núcleo'],'Los cloroplastos tienen clorofila y captan la luz.'],
@@ -1231,15 +1328,127 @@ add('verb','El verbo: persona, tiempo y modo',['e1','e2','e3','e4'],d=>{
   const lab=`${PER[i]} del ${TNM[k]}`,ds=sh(all.filter(f=>f[0]!==w&&(f[1]===k||f[2]===i))).slice(0,6).map(f=>`${PER[f[2]]} del ${TNM[f[1]]}`);
   return {q:`Analiza la forma verbal <span class="m">${w}</span> (verbo ${v}).`,a:mkch(lab,ds),st:[`Persona y número: ${PER[i]} (${['yo','tú','él/ella','nosotros/as','vosotros/as','ellos/as'][i]}).`,`Tiempo y modo: ${TNM[k]}. El indicativo habla de hechos reales; el subjuntivo, de deseos, dudas o posibilidades.`,`Análisis: <b>${lab}</b>.`]};
 });
+/* ================= GEOGRAFÍA E HISTORIA ================= */
+SUB='gh';
+const GEOF=[[1,'¿Cuál es el océano más grande?','El Pacífico',['El Atlántico','El Índico','El Ártico'],'El Pacífico ocupa casi un tercio de la superficie de la Tierra.'],[1,'¿Cuál es el continente más grande?','Asia',['África','América','Europa'],'Asia es el más grande y el más poblado.'],[1,'¿Cuál es la montaña más alta del mundo?','El Everest',['El K2','El Aconcagua','El Kilimanjaro'],'Está en el Himalaya y mide unos 8849 m.'],[1,'¿Qué línea imaginaria divide la Tierra en hemisferio norte y hemisferio sur?','El ecuador',['El meridiano de Greenwich','El trópico de Cáncer','El círculo polar ártico'],'El ecuador es el paralelo 0°.'],
+[2,'¿Cuál es el río más caudaloso del mundo?','El Amazonas',['El Nilo','El Misisipi','El Yangtsé'],'El Amazonas lleva más agua que ningún otro río.'],[2,'¿Qué es la latitud?','La distancia en grados de un punto al ecuador',['La distancia en grados al meridiano de Greenwich','La altura sobre el nivel del mar','La distancia en km al polo norte'],'Se mide de 0° a 90° norte o sur.'],[2,'¿Qué es la longitud geográfica?','La distancia en grados de un punto al meridiano de Greenwich',['La distancia en grados al ecuador','La altura de una montaña','El largo de un río'],'Se mide de 0° a 180° este u oeste.'],[2,'¿Cuál es el mayor desierto cálido del mundo?','El Sáhara',['El Gobi','El Atacama','El Kalahari'],'Está en el norte de África.'],[2,'¿Qué cordillera recorre el oeste de América del Sur?','Los Andes',['Las Montañas Rocosas','Los Alpes','Los Urales'],'Es la cordillera más larga del mundo.'],
+[3,'¿Qué clima tiene veranos calurosos y secos e inviernos suaves?','Mediterráneo',['Oceánico','Continental','Ecuatorial'],'Es el clima de gran parte de España.'],[3,'¿Qué clima tiene lluvias abundantes todo el año y temperaturas suaves?','Oceánico',['Mediterráneo','Desértico','Polar'],'Es el clima del norte de España y de buena parte de Europa occidental.'],[3,'¿Qué vegetación es propia del clima ecuatorial?','La selva',['La taiga','La tundra','La estepa'],'Calor y lluvia todo el año permiten una vegetación muy densa.'],[3,'¿Qué montañas se consideran el límite entre Europa y Asia?','Los Urales',['Los Alpes','Los Pirineos','Los Cárpatos'],'Los montes Urales están en Rusia.'],
+[4,'¿Qué es un delta?','Una desembocadura en forma de triángulo formada por sedimentos',['Una desembocadura ancha donde entra el mar','Una cascada','Una curva de un río'],'El Ebro forma un delta en el Mediterráneo.'],[4,'¿Qué es la taiga?','Un bosque de coníferas de clima frío',['Una pradera tropical','Un desierto helado sin árboles','Una selva de montaña'],'Ocupa grandes zonas de Rusia, Escandinavia y Canadá.'],[4,'¿Qué es un climograma?','Un gráfico con las temperaturas y precipitaciones de un lugar a lo largo del año',['Un mapa del tiempo','Un aparato para medir la lluvia','Un mapa del relieve'],'Las temperaturas se dibujan con una línea y las lluvias con barras.'],[4,'¿Qué son los trópicos de Cáncer y Capricornio?','Los paralelos situados a unos 23,5° al norte y al sur del ecuador',['Dos meridianos','Dos cordilleras','Los polos'],'Entre ellos está la zona cálida de la Tierra.']];
+add('geofis','Relieve, ríos y climas del mundo',['e1','e3'],bank('geofis',GEOF));
+
+const CAPE=[['Francia','París'],['Alemania','Berlín'],['Italia','Roma'],['Portugal','Lisboa'],['Reino Unido','Londres'],['Grecia','Atenas'],['Países Bajos','Ámsterdam'],['Bélgica','Bruselas'],['Austria','Viena'],['Polonia','Varsovia'],['Suecia','Estocolmo'],['Noruega','Oslo'],['Dinamarca','Copenhague'],['Finlandia','Helsinki'],['Irlanda','Dublín'],['Hungría','Budapest'],['Chequia','Praga'],['Rumanía','Bucarest'],['Croacia','Zagreb'],['Ucrania','Kiev']];
+const CAPW=[['Estados Unidos','Washington D. C.'],['México','Ciudad de México'],['Argentina','Buenos Aires'],['Chile','Santiago'],['Perú','Lima'],['Colombia','Bogotá'],['Venezuela','Caracas'],['Cuba','La Habana'],['Japón','Tokio'],['China','Pekín'],['India','Nueva Delhi'],['Egipto','El Cairo'],['Rusia','Moscú'],['Corea del Sur','Seúl'],['Kenia','Nairobi'],['Argelia','Argel'],['Ecuador','Quito'],['Uruguay','Montevideo']];
+const CAPH=[['Australia','Canberra','Sídney'],['Canadá','Ottawa','Toronto'],['Turquía','Ankara','Estambul'],['Brasil','Brasilia','Río de Janeiro'],['Suiza','Berna','Zúrich'],['Marruecos','Rabat','Casablanca'],['Nigeria','Abuja','Lagos'],['Pakistán','Islamabad','Karachi'],['Nueva Zelanda','Wellington','Auckland'],['Vietnam','Hanói','Ciudad Ho Chi Minh'],['Sudáfrica','Pretoria','Johannesburgo'],['Bolivia','Sucre','Santa Cruz de la Sierra']];
+add('mapa','Países y capitales',['e1','e2','e3','e4'],d=>{
+  if(d<=2){const L=d===1?CAPE:[...CAPE,...CAPW],[p,c]=P(d===1?CAPE:CAPW),ds=sh(L.filter(x=>x[1]!==c)).slice(0,3).map(x=>x[1]);
+    if(d===2&&Math.random()<.5)return {q:`¿De qué país es capital <b>${c}</b>?`,a:mkch(p,sh(L.filter(x=>x[0]!==p)).slice(0,3).map(x=>x[0])),st:[`${c} es la capital de <b>${p}</b>.`],kind:'eje'};
+    return {q:`¿Cuál es la capital de <b>${p}</b>?`,a:mkch(c,ds),st:[`La capital de ${p} es <b>${c}</b>.`],kind:'eje'}}
+  const [p,c,big]=P(CAPH),ds=[big,...sh(CAPH.filter(x=>x[1]!==c)).slice(0,2).map(x=>x[1])];
+  return {q:`¿Cuál es la capital de <b>${p}</b>? Cuidado: no siempre es la ciudad más grande.`,a:mkch(c,ds),st:[`La capital de ${p} es <b>${c}</b>. ${big} es una ciudad más grande o más conocida, pero no es la capital.`],kind:'eje'};
+});
+
+const CCAA=[['Andalucía','Sevilla'],['Aragón','Zaragoza'],['Asturias','Oviedo'],['Islas Baleares','Palma'],['Cantabria','Santander'],['Castilla-La Mancha','Toledo'],['Castilla y León','Valladolid'],['Cataluña','Barcelona'],['Comunidad Valenciana','Valencia'],['Extremadura','Mérida'],['Galicia','Santiago de Compostela'],['La Rioja','Logroño'],['Comunidad de Madrid','Madrid'],['Región de Murcia','Murcia'],['Navarra','Pamplona'],['País Vasco','Vitoria-Gasteiz']];
+const TRAMPA={'País Vasco':'Bilbao','Galicia':'A Coruña','Asturias':'Gijón','Extremadura':'Badajoz','Castilla y León':'Burgos','Comunidad Valenciana':'Alicante','Andalucía':'Málaga','Aragón':'Huesca','Castilla-La Mancha':'Albacete','Cantabria':'Torrelavega','Islas Baleares':'Ibiza','Región de Murcia':'Cartagena','Navarra':'Tudela','La Rioja':'Calahorra','Cataluña':'Tarragona','Comunidad de Madrid':'Alcalá de Henares'};
+const ESPB=[[3,'¿Cuál es el río más largo de la península ibérica?','El Tajo',['El Ebro','El Duero','El Guadalquivir'],'El Tajo recorre unos 1000 km y desemboca en Lisboa.'],[3,'¿En qué mar desemboca el Ebro?','En el Mediterráneo',['En el Atlántico','En el Cantábrico','En el mar del Norte'],'Forma un delta en Tarragona.'],[3,'¿Qué río es navegable hasta Sevilla?','El Guadalquivir',['El Guadiana','El Segura','El Júcar'],'Por eso Sevilla fue un gran puerto con América.'],[3,'¿Cuál es el pico más alto de España?','El Teide',['El Mulhacén','El Aneto','El Almanzor'],'Está en Tenerife y mide 3715 m.'],[3,'¿Cuál es el pico más alto de la península ibérica?','El Mulhacén',['El Teide','El Aneto','El Veleta'],'Está en Sierra Nevada (Granada).'],[4,'¿Qué es la Meseta Central?','Una gran llanura elevada en el centro de la península',['Una cordillera del norte','Una isla','Un valle del Ebro'],'Ocupa gran parte de Castilla.'],[4,'¿Qué cordillera separa España de Francia?','Los Pirineos',['La cordillera Cantábrica','El Sistema Central','Sierra Morena'],'Su pico más alto es el Aneto.'],[4,'¿Qué clima tienen las islas Canarias?','Subtropical, suave todo el año',['Continental','Oceánico','De montaña'],'Por su latitud, cerca de África, y el influjo del océano.'],[4,'¿Dónde están los Picos de Europa?','En la cordillera Cantábrica',['En los Pirineos','En el Sistema Ibérico','En Sierra Nevada'],'Entre Asturias, Cantabria y León.'],[4,'¿Qué clima tiene el interior de la península?','Mediterráneo continentalizado',['Oceánico','Subtropical','Ecuatorial'],'Inviernos fríos, veranos calurosos y pocas lluvias.']];
+add('espg','Geografía de España',['e1','e2','e3'],d=>{
+  if(d<=2){const [ca,c]=P(CCAA);
+    if(d===1)return {q:`¿Cuál es la capital de <b>${ca}</b>?`,a:mkch(c,[TRAMPA[ca],...sh(CCAA.filter(x=>x[1]!==c)).slice(0,2).map(x=>x[1])]),st:[`La capital de ${ca} es <b>${c}</b>${TRAMPA[ca]?`; ${TRAMPA[ca]} es otra ciudad de la comunidad`:''}.`],kind:'eje'};
+    return {q:`¿De qué comunidad autónoma es capital <b>${c}</b>?`,a:mkch(ca,sh(CCAA.filter(x=>x[0]!==ca)).slice(0,3).map(x=>x[0])),st:[`${c} es la capital de <b>${ca}</b>. España tiene 17 comunidades autónomas y 2 ciudades autónomas (Ceuta y Melilla).`],kind:'eje'}}
+  return bank('espg',ESPB)(d);
+});
+
+const PREH=[[1,'¿Qué hecho marca el final de la Prehistoria?','La invención de la escritura',['El descubrimiento del fuego','La agricultura','La invención de la rueda'],'Con la escritura (hacia el 3000 a. C.) empieza la Historia.'],[1,'¿En qué etapa aparecen la agricultura y la ganadería?','En el Neolítico',['En el Paleolítico','En la Edad de los Metales','En la Edad Media'],'Neolítico significa «piedra nueva» (piedra pulida).'],[1,'¿Cómo vivían los seres humanos del Paleolítico?','Eran nómadas, cazadores y recolectores',['Vivían en ciudades','Eran agricultores','Usaban el hierro'],'Se movían siguiendo a los animales y las estaciones.'],[1,'¿En qué cueva de Cantabria hay famosas pinturas rupestres?','Altamira',['Atapuerca','Lascaux','Stonehenge'],'Se la llama «la Capilla Sixtina del arte rupestre».'],
+[2,'¿Qué es Atapuerca?','Un yacimiento de Burgos con restos humanos muy antiguos',['Una cueva con pinturas','Un monumento de piedras','Una ciudad romana'],'Allí se han encontrado restos de más de 800 000 años.'],[2,'¿Qué es un menhir?','Una gran piedra clavada en vertical en el suelo',['Una tumba con piedras y una losa encima','Una herramienta de piedra','Una pintura en una cueva'],'Es un monumento megalítico.'],[2,'¿Qué es un dolmen?','Una tumba hecha con grandes piedras verticales cubiertas por una losa',['Una piedra clavada en vertical','Un círculo de piedras','Una casa de madera'],'Es otro monumento megalítico.'],[2,'¿En qué continente apareció el ser humano?','En África',['En Europa','En Asia','En América'],'Desde África se extendió por todo el mundo.'],
+[3,'¿Qué metal se trabajó primero en la Edad de los Metales?','El cobre',['El hierro','El bronce','El acero'],'Primero el cobre, luego el bronce y por último el hierro.'],[3,'¿Qué es el bronce?','Una aleación de cobre y estaño',['Un metal puro','Una mezcla de hierro y carbón','Un tipo de piedra'],'Es más duro que el cobre.'],[3,'¿Qué cambio de vida trajo el Neolítico?','Los grupos se hicieron sedentarios y crearon poblados',['Empezaron a ser nómadas','Inventaron la escritura','Construyeron imperios'],'Al cultivar, tenían que quedarse junto a sus campos.'],
+[4,'¿Qué especie humana vivió en Europa y se extinguió hace unos 40 000 años?','Los neandertales',['Homo habilis','Homo erectus','Homo sapiens'],'Convivieron un tiempo con Homo sapiens.'],[4,'¿Qué es el arte mobiliar?','Objetos pequeños decorados que se podían transportar',['Pinturas en paredes de cuevas','Monumentos de piedra','Muebles de madera'],'Por ejemplo, figuras talladas en hueso o piedra.'],[4,'¿Dónde surgieron las primeras civilizaciones?','En Mesopotamia y Egipto, junto a grandes ríos',['En Europa del norte','En América','En los desiertos'],'Los ríos daban agua y tierras fértiles.']];
+add('prehis','Prehistoria',['e1'],bank('prehis',PREH));
+
+const ANT=[[1,'¿Qué río fue vital para el antiguo Egipto?','El Nilo',['El Tigris','El Éufrates','El Jordán'],'Sus crecidas fertilizaban las tierras.'],[1,'¿Qué era el faraón?','El rey de Egipto, considerado un dios',['Un sacerdote','Un soldado','Un escriba'],'Tenía todo el poder.'],[1,'¿Qué ciudad griega es famosa por su democracia?','Atenas',['Esparta','Troya','Corinto'],'Los ciudadanos varones votaban en la asamblea.'],[1,'¿Qué lengua hablaban los romanos?','El latín',['El griego','El árabe','El hebreo'],'Del latín vienen el castellano, el catalán, el gallego, el francés…'],
+[2,'¿Qué escritura se usaba en Mesopotamia?','La cuneiforme',['La jeroglífica','El alfabeto latino','La griega'],'Se escribía con forma de cuña sobre tablillas de barro.'],[2,'¿Entre qué ríos estaba Mesopotamia?','El Tigris y el Éufrates',['El Nilo y el Jordán','El Danubio y el Rin','El Indo y el Ganges'],'Mesopotamia significa «entre ríos».'],[2,'¿Qué era una polis?','Una ciudad-estado griega independiente',['Un templo','Un ejército','Una moneda'],'Cada polis tenía sus leyes y su gobierno.'],[2,'¿Cómo llamaban los romanos a la península ibérica?','Hispania',['Galia','Germania','Iberia Magna'],'De Hispania viene el nombre de España.'],
+[3,'¿Qué es el Código de Hammurabi?','Uno de los primeros conjuntos de leyes escritas, de Babilonia',['Un libro sagrado egipcio','Una obra de teatro griega','Un mapa romano'],'Es famoso por el «ojo por ojo».'],[3,'¿En qué ciudad española está el acueducto romano más famoso?','Segovia',['Granada','Bilbao','Santander'],'Se construyó sin argamasa, solo con piedras encajadas.'],[3,'¿Qué guerras enfrentaron a Roma y Cartago?','Las guerras púnicas',['Las guerras médicas','La guerra de Troya','Las cruzadas'],'Aníbal cruzó los Alpes con elefantes.'],[3,'¿Quién fue el primer emperador romano?','Augusto',['Julio César','Nerón','Constantino'],'Julio César fue dictador, pero no emperador.'],
+[4,'¿Qué emperador permitió el cristianismo con el Edicto de Milán (313)?','Constantino',['Augusto','Nerón','Trajano'],'Más tarde, Teodosio lo hizo religión oficial.'],[4,'¿En qué año cayó el Imperio romano de Occidente?','476',['1492','711','27 a. C.'],'Su caída marca el inicio de la Edad Media.'],[4,'¿Qué es la romanización?','El proceso por el que los pueblos conquistados adoptaron la lengua, las leyes y las costumbres romanas',['La conquista de Roma','La caída del Imperio','La fundación de Roma'],'Hispania fue una de las provincias más romanizadas.'],[4,'¿Qué rey macedonio creó un imperio que llegó hasta la India?','Alejandro Magno',['Pericles','Filipo II','Leónidas'],'Extendió la cultura griega (época helenística).']];
+add('antig','Mesopotamia, Egipto, Grecia y Roma',['e1','e2'],bank('antig',ANT));
+
+const MED=[[1,'¿Qué pueblo germánico creó un reino en Hispania con capital en Toledo?','Los visigodos',['Los francos','Los vándalos','Los ostrogodos'],'Su reino duró hasta el 711.'],[1,'¿En qué año llegaron los musulmanes a la península ibérica?','711',['476','1492','1212'],'Derrotaron a los visigodos en la batalla de Guadalete.'],[1,'¿Para qué servía un castillo?','Para que un señor se defendiera y controlara su territorio',['Para rezar','Para comerciar','Para estudiar'],'Tenía murallas, torres y foso.'],[1,'¿Cómo se llamaba el territorio musulmán de la península?','Al-Ándalus',['Hispania','Castilla','Septimania'],'Existió del 711 al 1492.'],
+[2,'¿Qué es el feudalismo?','Un sistema en el que los señores daban tierras y protección a cambio de fidelidad y trabajo',['Un tipo de democracia','Una religión','Un sistema de comercio'],'El rey, los nobles, el clero y los campesinos tenían papeles muy distintos.'],[2,'¿Qué ciudad fue la capital del califato de al-Ándalus?','Córdoba',['Granada','Sevilla','Toledo'],'Fue una de las ciudades más grandes de Europa.'],[2,'¿Qué religión fundó Mahoma?','El islam',['El cristianismo','El judaísmo','El budismo'],'Empezó en Arabia en el siglo VII.'],[2,'¿Qué fue la Reconquista?','El avance de los reinos cristianos sobre el territorio de al-Ándalus',['La conquista de América','La caída de Roma','Una cruzada a Jerusalén'],'Duró desde el siglo VIII hasta 1492.'],
+[3,'¿Qué estilo tiene arcos de medio punto y muros gruesos con pocas ventanas?','Románico',['Gótico','Barroco','Renacimiento'],'Iglesias oscuras y sólidas.'],[3,'¿Qué estilo tiene arcos apuntados, vidrieras y gran altura?','Gótico',['Románico','Mudéjar','Neoclásico'],'Las catedrales góticas buscan luz y altura.'],[3,'¿En qué año terminó la Reconquista con la toma de Granada?','1492',['1212','1453','1517'],'La conquistaron los Reyes Católicos.'],[3,'¿Qué batalla de 1212 fue decisiva para los reinos cristianos?','Las Navas de Tolosa',['Covadonga','Guadalete','Lepanto'],'Abrió el paso hacia el valle del Guadalquivir.'],
+[4,'¿Qué epidemia mató a gran parte de la población europea en el siglo XIV?','La peste negra',['La viruela','La gripe española','El cólera'],'Murió aproximadamente un tercio de los europeos.'],[4,'¿Qué era un gremio?','Una asociación de artesanos del mismo oficio',['Un tipo de castillo','Un impuesto','Un monasterio'],'Controlaban precios, calidad y aprendices.'],[4,'¿Qué reinos se unieron con el matrimonio de los Reyes Católicos?','Castilla y Aragón',['León y Navarra','Portugal y Castilla','Aragón y Navarra'],'Isabel era de Castilla y Fernando de Aragón.'],[4,'¿Qué era el Camino de Santiago?','Una ruta de peregrinación a la tumba del apóstol Santiago',['Una calzada romana','Una ruta comercial con Asia','Un camino de la Reconquista'],'Atraía peregrinos de toda Europa.']];
+add('media','Edad Media',['e2'],bank('media',MED));
+
+const MOD=[[1,'¿Qué hecho de 1492 suele marcar el inicio de la Edad Moderna en España?','La llegada de Colón a América',['La caída de Roma','La Revolución francesa','La llegada de los musulmanes'],'En 1492 también se tomó Granada.'],[1,'¿Quiénes eran los Reyes Católicos?','Isabel de Castilla y Fernando de Aragón',['Carlos I y Felipe II','Felipe V e Isabel de Farnesio','Alfonso X y Violante'],'Reinaron a finales del siglo XV.'],[1,'¿Qué movimiento cultural puso al ser humano en el centro (humanismo)?','El Renacimiento',['El Barroco','El Románico','El Romanticismo'],'Volvió a mirar a la cultura de Grecia y Roma.'],
+[2,'¿Quién inventó la imprenta de tipos móviles hacia 1450?','Gutenberg',['Galileo','Leonardo da Vinci','Colón'],'Permitió difundir libros de forma rápida.'],[2,'¿Quién inició la Reforma protestante en 1517?','Martín Lutero',['Juan Calvino','Erasmo de Róterdam','Enrique VIII'],'Publicó sus 95 tesis contra la venta de indulgencias.'],[2,'¿Qué rey español gobernó un imperio «donde no se ponía el sol»?','Felipe II',['Carlos II','Felipe V','Fernando VII'],'Sus territorios estaban repartidos por todo el mundo.'],[2,'¿Qué expedición dio la primera vuelta al mundo?','La de Magallanes y Elcano',['La de Colón','La de Hernán Cortés','La de Vasco da Gama'],'Terminó Elcano en 1522.'],
+[3,'¿Qué guerra trajo a los Borbones al trono de España (1701-1714)?','La guerra de Sucesión',['La guerra de los Treinta Años','La guerra de la Independencia','La guerra de las Comunidades'],'Felipe V fue el primer Borbón.'],[3,'¿Qué es el absolutismo?','Un sistema en el que el rey concentra todos los poderes',['Un gobierno elegido por el pueblo','Un gobierno de la Iglesia','Una república'],'Luis XIV de Francia es el ejemplo más famoso.'],[3,'¿Qué movimiento del siglo XVIII defendía la razón y la ciencia?','La Ilustración',['El Renacimiento','El Romanticismo','La Contrarreforma'],'Sus ideas inspiraron la Revolución francesa.'],[3,'¿Quién conquistó el Imperio azteca?','Hernán Cortés',['Francisco Pizarro','Cristóbal Colón','Núñez de Balboa'],'Pizarro conquistó el Imperio inca.'],
+[4,'¿Qué fue la Contrarreforma?','La reacción de la Iglesia católica frente a la Reforma protestante',['La reforma de Lutero','Una guerra entre España y Francia','Un movimiento artístico'],'Su centro fue el Concilio de Trento.'],[4,'¿Qué pintor barroco pintó Las Meninas?','Velázquez',['Goya','El Greco','Murillo'],'Lo pintó en 1656.'],[4,'¿Qué es el mercantilismo?','La idea de que un país es rico si acumula oro y plata y exporta más de lo que importa',['El comercio libre sin impuestos','El trueque','El comunismo'],'Fue la política económica de las monarquías absolutas.'],[4,'¿Qué pensador ilustrado propuso la división de poderes?','Montesquieu',['Rousseau','Voltaire','Descartes'],'Legislativo, ejecutivo y judicial deben estar separados.']];
+add('moderna','Edad Moderna',['e3'],bank('moderna',MOD));
+
+const CONT=[[1,'¿En qué año comenzó la Revolución francesa?','1789',['1492','1808','1914'],'Empezó con la toma de la Bastilla.'],[1,'¿Qué invento impulsó la Revolución Industrial?','La máquina de vapor',['La imprenta','La electricidad','El ordenador'],'Movía fábricas, trenes y barcos.'],[1,'¿Entre qué años fue la Segunda Guerra Mundial?','1939-1945',['1914-1918','1936-1939','1950-1953'],'Fue la guerra más mortífera de la historia.'],[1,'¿En qué país empezó la Revolución Industrial?','Gran Bretaña',['Francia','Alemania','España'],'A finales del siglo XVIII.'],
+[2,'¿Qué guerra empezó en 1914?','La Primera Guerra Mundial',['La Segunda Guerra Mundial','La Guerra Fría','La guerra de Crimea'],'Duró hasta 1918.'],[2,'¿Qué revolución de 1917 llevó a los comunistas al poder en Rusia?','La Revolución rusa',['La Revolución francesa','La Revolución industrial','La Revolución de los claveles'],'Lenin y los bolcheviques crearon después la URSS.'],[2,'¿Qué fue la Guerra Fría?','La rivalidad entre EE. UU. y la URSS sin guerra directa entre ellos',['Una guerra en el Ártico','La Segunda Guerra Mundial','Una guerra en invierno'],'Duró desde 1945 hasta 1991 aproximadamente.'],[2,'¿Qué cayó en 1989 como símbolo del fin de la Guerra Fría?','El muro de Berlín',['La torre Eiffel','El Kremlin','El telón de acero de Viena'],'Alemania se reunificó en 1990.'],
+[3,'¿Qué crisis económica empezó en 1929 en Estados Unidos?','El crac del 29 (la Gran Depresión)',['La crisis del petróleo','La crisis de 2008','La peste'],'Empezó con el hundimiento de la Bolsa de Nueva York.'],[3,'¿Qué fue el Holocausto?','El exterminio de judíos y otros grupos por el régimen nazi',['Una batalla naval','Un tratado de paz','Una revolución'],'Murieron unos seis millones de judíos.'],[3,'¿Qué organización se creó en 1945 para mantener la paz?','La ONU',['La OTAN','La Unión Europea','La Sociedad de Naciones'],'La Sociedad de Naciones fue su antecedente fallido.'],[3,'¿Qué fue el imperialismo del siglo XIX?','El dominio de las potencias europeas sobre territorios de África y Asia',['Un tipo de arte','El gobierno de un emperador en Europa','Una revolución obrera'],'Buscaban materias primas y mercados.'],
+[4,'¿Qué conferencia de 1884-1885 repartió África entre las potencias europeas?','La Conferencia de Berlín',['La Conferencia de Yalta','El Congreso de Viena','La Paz de Versalles'],'Se trazaron fronteras sin tener en cuenta a los pueblos africanos.'],[4,'¿Qué fue la descolonización?','La independencia de las colonias, sobre todo tras la Segunda Guerra Mundial',['La conquista de nuevas colonias','La llegada de colonos a América','Un tratado comercial'],'India se independizó en 1947.'],[4,'¿Qué ideología defendía Karl Marx?','El socialismo (comunismo)',['El liberalismo','El fascismo','El absolutismo'],'Escribió el Manifiesto comunista con Engels (1848).'],[4,'¿Qué tratado de 1957 creó la Comunidad Económica Europea?','El Tratado de Roma',['El Tratado de Versalles','El Tratado de Maastricht','El Tratado de Utrecht'],'Es el origen de la actual Unión Europea.']];
+add('contemp','Edad Contemporánea (siglos XIX y XX)',['e4','b1'],bank('contemp',CONT));
+
+const HESP=[[1,'¿En qué año se aprobó la Constitución española actual?','1978',['1812','1931','1975'],'Se votó en referéndum el 6 de diciembre de 1978.'],[1,'¿Entre qué años fue la Guerra Civil española?','1936-1939',['1914-1918','1939-1945','1808-1814'],'Enfrentó a republicanos y sublevados.'],[1,'¿Cómo se llamaba popularmente la Constitución de Cádiz de 1812?','La Pepa',['La Gloriosa','La Chata','La Niña'],'Se aprobó el día de San José.'],
+[2,'¿Contra quién luchó España en la guerra de la Independencia (1808-1814)?','Contra la Francia de Napoleón',['Contra Inglaterra','Contra Portugal','Contra Estados Unidos'],'Empezó con el levantamiento del 2 de mayo en Madrid.'],[2,'¿Quién gobernó España como dictador de 1939 a 1975?','Francisco Franco',['Miguel Primo de Rivera','Manuel Azaña','Adolfo Suárez'],'Su muerte abrió la Transición.'],[2,'¿Qué régimen se proclamó en España en 1931?','La Segunda República',['La Primera República','La monarquía constitucional','La dictadura de Franco'],'La Primera República fue en 1873.'],[2,'¿Qué rey fue proclamado tras la muerte de Franco?','Juan Carlos I',['Alfonso XIII','Felipe VI','Fernando VII'],'Fue proclamado en noviembre de 1975.'],
+[3,'¿Qué fue la Transición?','El paso de la dictadura franquista a la democracia',['La guerra de la Independencia','La pérdida de las colonias','La Segunda República'],'Adolfo Suárez fue uno de sus protagonistas.'],[3,'¿Qué colonias perdió España en 1898?','Cuba, Puerto Rico y Filipinas',['México y Perú','Marruecos y el Sáhara','Argentina y Chile'],'Se conoce como el «Desastre del 98».'],[3,'¿Quién encabezó la dictadura de 1923 a 1930?','Miguel Primo de Rivera',['Francisco Franco','Espartero','Narváez'],'Contó con el apoyo del rey Alfonso XIII.'],[3,'¿En qué año entró España en la Comunidad Económica Europea?','1986',['1978','1992','2002'],'Junto con Portugal.'],
+[4,'¿Qué fueron las desamortizaciones de Mendizábal y Madoz?','La venta por el Estado de tierras de la Iglesia y de los ayuntamientos',['Leyes para repartir tierras gratis','Impuestos a la industria','Guerras civiles'],'Buscaban dinero para el Estado y modernizar la agricultura.'],[4,'¿Qué periodo (1874-1923) se basó en el turno de conservadores y liberales?','La Restauración',['El Sexenio Democrático','La Década Moderada','La Transición'],'Sus líderes fueron Cánovas y Sagasta.'],[4,'¿Qué fue el 23-F?','El intento de golpe de Estado del 23 de febrero de 1981',['La aprobación de la Constitución','Las primeras elecciones democráticas','La entrada en la OTAN'],'El teniente coronel Tejero asaltó el Congreso.'],[4,'¿Qué fueron las guerras carlistas?','Conflictos entre los partidarios de Carlos María Isidro y los de Isabel II por el trono',['Guerras en las colonias','Guerras contra Francia','Revueltas obreras'],'Hubo tres en el siglo XIX.']];
+add('hesp','Historia de España',['e4','b2'],bank('hesp',HESP));
+
+const ARTE=[[1,'¿Qué pintor pintó el Guernica?','Pablo Picasso',['Salvador Dalí','Joan Miró','Diego Velázquez'],'Lo pintó en 1937 tras el bombardeo de Guernica.'],[1,'¿Quién pintó La Gioconda (Mona Lisa)?','Leonardo da Vinci',['Miguel Ángel','Rafael','Botticelli'],'Es del Renacimiento y está en el Louvre.'],[1,'¿En qué ciudad está la Sagrada Familia de Gaudí?','Barcelona',['Madrid','Valencia','Bilbao'],'Gaudí es el gran arquitecto del modernismo catalán.'],[1,'¿Qué monumento andalusí está en Granada?','La Alhambra',['La Mezquita','La Giralda','El Escorial'],'Fue el palacio de los reyes nazaríes.'],
+[2,'¿Quién pintó el techo de la Capilla Sixtina?','Miguel Ángel',['Leonardo da Vinci','Rafael','Tiziano'],'También esculpió el David.'],[2,'¿Qué pintor aragonés pintó Los fusilamientos del 3 de mayo?','Francisco de Goya',['Velázquez','El Greco','Sorolla'],'Refleja la guerra de la Independencia.'],[2,'¿Qué son el dórico, el jónico y el corintio?','Los órdenes de la arquitectura griega',['Tipos de pintura','Reinos de Grecia','Tipos de escultura romana'],'Se distinguen sobre todo por el capitel de la columna.'],[2,'¿Qué movimiento pintaba la luz y el color al aire libre, como Monet?','El impresionismo',['El cubismo','El barroco','El surrealismo'],'Su nombre viene del cuadro de Monet «Impresión, sol naciente».'],
+[3,'¿Qué pintor surrealista pintó La persistencia de la memoria (relojes blandos)?','Salvador Dalí',['Joan Miró','Pablo Picasso','René Magritte'],'El surrealismo se inspira en los sueños.'],[3,'¿Qué pintor nacido en Creta trabajó en Toledo?','El Greco',['Velázquez','Zurbarán','Ribera'],'Es famoso por sus figuras alargadas.'],[3,'¿A qué arte pertenece la Mezquita de Córdoba?','Al arte hispanomusulmán (califal)',['Al gótico','Al románico','Al barroco'],'Destacan sus arcos de herradura bicolores.'],[3,'¿A qué estilo pertenece la catedral de Burgos?','Gótico',['Románico','Barroco','Neoclásico'],'Es Patrimonio de la Humanidad.'],
+[4,'¿Qué movimiento de vanguardia fundaron Picasso y Braque?','El cubismo',['El fauvismo','El expresionismo','El futurismo'],'Descompone las figuras en formas geométricas.'],[4,'¿Qué escultor barroco italiano hizo el Éxtasis de santa Teresa?','Bernini',['Miguel Ángel','Donatello','Canova'],'También diseñó la plaza de San Pedro del Vaticano.'],[4,'¿Qué pintor pintó La noche estrellada?','Vincent van Gogh',['Paul Cézanne','Claude Monet','Paul Gauguin'],'Es postimpresionista.'],[4,'¿Qué es el tenebrismo?','Un fuerte contraste entre zonas muy iluminadas y muy oscuras',['Pintar solo de noche','Usar colores muy vivos','Pintar paisajes'],'Su gran maestro fue Caravaggio.']];
+add('arte','Historia del arte',['e2','e3','e4','b1','b2'],bank('arte',ARTE));
+
+const ECO_=[[1,'¿Qué sector económico incluye la agricultura, la ganadería y la pesca?','El sector primario',['El sector secundario','El sector terciario','El sector cuaternario'],'Obtiene recursos directamente de la naturaleza.'],[1,'¿Qué sector incluye la industria y la construcción?','El sector secundario',['El sector primario','El sector terciario','El sector público'],'Transforma las materias primas.'],[1,'¿Qué sector incluye el comercio, el turismo y la sanidad?','El sector terciario (servicios)',['El sector primario','El sector secundario','El sector minero'],'En España es el que da más empleo.'],[1,'¿Qué es la emigración?','La salida de personas de su lugar de origen para vivir en otro',['La llegada de personas de fuera','El nacimiento de niños','El turismo'],'Quien llega a un lugar es un inmigrante.'],
+[2,'¿Qué es la densidad de población?','El número de habitantes por kilómetro cuadrado',['El número total de habitantes','El número de nacimientos','La población de una ciudad'],'Se calcula dividiendo habitantes entre superficie.'],[2,'¿Qué es el éxodo rural?','El traslado de población del campo a la ciudad',['El traslado de la ciudad al campo','Un tipo de turismo','La emigración a otro país'],'En España fue muy fuerte en los años 60.'],[2,'¿Qué muestra una pirámide de población?','La población según la edad y el sexo',['La riqueza de un país','La altura de los edificios','El número de ciudades'],'Los hombres se ponen a un lado y las mujeres al otro.'],[2,'¿Qué es el crecimiento natural?','Los nacimientos menos las defunciones',['Los inmigrantes menos los emigrantes','El aumento de las ciudades','El número de niños'],'Si es negativo, la población disminuye.'],
+[3,'¿Qué es el envejecimiento de la población?','El aumento del porcentaje de personas mayores',['El aumento de los nacimientos','La bajada de la esperanza de vida','La llegada de inmigrantes jóvenes'],'Se debe a que nacen pocos niños y se vive más años.'],[3,'¿Qué es la globalización?','La creciente conexión económica, cultural y tecnológica entre los países',['El aislamiento de los países','Un tipo de mapa','El cambio climático'],'Internet y el comercio mundial la impulsan.'],[3,'¿Qué es el PIB?','El valor de todos los bienes y servicios producidos en un país en un año',['La población de un país','Los impuestos','La deuda del Estado'],'Sirve para medir el tamaño de una economía.'],[3,'¿Qué es una deslocalización?','Llevar fábricas a otros países con costes más bajos',['Cambiar de casa','Cerrar una tienda','Construir una carretera'],'Suele buscar salarios más bajos.'],
+[4,'¿Qué es el desarrollo sostenible?','Atender las necesidades actuales sin comprometer las de las generaciones futuras',['Crecer lo más rápido posible','Prohibir la industria','Usar solo petróleo'],'Une economía, sociedad y medio ambiente.'],[4,'¿Qué mide el IDH?','El desarrollo humano: esperanza de vida, educación e ingresos',['Solo la riqueza','El número de habitantes','La superficie'],'Lo calcula la ONU.'],[4,'¿Qué es una conurbación?','La unión de varias ciudades que, al crecer, se juntan',['Un pueblo pequeño','Un barrio','Una carretera'],'Ejemplo: Madrid y los municipios de su alrededor.'],[4,'¿Qué es la tasa de mortalidad infantil?','Las muertes de menores de un año por cada 1000 nacidos vivos',['Los niños que nacen al año','La población infantil','Las muertes de ancianos'],'Es un buen indicador del nivel de desarrollo.']];
+add('econ','Población y economía',['e2','e3'],bank('econ',ECO_));
+
+const ROM=x=>{const v=[[1000,'M'],[900,'CM'],[500,'D'],[400,'CD'],[100,'C'],[90,'XC'],[50,'L'],[40,'XL'],[10,'X'],[9,'IX'],[5,'V'],[4,'IV'],[1,'I']];let s='';for(const [k,r] of v)while(x>=k){s+=r;x-=k}return s};
+const sig=y=>Math.floor((y-1)/100)+1;
+const EVT=[[-3000,'la invención de la escritura'],[-753,'la fundación de Roma (según la leyenda)'],[476,'la caída del Imperio romano de Occidente'],[711,'la llegada de los musulmanes a la península'],[1212,'la batalla de las Navas de Tolosa'],[1453,'la toma de Constantinopla por los turcos'],[1492,'la llegada de Colón a América'],[1517,'el inicio de la Reforma protestante'],[1789,'la Revolución francesa'],[1808,'el inicio de la guerra de la Independencia'],[1914,'el inicio de la Primera Guerra Mundial'],[1936,'el inicio de la Guerra Civil española'],[1969,'la llegada del ser humano a la Luna'],[1978,'la aprobación de la Constitución española'],[1989,'la caída del muro de Berlín']];
+const yr=y=>y<0?`${-y} a. C.`:`${y}`;
+add('crono','Cronología: siglos y fechas',['e1','e2','e3','e4'],d=>{
+  if(d===1){const y=R(101,2025),s=sig(y);return {q:`¿En qué siglo está el año <b>${y}</b>?`,a:mkch('Siglo '+ROM(s),['Siglo '+ROM(s-1),'Siglo '+ROM(s+1),'Siglo '+ROM(Math.max(1,s-2)===s-1?s+2:s-2)]),st:[`Truco: quita las dos últimas cifras y suma 1 (salvo si acaba en 00): ${y} → ${Math.floor(y/100)} + 1 = ${s}${y%100===0?' (como acaba en 00, el año cierra el siglo: '+(y/100)+')':''}.`,`Los siglos se escriben en números romanos: <b>siglo ${ROM(s)}</b>.`],kind:'eje'}}
+  if(d===2){const a=R(400,1900),b=a+R(20,600);return {q:`¿Cuántos años pasaron entre el año ${a} y el año ${b}?`,a:num(b-a),st:[`Restamos el año más reciente menos el más antiguo.`,`${b} ${M} ${a} = <b>${b-a} años</b>.`]}}
+  if(d===3){if(Math.random()<.5){const y=R(101,3000),s=sig(y);return {q:`¿En qué siglo está el año <b>${y} a. C.</b>?`,a:mkch(`Siglo ${ROM(s)} a. C.`,[`Siglo ${ROM(s)} d. C.`,`Siglo ${ROM(s+1)} a. C.`,`Siglo ${ROM(Math.max(1,s-1)===s?s+2:s-1)} a. C.`]),st:[`Antes de Cristo los años se cuentan hacia atrás, pero el siglo se calcula igual: ${y} → siglo ${s}.`,`<b>Siglo ${ROM(s)} a. C.</b>`],kind:'eje'}}
+    const a=R(20,800),b=R(20,600);return {q:`¿Cuántos años pasaron entre el año ${a} a. C. y el año ${b} d. C.? (Recuerda que no existe el año 0.)`,a:num(a+b-1),st:[`De ${a} a. C. hasta el año 1 d. C. pasan ${a} años, porque se salta del 1 a. C. al 1 d. C. sin año 0.`,`Luego, del año 1 al ${b}: ${b-1} años más.`,`Total: ${a} + ${b} ${M} 1 = <b>${a+b-1} años</b>.`]}}
+  const ev=sh(EVT).slice(0,3),ok=ev.slice().sort((x,y)=>x[0]-y[0]),f=a=>a.map(e=>e[1][0].toUpperCase()+e[1].slice(1)).join(' → ');
+  const perms=[[0,2,1],[1,0,2],[2,1,0],[1,2,0],[2,0,1]].map(p=>f(p.map(i=>ok[i])));
+  return {q:`Ordena estos hechos del más antiguo al más reciente: ${sh(ev).map(e=>e[1]).join('; ')}.`,a:mkch(f(ok),sh(perms)),st:[`Fechas: ${ok.map(e=>`${e[1]} (${yr(e[0])})`).join('; ')}.`,`Orden correcto: <b>${f(ok)}</b>.`],kind:'eje'};
+});
+
+const fmtE=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+add('escmap','Mapas, husos horarios y población',['e1','e2','e3','e4'],d=>{
+  const E=P([25000,50000,100000,200000,500000,1000000]);
+  if(d===1){const c=R(2,15),km=c*E/100000;return {q:`En un mapa a escala 1:${fmtE(E)}, dos pueblos están separados ${c} cm. ¿Cuántos kilómetros los separan en la realidad?`,a:aF(km),st:[`Escala 1:${fmtE(E)}: 1 cm del mapa son ${fmtE(E)} cm reales.`,`${c} · ${fmtE(E)} = ${fmtE(c*E)} cm.`,`Para pasar de cm a km dividimos entre 100.000: <b>${n(km)} km</b>.`],kind:'pro'}}
+  if(d===2){const km=R(2,40)*E/100000,cm=km*100000/E;return {q:`Dos ciudades están a ${n(km)} km. ¿Cuántos centímetros las separan en un mapa a escala 1:${fmtE(E)}?`,a:aF(cm),st:[`Pasamos los km a cm: ${n(km)} km = ${fmtE(km*100000)} cm.`,`Dividimos entre la escala: ${fmtE(km*100000)} ÷ ${fmtE(E)} = <b>${n(cm)} cm</b>.`],kind:'pro'}}
+  if(d===3){const h=R(8,20),g=R(-8,10)*15,hh=((h+g/15)%24+24)%24;return {q:`Cada 15° de longitud hay una hora de diferencia. Si en Londres (meridiano 0°) son las ${h}:00, ¿qué hora es en una ciudad situada a ${Math.abs(g)}° ${g>=0?'este':'oeste'}? (Escribe solo la hora, de 0 a 23.)`,a:num(hh),st:[`${Math.abs(g)}° ÷ 15° = ${Math.abs(g/15)} hora${Math.abs(g/15)===1?'':'s'} de diferencia.`,`Hacia el ${g>=0?'este es más tarde: se suma':'oeste es más temprano: se resta'}. ${h} ${g>=0?'+':M} ${Math.abs(g/15)} = <b>${hh}:00</b>${(h+g/15)<0||(h+g/15)>=24?' (cambia de día)':''}.`],kind:'pro'}}
+  if(Math.random()<.5){const hab=R(20,900)*10000,km2=R(5,95)*1000,dd=hab/km2;return {q:`Una región tiene ${fmtE(hab)} habitantes y una superficie de ${fmtE(km2)} km². ¿Cuál es su densidad de población (en hab/km²)?${rqF(dd)}`,a:aF(dd),st:[`Densidad = habitantes ÷ superficie.`,`${fmtE(hab)} ÷ ${fmtE(km2)} = <b>${n(dd)} hab/km²</b>.`],kind:'pro'}}
+  const pob=R(50,900)*1000,nac=Math.round(pob*R(7,14)/1000),def=Math.round(pob*R(7,13)/1000),tn=(nac-def)/pob*1000;
+  return {q:`En una ciudad de ${fmtE(pob)} habitantes hubo en un año ${fmtE(nac)} nacimientos y ${fmtE(def)} defunciones. ¿Cuál es su tasa de crecimiento natural (en ‰, por mil)? ${RD}`,a:rnd(tn),st:[`Crecimiento natural = nacimientos ${M} defunciones = ${fmtE(nac)} ${M} ${fmtE(def)} = ${n(nac-def,0)}.`,`Tasa = (${n(nac-def,0)} ÷ ${fmtE(pob)}) · 1000 = <b>${n(tn)} ‰</b>.${tn<0?' Es negativa: la población disminuye.':''}`],kind:'pro'};
+});
+
+/* ---------- problemas o ejercicios ---------- */
+const KS=['mat','fq','tec','gh'];
+const PKN={pro:'Problemas',eje:'Ejercicios',all:'Los dos'};
+const KEX=/^(Calcula|Resuelve|Simplifica|Pasa|Escribe|Factoriza|Deriva|Halla|Expresa|Opera|Ordena|Reduce|Racionaliza|Ajusta|Analiza|Suma|Resta|Multiplica|Divide|Representa|Indica|Elige|Clasifica|Desarrolla|Aplica|Comprueba|Redondea|Completa|Convierte|Determina|Estudia|Obtén|Averigua|Extrae|Sin hacer|Llamando|Mide|Dibuja|Un átomo|Una partícula|Una puerta|¿Cuál es el mayor|¿Para qué valor|¿Cuánto mide el ángulo|¿Cuántos (bits|bytes|KB|MB|GB|TB|moles)|¿Qué masa|¿Cuántas moléculas|¿En qué siglo)/;
+const KCTX=/(€|euros?|\b(cm|mm|m|km|dm|kg|g|L|mL|h|min|s|N|J|W|Pa|kPa|atm|Hz|V|A|Ω|kWh|rpm|MB|GB|Mbps|km\/h|m\/s)\b|cm²|m²|m³|años|persona|alumn|amig|clase|equipo|tienda|compr|vend|precio|cuesta|coche|tren|dado|bola|urna|carta|moneda|caja|jardín|piscina|escalera|árbol|edificio|torre|sombra|barco|avión|ciclista|bici|depósito|grifo|kilo|litro|hora|minuto|segundo|día|semana|mes|habitantes|población|mapa|plano|edad|fábrica|empresa|granja|ahorr|banco|sueldo|camión|mesa|habitación|ventana|rueda|pelota|piedra|muelle|bloque|carrito|montacargas|buzo|bote|gas|disolución|agua|pendrive|archivo|aparato|bombilla|palanca|carretilla|polea|engranaje|motor|planeta|astronauta|Tierra|ciudad|kilómetros|semilla|jugador|tiro|examen|nota|libro|fruta|manzana|pastel|tarta|pizza|entrada|cine|viaje|Ana|Luis|Marta|Iker|Lucía|Hugo|Sara|Pablo|Noa|Leo|Irene|Mario)/;
+const kindOf=p=>{if(p.kind)return p.kind;const full=p.q.replace(/<code[\s\S]*?<\/code>/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  const prose=p.q.replace(/<code[\s\S]*?<\/code>/g,' ').replace(/<span class="m">[\s\S]*?<\/span>(<\/span>)*/g,' ').replace(/<[^>]+>/g,' ').replace(/\s+/g,' ').trim();
+  return !KEX.test(prose)&&prose.split(' ').length>=7&&/\d/.test(full)&&KCTX.test(full)?'pro':'eje'};
+
 /* ---------- estado ---------- */
-const SUBS=[['mat','Matemáticas'],['fq','Física y Química'],['tec','Tecnología y Digitalización'],['bio','Biología y Geología'],['ing','Inglés'],['len','Lengua']];
+const SUBS=[['mat','Matemáticas'],['fq','Física y Química'],['tec','Tecnología y Digitalización'],['bio','Biología y Geología'],['ing','Inglés'],['len','Lengua'],['gh','Geografía e Historia']];
 const SUBN=Object.fromEntries(SUBS);
 const LV=[['e1','1º ESO'],['e2','2º ESO'],['e3','3º ESO'],['e4','4º ESO'],['b1','1º Bachillerato'],['b2','2º Bachillerato']];
 const LVN=Object.fromEntries(LV);
 const DF=['Mezclada','Fácil','Medio','Complicado','Experto'];
 const KEY='mates-ajustes-v1',SK='mates-total-v1';
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
-const cfg=Object.assign({sub:'mat',lv:'e1',mode:'prac',diff:1,tp:null,cnt:10},store.get(KEY,{}));
+const cfg=Object.assign({sub:'mat',lv:'e1',mode:'prac',pk:'all',diff:1,tp:null,cnt:10},store.get(KEY,{}));
+if(!PKN[cfg.pk])cfg.pk='all';
 if(!SUBN[cfg.sub])cfg.sub='mat';
 const tot=store.get(SK,{ok:0,n:0});
 const $=id=>document.getElementById(id);
@@ -1253,10 +1462,11 @@ const hstat=()=>{$('hstats').textContent=tot.n?`En este navegador llevas ${tot.o
 hstat();
 const HELP_NUM=`<li>Fracciones con barra: <span class="m">3/4</span></li><li>Decimales con coma o punto: <span class="m">2,5</span></li><li>Negativos con guion: <span class="m">-4</span></li><li>Puedes poner la unidad detrás (<span class="m">12 m/s</span>) o no ponerla.</li><li>Si te piden redondear, usa dos decimales.</li>`;
 const HELP={mat:HELP_NUM,fq:HELP_NUM+`<li>Usa g = 9,8 m/s² salvo que el problema diga otra cosa.</li>`,
-  tec:HELP_NUM+`<li>Los números binarios se escriben solo con ceros y unos: <span class="m">1011</span>.</li>`,
+  tec:HELP_NUM+`<li>Los números binarios se escriben solo con ceros y unos: <span class="m">1011</span>.</li><li>Acotación: escribe en cada casilla solo el número de milímetros.</li><li>Vistas: pulsa los cuadrados de la plantilla para pintarlos; vuelve a pulsar para borrarlos.</li>`,
   bio:`<li>Casi todas las preguntas son de elegir una opción: pulsa la que creas correcta.</li><li>En las de ADN escribe las letras seguidas: <span class="m">ATGC</span>.</li><li>Los porcentajes, solo el número: <span class="m">25</span>.</li>`,
   ing:`<li>Elige una opción o escribe la palabra que falta.</li><li>Da igual escribir con mayúsculas o minúsculas.</li><li>Escribe solo la palabra o palabras que faltan, no la frase entera.</li>`,
-  len:`<li>Casi todas las preguntas son de elegir una opción: pulsa la que creas correcta.</li><li>Lee la frase entera antes de contestar.</li>`};
+  len:`<li>Casi todas las preguntas son de elegir una opción: pulsa la que creas correcta.</li><li>Lee la frase entera antes de contestar.</li>`,
+  gh:`<li>Muchas preguntas son de elegir una opción: pulsa la que creas correcta.</li><li>En las de mapas, horas y población escribe solo el número: <span class="m">12,5</span>.</li><li>Los decimales, con coma o punto.</li>`};
 
 /* ---------- pantalla de inicio ---------- */
 const chip=(lab,on,attrs='')=>`<button class="chip" aria-pressed="${on}" ${attrs}>${lab}</button>`;
@@ -1271,6 +1481,8 @@ function drawSetup(){
   document.querySelectorAll('#modes .chip').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===cfg.mode));
   $('tps').innerHTML=tpsOf(cfg.lv).map(t=>chip(t.name,cfg.tp.includes(t.id),`data-tp="${t.id}"`)).join('');
   $('dfs').innerHTML=[1,2,3,4,0].map(i=>chip(DF[i],cfg.diff===i,`data-df="${i}"`)).join('');
+  $('pkW').hidden=!(cfg.mode==='prac'&&KS.includes(cfg.sub));
+  $('pks').innerHTML=[['pro','<b>Problemas</b><span>Situaciones con enunciado y datos.</span>'],['eje','<b>Ejercicios</b><span>Cálculos y preguntas directas.</span>'],['all','<b>Los dos</b><span>Mezclados.</span>']].map(([k,l])=>chip(l,cfg.pk===k,`data-pk="${k}"`)).join('');
   $('cntW').hidden=cfg.mode!=='quiz';
   $('cnts').innerHTML=[5,10,15,20].map(c=>chip(c+' preguntas',cfg.cnt===c,`data-c="${c}"`)).join('');
   $('go').textContent=cfg.mode==='quiz'?'Empezar el cuestionario':'Empezar a practicar';
@@ -1283,6 +1495,7 @@ $('setup').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
   if(b.dataset.sub){if(cfg.sub!==b.dataset.sub){cfg.sub=b.dataset.sub;cfg.tp=null;fixCfg()}}
   else if(b.dataset.lv){cfg.lv=b.dataset.lv;cfg.tp=tpsOf(cfg.lv).map(t=>t.id)}
   else if(b.dataset.m)cfg.mode=b.dataset.m;
+  else if(b.dataset.pk)cfg.pk=b.dataset.pk;
   else if(b.dataset.tp){const i=cfg.tp.indexOf(b.dataset.tp);i<0?cfg.tp.push(b.dataset.tp):cfg.tp.splice(i,1)}
   else if(b.dataset.df)cfg.diff=+b.dataset.df;
   else if(b.dataset.c)cfg.cnt=+b.dataset.c;
@@ -1313,19 +1526,21 @@ $('sTp').onchange=()=>{G.fTp=$('sTp').value;next()};
 $('sDf').onchange=()=>{cfg.diff=+$('sDf').value;save();next()};
 
 function next(){
-  let t,d,lv=cfg.lv;
-  if(G.kind==='prac'){t=G.fTp==='all'?tById(P(cfg.tp)):tById(G.fTp);d=cfg.diff||R(1,4)}
-  else{G.i++;if(G.i>=G.plan.length)return finish();const it=G.plan[G.i];t=tById(it.tp);d=it.d;lv=it.lv}
-  const p=make(t,d,G.cur&&G.cur.p.q);
+  let t,d,lv=cfg.lv,p,miss=false;
+  if(G.kind==='prac'){const pk=KS.includes(cfg.sub)?cfg.pk:'all',pool=G.fTp==='all'?cfg.tp:[G.fTp];let n=0;
+    do{t=tById(P(pool));d=cfg.diff||R(1,4);p=make(t,d,G.cur&&G.cur.p.q);n++}while(pk!=='all'&&kindOf(p)!==pk&&n<120);
+    miss=pk!=='all'&&kindOf(p)!==pk}
+  else{G.i++;if(G.i>=G.plan.length)return finish();const it=G.plan[G.i];t=tById(it.tp);d=it.d;lv=it.lv;p=make(t,d,G.cur&&G.cur.p.q)}
   G.cur={p,t,d,lv,done:false,sel:null};
   $('pracSel').hidden=G.kind!=='prac';
   $('progW').hidden=G.kind==='prac';
   if(G.kind!=='prac')$('prog').style.width=(G.i/G.plan.length*100)+'%';
   drawScore();
-  $('tag').innerHTML=`<b>${t.name}</b> · ${DF[d]}${G.kind==='test'?` · ${LVN[lv]}`:''}${G.kind!=='prac'?` · Pregunta ${G.i+1} de ${G.plan.length}`:''}`;
+  $('tag').innerHTML=`<b>${t.name}</b> · ${DF[d]}${G.kind==='test'?` · ${LVN[lv]}`:''}${G.kind!=='prac'?` · Pregunta ${G.i+1} de ${G.plan.length}`:''}${G.kind==='prac'&&KS.includes(cfg.sub)&&cfg.pk!=='all'?` · ${miss?`<i>Este tema no tiene ${cfg.pk==='pro'?'problemas':'ejercicios'} en esta dificultad</i>`:PKN[cfg.pk]}`:''}`;
   $('q').innerHTML=p.q;
   const a=p.a;
   if(a.t==='num')$('ans').innerHTML=`<label>Respuesta <input id="in0" autocomplete="off" spellcheck="false" placeholder="Tu respuesta"></label>`;
+  else if(a.t==='cota'||a.t==='grid')$('ans').innerHTML='';
   else if(a.t==='txt')$('ans').innerHTML=`<label>Respuesta <input id="in0" class="wide" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Escribe aquí"></label>`;
   else if(a.t==='ch')$('ans').innerHTML=`<div class="opts" role="radiogroup">${a.o.map((o,i)=>`<button class="opt" role="radio" aria-pressed="false" aria-checked="false" data-o="${i}"><span class="m">${o}</span></button>`).join('')}</div>`;
   else $('ans').innerHTML=a.l.map((l,i)=>`<label>${l} = <input id="in${i}" autocomplete="off" spellcheck="false"></label>`).join('');
@@ -1337,34 +1552,40 @@ function drawScore(){
   if(G.kind==='prac')$('score').innerHTML=G.n?`Aciertos <b>${G.ok}</b> de ${G.n} · Racha <b>${G.streak}</b>`:'Resuelve y pulsa «Comprobar solución»';
   else $('score').innerHTML=`${G.kind==='test'?'Prueba de nivel':'Cuestionario'} · Aciertos <b>${G.ok}</b>`;
 }
+$('q').addEventListener('click',e=>{const b=e.target.closest('.gg .gc');if(!b||b.tagName!=='BUTTON'||G.cur.done)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true')});
 $('ans').addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b||G.cur.done)return;document.querySelectorAll('.opt').forEach(o=>{o.setAttribute('aria-pressed','false');o.setAttribute('aria-checked','false')});b.setAttribute('aria-pressed','true');b.setAttribute('aria-checked','true');G.cur.sel=+b.dataset.o});
 
-const parse=s=>{s=String(s).trim().replace(/[−–—]/g,'-').replace(/\s+/g,'').replace(/^[^=]*=/,'').replace(/,/g,'.').replace(/[^0-9.)]+$/,'');
+const parse=s=>{s=String(s).trim().replace(/[−–—]/g,'-').replace(/\s+/g,'').replace(/^[^=]*=/,'').replace(/^[øØ⌀]/,'').replace(/,/g,'.').replace(/[^0-9.)]+$/,'');
   if(/^[-+]?(\d+\.?\d*|\.\d+)\/[-+]?(\d+\.?\d*|\.\d+)$/.test(s)){const [a,b]=s.split('/');return +b===0?NaN:+a/+b}
   if(/^[-+]?(\d+\.?\d*|\.\d+)$/.test(s))return +s;return NaN};
 const near=(x,a,v)=>{const tol=a.tol!=null?a.tol:(Math.abs(v*100-Math.round(v*100))<1e-6?1e-6:0.006);return Math.abs(x-v)<=tol+1e-9};
 const normT=s=>String(s).toLowerCase().replace(/[’`´]/g,"'").replace(/[.!?¡¿,;:"]/g,' ').replace(/\s+/g,' ').trim();
-const ansText=a=>a.t==='num'?(a.s||n(a.v)):a.t==='txt'?(a.s||a.v[0]):a.t==='ch'?a.o[a.i]:a.l.map((l,i)=>`${l} = ${a.s[i]}`).join(';  ');
+const ansText=a=>a.t==='num'?(a.s||n(a.v)):a.t==='txt'?(a.s||a.v[0]):a.t==='ch'?a.o[a.i]:a.t==='grid'?'mira las vistas dibujadas en la solución':a.l.map((l,i)=>`${l} = ${a.s[i]}`).join(';  ');
 
 function check(skip){
   const c=G.cur;if(c.done)return;const a=c.p.a;let ok=false,given='';
   if(!skip){
     if(a.t==='ch'){if(c.sel==null){$('warn').textContent='Elige una de las opciones.';return}ok=c.sel===a.i;given=a.o[c.sel]}
+    else if(a.t==='grid'){const res=a.g.map((g,i)=>[...document.querySelectorAll(`#q .gg[data-g="${i}"] .gc[aria-pressed="true"]`)].map(b=>[+b.dataset.c,+b.dataset.r]));
+      if(res.some(r=>!r.length)){$('warn').textContent='Pulsa los cuadrados para dibujar cada vista.';return}
+      const nz=arr=>{const mc=Math.min(...arr.map(p=>p[0])),mr=Math.min(...arr.map(p=>p[1]));return arr.map(([x,y])=>`${x-mc},${y-mr}`).sort().join('|')};
+      c.gok=a.g.map((g,i)=>nz(res[i])===nz(g.s.map(s=>s.split(',').map(Number))));ok=c.gok.every(Boolean);given=c.gok.map((o,i)=>`${a.g[i].n}: ${o?'bien':'mal'}`).join(';  ')}
     else if(a.t==='txt'){const raw=$('in0').value;if(!raw.trim()){$('warn').textContent='Escribe tu respuesta.';$('in0').focus();return}
       given=raw;ok=a.v.some(v=>normT(v)===normT(raw))}
     else{const k=a.t==='num'?1:a.l.length,vals=[];for(let i=0;i<k;i++){const raw=$('in'+i).value,x=parse(raw);if(raw.trim()===''||isNaN(x)){$('warn').textContent='Escribe un número en cada casilla (puedes usar fracciones como 3/4 y decimales con coma).';$('in'+i).focus();return}vals.push(x)}
       given=a.t==='num'?$('in0').value:a.l.map((l,i)=>`${l} = ${$('in'+i).value}`).join(';  ');
       if(a.t==='num')ok=[a.v,...(a.alt||[])].some(v=>near(vals[0],a,v));
-      else if(a.t==='tup')ok=a.v.every((v,i)=>near(vals[i],a,v));
+      else if(a.t==='tup'||a.t==='cota')ok=a.v.every((v,i)=>near(vals[i],a,v));
       else{const s1=vals.slice().sort((x,y)=>x-y),s2=a.v.slice().sort((x,y)=>x-y);ok=s2.every((v,i)=>near(s1[i],a,v))}}
   }
   c.done=true;$('warn').textContent='';$('chkW').hidden=true;
-  document.querySelectorAll('#ans input').forEach(i=>{i.disabled=true;i.classList.add(ok?'okk':'ko')});
+  document.querySelectorAll('#card input').forEach(i=>{i.disabled=true;i.classList.add(ok?'okk':'ko')});
+  if(a.t==='grid'){document.querySelectorAll('#q .gc').forEach(b=>b.disabled=true);document.querySelectorAll('#q .gg[data-g]').forEach((g,i)=>g.classList.add(skip?'ko':c.gok[i]?'okk':'ko'))}
   if(a.t==='ch')document.querySelectorAll('.opt').forEach((o,i)=>{o.disabled=true;if(i===a.i)o.classList.add('okk');else if(i===c.sel)o.classList.add('ko')});
   if(ok){$('okTop').hidden=false;$('okTop').innerHTML='¡Correcto!';}
   else{$('bad').hidden=false;$('bad').innerHTML=`Incorrecto${skip?' (sin responder)':''}<small>Solución correcta: <span class="m">${ansText(a)}</span></small>`}
   $('steps').innerHTML=c.p.st.map(s=>`<li>${s}</li>`).join('');$('sol').hidden=false;$('nextW').hidden=false;
-  G.hist.push({t:c.t.name,lv:c.lv,d:c.d,q:c.p.q,st:c.p.st,ans:ansText(a),given:skip?'(sin responder)':given,ok});
+  G.hist.push({t:c.t.name,lv:c.lv,d:c.d,q:(a.t==='grid'||a.t==='cota')?$('q').innerHTML.replace(/ id="in\d+"/g,''):c.p.q,st:c.p.st,ans:ansText(a),given:skip?'(sin responder)':given,ok});
   if(ok)G.ok++;
   if(G.kind==='prac'){G.n++;G.streak=ok?G.streak+1:0}
   tot.n++;if(ok)tot.ok++;store.set(SK,tot);hstat();
