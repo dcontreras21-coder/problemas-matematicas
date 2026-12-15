@@ -16,11 +16,15 @@
 --red:light-dark(#cf1f39,#ff6f80);--redbg:light-dark(#fde9ec,#3b1621);
 --green:light-dark(#0f7d47,#45d98e);--greenbg:light-dark(#e2f5ea,#0f3324);
 --chip:light-dark(#edf2fc,#18264a);
---g1:light-dark(#10c4a8,#0a5c55);--g2:light-dark(#1f6fe5,#14347a);--g3:light-dark(#ff6b5a,#7a2a3a);--margin:light-dark(#f08a96,#a8434f)}
+--g1:light-dark(#10c4a8,#0a5c55);--g2:light-dark(#1f6fe5,#14347a);--g3:light-dark(#ff5a6e,#7a2a3a);--g4:light-dark(#8b3dff,#3b1f7a);--g5:light-dark(#ffb52e,#6b4a12);--b1:light-dark(rgba(255,226,64,.55),rgba(255,200,60,.22));--b2:light-dark(rgba(255,64,170,.45),rgba(220,60,160,.22));--b3:light-dark(rgba(0,240,210,.45),rgba(0,200,180,.2));--b4:light-dark(rgba(120,90,255,.45),rgba(110,80,255,.22));--margin:light-dark(#f08a96,#a8434f)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background-color:var(--g2);background-image:linear-gradient(rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.09) 1px,transparent 1px),linear-gradient(140deg,var(--g1) 0%,var(--g2) 48%,var(--g3) 100%);background-size:24px 24px,24px 24px,100% 100%;background-attachment:fixed;color:var(--ink);font:16.5px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.1) 1px,transparent 1px),linear-gradient(125deg,var(--g1),var(--g2),var(--g4),var(--g3),var(--g5),var(--g1));background-size:24px 24px,24px 24px,400% 400%;animation:fondo 20s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:-25%;z-index:-1;pointer-events:none;background:radial-gradient(circle at 22% 28%,var(--b1),transparent 28%),radial-gradient(circle at 78% 68%,var(--b2),transparent 30%),radial-gradient(circle at 62% 18%,var(--b3),transparent 24%),radial-gradient(circle at 30% 82%,var(--b4),transparent 26%);filter:blur(10px);animation:burbujas 26s ease-in-out infinite alternate}
+@keyframes fondo{0%{background-position:0 0,0 0,0% 30%}50%{background-position:0 0,0 0,60% 70%}100%{background-position:0 0,0 0,100% 40%}}
+@keyframes burbujas{0%{transform:translate(0,0) rotate(0deg) scale(1)}50%{transform:translate(4%,-3%) rotate(12deg) scale(1.08)}100%{transform:translate(-4%,3%) rotate(-10deg) scale(.96)}}
+body{background-color:var(--g2);position:relative;color:var(--ink);font:16.5px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 .band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
 header{background:transparent;color:#fff;text-shadow:0 1px 12px rgba(0,0,0,.18);padding-block:clamp(22px,4vw,44px)}
 header .in,main{max-width:1100px;margin:0 auto}
@@ -98,7 +102,7 @@ table.ft th{background:var(--chip);font-weight:500}
 .iso .ia{stroke:var(--red);stroke-width:2}.iso .iah{fill:var(--red)}.iso .it{fill:var(--red);font:700 15px system-ui,sans-serif;text-anchor:middle}
 .gds{display:flex;flex-wrap:wrap;gap:16px}.gd{display:flex;flex-direction:column;gap:6px;font-size:15px}
 .gg{display:grid;gap:0;border:2px solid var(--line);border-radius:6px;overflow:hidden;width:max-content;background:var(--card)}
-.gg .gc{width:30px;height:30px;padding:0;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;cursor:pointer}
+.gg .gc{width:40px;height:40px;padding:0;border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);background:transparent;cursor:pointer}
 .gg .gc[aria-pressed="true"],.gg .gc.on{background:var(--blue)}.gg .gc:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
 .gg.st .gc{width:22px;height:22px;cursor:default}.gg.okk{border-color:var(--green)}.gg.ko{border-color:var(--red)}
 .cd{display:block;white-space:pre;font-family:ui-monospace,Consolas,monospace;font-size:16px;background:var(--chip);padding:10px 14px;border-radius:8px;margin-top:10px;overflow-x:auto;line-height:1.5}
@@ -136,7 +140,7 @@ summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:8px}
 [hidden]{display:none!important}
 @media(max-width:820px){.grid,.res{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:560px){.sheet{padding:18px 16px 18px 34px}.sheet::before{left:18px}.mode,.opts{grid-template-columns:minmax(0,1fr)}.q{font-size:18px}.ans input{width:7.5em}.ans input.wide{width:100%}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}body::before,body::after{animation:none}}
 </style>
 </head>
 <body>
@@ -1130,13 +1134,12 @@ const hidden=(Hm,X,Y)=>{const H=(a,b)=>a>=0&&b>=0&&a<X&&b<Y?Hm[a][b]:0;
 const connected=(Hm,X,Y)=>{const cells=[];for(let x=0;x<X;x++)for(let y=0;y<Y;y++)if(Hm[x][y])cells.push(x+','+y);if(!cells.length)return false;const seen=new Set([cells[0]]),st=[cells[0]];
   while(st.length){const [x,y]=st.pop().split(',').map(Number);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{const k=(x+a)+','+(y+b);if(cells.includes(k)&&!seen.has(k)){seen.add(k);st.push(k)}})}return seen.size===cells.length};
 add('vistas','Vistas: planta, alzado y perfil',['e1','e2','e3','e4'],d=>{
-  const X=d===1?R(2,3):d===2?3:d===3?3:R(3,4),Y=d===1?2:d===2?R(2,3):3,hm=d<=2?2:3,want=d===1?['alzado']:d===2?[P(['planta','perfil'])]:d===3?['alzado','planta']:['alzado','planta','perfil'];
+  const X=d===1?R(2,3):d===2?3:d===3?3:R(3,4),Y=d===1?2:d===2?R(2,3):3,hm=d<=2?2:3,want=['alzado','perfil','planta'];
   let Hm,V,k=0;
   do{Hm=Array.from({length:X},()=>Array.from({length:Y},()=>d>=3&&Math.random()<.2?0:R(1,hm)));
     for(let x=1;x<X;x++)for(let y=1;y<Y;y++)Hm[x][y]=Math.max(Hm[x][y],Hm[x-1][y-1]);V=views(Hm,X,Y);k++}
-  while(k<400&&(!connected(Hm,X,Y)||hidden(Hm,X,Y)||Hm[0][0]===0||want.some(n=>n!=='planta'&&V[n].s.length===V[n].w*V[n].h)||(d>=3&&Hm.flat().every(v=>v===Hm[0][0]))));
-  const gw=Math.max(X,Y)+2,gh=Math.max(...Hm.flat(),Y)+2;
-  return {q:`<p>Mira la pieza hecha con cubos. La flecha <b>A</b> indica desde dónde se mira el <b>alzado</b> y la <b>P</b> el <b>perfil izquierdo</b>; la <b>planta</b> se ve desde arriba. Dibuja ${want.length>1?'las vistas':'la vista'} que se pide${want.length>1?'n':''} pulsando los cuadrados de la plantilla: cada cubo es un cuadrado.</p><div class="vw"><div class="isow">${isoSvg(Hm,X,Y)}</div><div class="gds">${want.map((n,i)=>gridHtml(i,VW_[n],gw,gh)).join('')}</div></div><p class="small">Sistema europeo: en la planta, la parte delantera de la pieza queda abajo; en el perfil izquierdo, queda a la derecha. Puedes dibujar en cualquier parte de la plantilla.</p>`,
+  while(k<400&&(!connected(Hm,X,Y)||Math.max(...Hm.flat())<2||hidden(Hm,X,Y)||Hm[0][0]===0||(d>=2&&want.every(n=>V[n].s.length===V[n].w*V[n].h))||(d>=3&&Hm.flat().every(v=>v===Hm[0][0]))));
+  return {q:`<p>Mira la pieza hecha con cubos. La flecha <b>A</b> indica desde dónde se mira el <b>alzado</b> y la <b>P</b> el <b>perfil izquierdo</b>; la <b>planta</b> se ve desde arriba. Dibuja sus tres vistas pulsando los cuadrados de cada plantilla: cada cubo es un cuadrado. Cada plantilla tiene el tamaño justo de esa vista de la pieza.</p><div class="vw"><div class="isow">${isoSvg(Hm,X,Y)}</div><div class="gds">${want.map((n,i)=>gridHtml(i,VW_[n],V[n].w,V[n].h)).join('')}</div></div><p class="small">Sistema europeo: en la planta, la parte delantera de la pieza queda abajo; en el perfil izquierdo, queda a la derecha.</p>`,
     a:{t:'grid',g:want.map(n=>({n:VW_[n],s:V[n].s,w:V[n].w,h:V[n].h}))},kind:'eje',
     st:[`Alzado: miramos la pieza de frente (flecha A) y vemos su silueta, con la altura de cada columna. Planta: desde arriba, un cuadrado por cada columna de cubos. Perfil izquierdo: desde la izquierda (flecha P).`,
       `Un cubo que está detrás de otro no añade cuadrados: en cada vista solo cuenta lo que se ve.`,
@@ -1567,9 +1570,9 @@ function check(skip){
   if(!skip){
     if(a.t==='ch'){if(c.sel==null){$('warn').textContent='Elige una de las opciones.';return}ok=c.sel===a.i;given=a.o[c.sel]}
     else if(a.t==='grid'){const res=a.g.map((g,i)=>[...document.querySelectorAll(`#q .gg[data-g="${i}"] .gc[aria-pressed="true"]`)].map(b=>[+b.dataset.c,+b.dataset.r]));
-      if(res.some(r=>!r.length)){$('warn').textContent='Pulsa los cuadrados para dibujar cada vista.';return}
-      const nz=arr=>{const mc=Math.min(...arr.map(p=>p[0])),mr=Math.min(...arr.map(p=>p[1]));return arr.map(([x,y])=>`${x-mc},${y-mr}`).sort().join('|')};
-      c.gok=a.g.map((g,i)=>nz(res[i])===nz(g.s.map(s=>s.split(',').map(Number))));ok=c.gok.every(Boolean);given=c.gok.map((o,i)=>`${a.g[i].n}: ${o?'bien':'mal'}`).join(';  ')}
+      if(res.some(r=>!r.length)){$('warn').textContent='Pulsa los cuadrados para dibujar las tres vistas.';return}
+      const key=arr=>arr.map(p=>p.join(',')).sort().join('|');
+      c.gok=a.g.map((g,i)=>key(res[i])===key(g.s.map(s=>s.split(',').map(Number))));ok=c.gok.every(Boolean);given=c.gok.map((o,i)=>`${a.g[i].n}: ${o?'bien':'mal'}`).join(';  ')}
     else if(a.t==='txt'){const raw=$('in0').value;if(!raw.trim()){$('warn').textContent='Escribe tu respuesta.';$('in0').focus();return}
       given=raw;ok=a.v.some(v=>normT(v)===normT(raw))}
     else{const k=a.t==='num'?1:a.l.length,vals=[];for(let i=0;i<k;i++){const raw=$('in'+i).value,x=parse(raw);if(raw.trim()===''||isNaN(x)){$('warn').textContent='Escribe un número en cada casilla (puedes usar fracciones como 3/4 y decimales con coma).';$('in'+i).focus();return}vals.push(x)}
