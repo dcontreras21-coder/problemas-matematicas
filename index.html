@@ -90,7 +90,7 @@ table.ft th{background:var(--chip);font-weight:500}
 .ans input{font:inherit;font-size:18px;width:9em;min-height:46px;padding:8px 12px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
 .ans input.wide{width:16em;max-width:100%}
 #pkW{margin-top:14px}
-.acot{position:relative;max-width:520px;margin:12px 0 4px}.acot svg{display:block;width:100%;height:auto}
+.acotw{overflow-x:auto;margin:12px 0 4px}.acot{position:relative;max-width:520px;min-width:380px}.acot svg{display:block;width:100%;height:auto}
 .acot .gl{stroke:var(--line);stroke-width:.7}.acot .pc{fill:color-mix(in srgb,var(--blue) 14%,transparent);stroke:var(--ink);stroke-width:2.4;stroke-linejoin:round}
 .acot .hole{fill:var(--card);stroke:var(--ink);stroke-width:2.4}.acot .ax{stroke:var(--mute);stroke-width:1;stroke-dasharray:8 3 2 3}
 .acot .dl,.acot .el{stroke:var(--blue);stroke-width:1.3}.acot .el{stroke-width:.9}.acot .ar{fill:var(--blue)}
@@ -1068,44 +1068,99 @@ const MTL=[[1,'¿De qué material está hecha principalmente una mesa de pino?',
 [4,'¿Qué es el acero?','Una aleación de hierro con un poco de carbono',['Un metal puro','Una aleación de cobre y cinc','Un plástico duro'],'El latón es cobre con cinc; el bronce, cobre con estaño.'],[4,'¿Qué es un material termoestable?','Un plástico que no se puede volver a fundir y moldear',['Un plástico que se ablanda con el calor','Un metal resistente al calor','Una cerámica'],'Los termoplásticos sí se pueden volver a fundir y reciclar más fácilmente.'],[4,'¿Qué es un material compuesto?','La combinación de dos o más materiales con propiedades mejores',['Un metal puro','Un material reciclado','Un mineral'],'Ejemplos: fibra de carbono, hormigón armado.'],[4,'¿Qué significa que un material sea biodegradable?','Que los seres vivos lo descomponen de forma natural',['Que es reciclable','Que no se rompe','Que se disuelve en agua'],'El papel es biodegradable; la mayoría de plásticos no lo son.']];
 add('mtl','Materiales y estructuras',['e1','e2','e3'],bank('mtl',MTL));
 /* ---------- Tecnología: acotación ---------- */
-const CP=26,AM_=3;
-const acSvg=(W,H,poly,holes,dims,vals,unitTxt)=>{
-  const VW=(W+2*AM_)*CP,VH=(H+2*AM_)*CP,X=x=>(AM_+x)*CP,Y=y=>(AM_+y)*CP;let s='';
-  for(let i=0;i<=W+2*AM_;i++)s+=`<line class="gl" x1="${i*CP}" y1="0" x2="${i*CP}" y2="${VH}"/>`;
-  for(let j=0;j<=H+2*AM_;j++)s+=`<line class="gl" x1="0" y1="${j*CP}" x2="${VW}" y2="${j*CP}"/>`;
+const CP=26,ML_=1,MT_=3.4,MR_=4.6,MB_=1;
+/* dims: {t:'h',a,b,y,ea,eb} cota horizontal entre x=a y x=b, línea en y, líneas auxiliares desde y=ea / y=eb
+         {t:'v',a,b,x,ea,eb} cota vertical;  {t:'d',h} diámetro */
+const acSvg=(W,H,poly,holes,dims,vals)=>{
+  const VW=(ML_+W+MR_)*CP,VH=(MT_+H+MB_)*CP,X=x=>(ML_+x)*CP,Y=y=>(MT_+y)*CP;let s='';
+  for(let i=0;i<=ML_+W+MR_;i++)s+=`<line class="gl" x1="${i*CP}" y1="0" x2="${i*CP}" y2="${VH}"/>`;
+  for(let j=0;j<=MT_+H+MB_;j++)s+=`<line class="gl" x1="0" y1="${j*CP}" x2="${VW}" y2="${j*CP}"/>`;
   s+=`<polygon class="pc" points="${poly.map(([x,y])=>X(x)+','+Y(y)).join(' ')}"/>`;
   holes.forEach(h=>{s+=`<circle class="hole" cx="${X(h.cx)}" cy="${Y(h.cy)}" r="${h.r*CP}"/><line class="ax" x1="${X(h.cx-h.r-.6)}" y1="${Y(h.cy)}" x2="${X(h.cx+h.r+.6)}" y2="${Y(h.cy)}"/><line class="ax" x1="${X(h.cx)}" y1="${Y(h.cy-h.r-.6)}" x2="${X(h.cx)}" y2="${Y(h.cy+h.r+.6)}"/>`});
   const ar=(x,y,dx,dy)=>{const px=-dy,py=dx;return `<polygon class="ar" points="${x},${y} ${x+dx*8+px*3.2},${y+dy*8+py*3.2} ${x+dx*8-px*3.2},${y+dy*8-py*3.2}"/>`};
-  let inp='';
+  const ext=new Set();let inp='';
+  const el=(x1,y1,x2,y2)=>{const k=[x1,y1,x2,y2].map(Math.round).join();if(ext.has(k))return '';ext.add(k);return `<line class="el" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}"/>`};
   dims.forEach((m,i)=>{let mx,my;
-    if(m.t==='h'){const y=Y(m.y),x1=X(m.a),x2=X(m.b),e=Y(m.e),sg=m.y>m.e?1:-1;
-      s+=`<line class="el" x1="${x1}" y1="${e+sg*3}" x2="${x1}" y2="${y+sg*6}"/><line class="el" x1="${x2}" y1="${e+sg*3}" x2="${x2}" y2="${y+sg*6}"/><line class="dl" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>`+ar(x1,y,1,0)+ar(x2,y,-1,0);mx=(x1+x2)/2;my=y}
-    else if(m.t==='v'){const x=X(m.x),y1=Y(m.a),y2=Y(m.b),e=X(m.e),sg=m.x>m.e?1:-1;
-      s+=`<line class="el" x1="${e+sg*3}" y1="${y1}" x2="${x+sg*6}" y2="${y1}"/><line class="el" x1="${e+sg*3}" y1="${y2}" x2="${x+sg*6}" y2="${y2}"/><line class="dl" x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/>`+ar(x,y1,0,1)+ar(x,y2,0,-1);mx=x;my=(y1+y2)/2}
-    else{const h=m.h,c=Math.SQRT1_2,ax=X(h.cx-h.r*c),ay=Y(h.cy+h.r*c),bx=X(h.cx+h.r*c),by=Y(h.cy-h.r*c),ex=bx+1.5*CP,ey=by-1.5*CP;
-      s+=`<line class="dl" x1="${ax}" y1="${ay}" x2="${ex}" y2="${ey}"/>`+ar(ax,ay,c,-c)+ar(bx,by,-c,c);mx=ex+.9*CP;my=ey-.25*CP}
+    if(m.t==='h'){const y=Y(m.y),x1=X(m.a),x2=X(m.b);
+      [[x1,m.ea],[x2,m.eb]].forEach(([x,e])=>{const ey=Y(e),sg=m.y>e?1:-1;s+=el(x,ey+sg*3,x,y+sg*6)});
+      s+=`<line class="dl" x1="${x1}" y1="${y}" x2="${x2}" y2="${y}"/>`+ar(x1,y,1,0)+ar(x2,y,-1,0);mx=(x1+x2)/2;my=y}
+    else if(m.t==='v'){const x=X(m.x),y1=Y(m.a),y2=Y(m.b);
+      [[y1,m.ea],[y2,m.eb]].forEach(([y,e])=>{const ex=X(e),sg=m.x>e?1:-1;s+=el(ex+sg*3,y,x+sg*6,y)});
+      s+=`<line class="dl" x1="${x}" y1="${y1}" x2="${x}" y2="${y2}"/>`+ar(x,y1,0,1)+ar(x,y2,0,-1);mx=x;my=(y1+y2)/2}
+    else{const h=m.h,c=Math.SQRT1_2,ax=X(h.cx-h.r*c),ay=Y(h.cy+h.r*c),bx=X(h.cx+h.r*c),by=Y(h.cy-h.r*c),ex=bx+1.2*CP,ey=by-1.2*CP;
+      s+=`<line class="dl" x1="${ax}" y1="${ay}" x2="${ex}" y2="${ey}"/>`+ar(ax,ay,c,-c)+ar(bx,by,-c,c);mx=ex+.7*CP;my=ey-.2*CP}
     const lab=m.t==='d'?'Ø ':'';
     if(vals)s+=`<rect class="vb" x="${mx-24}" y="${my-10}" width="48" height="20" rx="4"/><text class="vt" x="${mx}" y="${my+5}">${lab}${vals[i]}</text>`;
     else inp+=`<input id="in${i}" class="ci" style="left:${mx/VW*100}%;top:${my/VH*100}%" inputmode="decimal" autocomplete="off" placeholder="${m.l}" aria-label="Cota ${m.l}${lab?' (diámetro)':''} en mm">`});
-  return `<div class="acot"${vals?' style="max-width:420px"':''}><svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Pieza para acotar">${s}</svg>${inp}</div>${unitTxt?`<p class="small">${unitTxt}</p>`:''}`};
+  return `<div class="acotw"><div class="acot"${vals?' style="max-width:440px"':''}><svg viewBox="0 0 ${VW} ${VH}" role="img" aria-label="Pieza para acotar">${s}</svg>${inp}</div></div>`};
+/* Cadena de cotas: parciales entre puntos seguidos y, si hay más de dos puntos, la total */
+const chain=(t,pts,pos,posT,feat)=>{const out=[];
+  for(let i=0;i+1<pts.length;i++)out.push({t,a:pts[i],b:pts[i+1],ia:i,ib:i+1,[t==='h'?'y':'x']:pos,ea:feat[i],eb:feat[i+1]});
+  if(pts.length>2)out.push({t,a:pts[0],b:pts[pts.length-1],ia:0,ib:pts.length-1,[t==='h'?'y':'x']:posT,ea:feat[0],eb:feat[pts.length-1],tot:1});
+  return out};
 add('acot','Acotación de piezas',['e1','e2','e3','e4'],d=>{
-  let W,H,poly,holes=[],dims,u=10,esc='';
-  if(d===1){W=R(3,8);H=R(2,5);poly=[[0,0],[W,0],[W,H],[0,H]];dims=[{t:'h',a:0,b:W,y:H+1.5,e:H,v:W,n:'ancho total'},{t:'v',a:0,b:H,x:W+1.5,e:W,v:H,n:'alto total'}]}
+  let W,H,poly,holes=[],u=10,px,pxF,py,pyF,h=null;
+  /* px: coordenadas x que hay que situar (y la y desde donde sale su línea auxiliar, arriba);
+     py: coordenadas y que hay que situar (y la x desde donde sale su línea auxiliar, a la derecha) */
+  if(d===1){W=R(3,8);H=R(2,5);poly=[[0,0],[W,0],[W,H],[0,H]];px=[0,W];pxF=[0,0];py=[0,H];pyF=[W,W]}
   else if(d===2){W=R(5,8);H=R(4,6);const cw=R(2,W-2),ch=R(1,H-2);poly=[[0,0],[W-cw,0],[W-cw,ch],[W,ch],[W,H],[0,H]];
-    dims=[{t:'h',a:0,b:W,y:H+1.5,e:H,v:W,n:'ancho total'},{t:'v',a:0,b:H,x:-1.5,e:0,v:H,n:'alto total'},{t:'h',a:0,b:W-cw,y:-1.5,e:0,v:W-cw,n:'ancho de la parte alta'},{t:'v',a:ch,b:H,x:W+1.5,e:W,v:H-ch,n:'alto del escalón de la derecha'}]}
-  else if(d===3){u=5;W=R(6,9);H=R(5,7);const D=P([2,2,4]),r=D/2,cx=R(r+1,W-r-1),cy=R(r+1,H-r-1),h={cx,cy,r};holes=[h];poly=[[0,0],[W,0],[W,H],[0,H]];
-    dims=[{t:'h',a:0,b:cx,y:H+1.2,e:H,v:cx,n:'distancia del borde izquierdo al centro del agujero'},{t:'h',a:0,b:W,y:H+2.5,e:H,v:W,n:'ancho total'},{t:'v',a:0,b:H,x:-1.5,e:0,v:H,n:'alto total'},{t:'v',a:cy,b:H,x:W+1.5,e:W,v:H-cy,n:'altura del centro del agujero sobre la base'},{t:'d',h,v:D,n:'diámetro del agujero'}]}
-  else{u=10;esc='El dibujo está a escala 1:2 (lo dibujado mide la mitad que la pieza real). En el papel cada cuadro mide 5 mm.';W=R(6,8);H=R(5,7);const cw=R(2,W-4),ch=R(1,H-4),h={cx:R(2,W-cw-2>2?W-cw-2:2),cy:R(ch+2,H-2),r:1};holes=[h];
+    px=[0,W-cw,W];pxF=[0,0,ch];py=[0,ch,H];pyF=[W-cw,W,W]}
+  else if(d===3){u=5;W=R(6,9);H=R(5,7);const D=P([2,2,4]),r=D/2;h={cx:R(r+1,W-r-1),cy:R(r+1,H-r-1),r};holes=[h];poly=[[0,0],[W,0],[W,H],[0,H]];
+    px=[0,h.cx,W];pxF=[0,h.cy,0];py=[0,h.cy,H];pyF=[W,h.cx,W]}
+  else{W=R(6,8);H=R(5,7);const cw=R(2,W-4),ch=R(1,H-4);h={cx:R(2,W-cw-2),cy:R(ch+2,H-2),r:1};holes=[h];
     poly=[[0,0],[W-cw,0],[W-cw,ch],[W,ch],[W,H],[0,H]];
-    dims=[{t:'h',a:0,b:h.cx,y:H+1.2,e:H,v:h.cx,n:'distancia del borde izquierdo al centro del agujero'},{t:'h',a:0,b:W,y:H+2.5,e:H,v:W,n:'ancho total'},{t:'v',a:0,b:H,x:-1.5,e:0,v:H,n:'alto total'},{t:'v',a:ch,b:H,x:W+1.5,e:W,v:H-ch,n:'alto del escalón de la derecha'},{t:'d',h,v:2,n:'diámetro del agujero'}]}
-  const L='abcdefgh';dims.forEach((m,i)=>m.l=L[i]);const vals=dims.map(m=>m.v*u),cel=d===4?'5 mm en el papel = 10 mm reales':`${u} mm`;
-  const info=d===4?esc:`Cada cuadro de la cuadrícula mide ${u} mm.`;
-  return {q:`Acota la pieza: escribe en cada casilla la medida en milímetros (solo el número). ${info}${acSvg(W,H,poly,holes,dims,null,'')}`,
-    a:{t:'cota',l:dims.map(m=>m.l),v:vals,s:vals.map((v,i)=>(dims[i].t==='d'?'Ø ':'')+v+' mm')},kind:'eje',
+    px=[0,h.cx,W-cw,W];pxF=[0,h.cy,0,ch];py=[0,ch,h.cy,H];pyF=[W-cw,W,h.cx,W]}
+  const dims=[...chain('h',px,-1.3,-2.6,pxF),...chain('v',py,W+1.4,W+3.4,pyF)];if(h)dims.push({t:'d',h,v:2*h.r});
+  dims.forEach(m=>{if(m.t!=='d')m.v=m.b-m.a});
+  const L='abcdefghijk';dims.forEach((m,i)=>m.l=L[i]);const vals=dims.map(m=>m.v*u);
+  const info=d===4?'El dibujo está a escala 1:2 (lo dibujado mide la mitad que la pieza real). En el papel cada cuadro mide 5 mm.':`Cada cuadro de la cuadrícula mide ${u} mm.`;
+  const nombre=m=>m.t==='d'?'diámetro del agujero':`${m.tot?'total ':''}${m.t==='h'?'horizontal':'vertical'}`;
+  return {q:`Acota la pieza: escribe en las casillas las medidas en milímetros (solo el número). ${info} No hace falta rellenarlas todas: basta con que no falte ninguna medida para poder fabricar la pieza.${acSvg(W,H,poly,holes,dims,null)}`,
+    a:{t:'cota',l:dims.map(m=>m.l),v:vals,s:vals.map((v,i)=>(dims[i].t==='d'?'Ø ':'')+v+' mm'),ax:dims.map(m=>m.t),ij:dims.map(m=>m.t==='d'?[0,0]:[m.ia,m.ib]),nx:px.length,ny:py.length},kind:'eje',
     st:[`Cuenta los cuadros que abarca cada cota${d===4?' y multiplica por 10 mm (5 mm del papel × 2 por la escala). Las cotas siempre indican la medida real de la pieza, no la del dibujo':`: cada cuadro son ${u} mm`}.`,
-      ...dims.map(m=>`<b>${m.l}</b> (${m.n}): ${m.v} cuadro${m.v===1?'':'s'} × ${u} mm = <b>${m.v*u} mm</b>${m.t==='d'?' (se escribe con el símbolo Ø)':''}.`),
-      `Así queda la pieza acotada:${acSvg(W,H,poly,holes,dims,vals,'')}`]};
+      ...dims.map((m,i)=>`<b>${m.l}</b> (${nombre(m)}): ${m.v} cuadro${m.v===1?'':'s'} × ${u} mm = <b>${vals[i]} mm</b>.`),
+      `Hay varias formas correctas de acotar. Por ejemplo, puedes dar todas las parciales, o todas las parciales menos una y la total: la que falta se saca restando. Está mal si alguna medida es incorrecta o si falta información (por ejemplo, dos parciales sin la total y sin la tercera parcial).${h?' El diámetro del agujero siempre hay que darlo.':''}`,
+      `Así queda la pieza con todas sus cotas:${acSvg(W,H,poly,holes,dims,vals)}`]};
 });
+/* ¿Las cotas escritas son correctas y suficientes? */
+const cotaCheck=(a,vals)=>{
+  const wrong=vals.map((x,i)=>x!=null&&!(Math.abs(x-a.v[i])<=1e-6));
+  const conn=(ax,n)=>{const p=[...Array(n).keys()],f=i=>p[i]===i?i:(p[i]=f(p[i]));
+    a.ax.forEach((t,k)=>{if(t===ax&&vals[k]!=null&&!wrong[k])p[f(a.ij[k][0])]=f(a.ij[k][1])});return p.every((_,i)=>f(i)===f(0))};
+  const fx=conn('h',a.nx),fy=conn('v',a.ny),fd=a.ax.every((t,k)=>t!=='d'||vals[k]!=null);
+  const why=[];const bad=a.l.filter((l,i)=>wrong[i]);
+  if(bad.length)why.push(`${bad.length>1?'Las cotas':'La cota'} <b>${bad.join(', ')}</b> no ${bad.length>1?'son correctas':'es correcta'}.`);
+  if(!bad.length&&(!fx||!fy))why.push(`Falta información: no se puede saber ${!fx?'alguna medida horizontal':''}${!fx&&!fy?' ni ':''}${!fy?'alguna medida vertical':''}.`);
+  if(!fd)why.push('Falta el diámetro del agujero.');
+  return {ok:!bad.length&&fx&&fy&&fd,wrong,why:why.join(' ')}};
+
+/* ---------- Vistas: ¿hay otra pieza que se vea igual en el dibujo y tenga las vistas dibujadas? ---------- */
+/* Cada rayo de la perspectiva atraviesa una lista fija de cubos posibles; lo que se ve es el primero que existe.
+   Dos piezas se dibujan igual si en cada rayo se ve el mismo tipo de cara en el mismo sitio de la pantalla
+   (un cubo y el que está una posición más atrás y una más abajo se dibujan exactamente igual). */
+const isoRays=(X,Y,Z)=>{const c=Math.cos(Math.PI/6),seen=new Set(),rays=[];
+  for(let u=-(Y+.5)*c;u<=(X+.5)*c;u+=.07)for(let v=-(X+Y+Z+1);v<=1;v+=.07){
+    const list=[];let px=null,py=null,pz=null;
+    for(let s=-v-Z-1;s<=-v+.01;s+=.01){const x=s+u/(2*c),y=s-u/(2*c),z=-s-v,fx=Math.floor(x),fy=Math.floor(y),fz=Math.floor(z);
+      if(fx===px&&fy===py&&fz===pz)continue;const t=fz!==pz&&pz!=null?'t':fy!==py&&py!=null?'f':fx!==px&&px!=null?'l':'t';px=fx;py=fy;pz=fz;
+      if(fx>=0&&fy>=0&&fz>=0&&fx<X&&fy<Y&&fz<Z)list.push([fx,fy,fz,t])}
+    if(!list.length)continue;const k=JSON.stringify(list);if(!seen.has(k)){seen.add(k);rays.push(list)}}
+  return rays};
+const isoSig=(rays,H)=>rays.map(l=>{for(const [x,y,z,t] of l)if(z<H[x][y])return t+(x-y)+','+(x+z);return '-'}).join('|');
+/* res: cuadros pintados [columna,fila] de alzado, perfil y planta */
+const vistaAlt=(p,res)=>{const {X,Y,Z,H}=p;
+  const col=(cells,w,hh)=>{const hs=Array(w).fill(0),cnt=Array(w).fill(0);for(const [c,r] of cells){if(c<0||c>=w||r<0||r>=hh)return null;hs[c]=Math.max(hs[c],hh-r);cnt[c]++}
+    return hs.every((v,i)=>v===cnt[i])?hs:null};   // cada columna tiene que estar llena desde abajo
+  const ha=col(res[0],X,Z),hp=col(res[1],Y,Z);if(!ha||!hp)return false;const hpy=hp.slice().reverse();   // perfil: la parte delantera a la derecha
+  const fill=Array.from({length:X},()=>Array(Y).fill(false));for(const [c,r] of res[2]){if(c<0||c>=X||r<0||r>=Y)return false;fill[c][Y-1-r]=true}
+  const cells=[];for(let x=0;x<X;x++)for(let y=0;y<Y;y++)if(fill[x][y]){const m=Math.min(ha[x],hpy[y]);if(m<1)return false;cells.push([x,y,m])}
+  const rays=isoRays(X,Y,Z),target=isoSig(rays,H),G=Array.from({length:X},()=>Array(Y).fill(0));let found=false,n=0;
+  const rec=i=>{if(found||n>400000)return;if(i===cells.length){n++;
+      for(let x=0;x<X;x++)if(Math.max(...G[x])!==ha[x])return;
+      for(let y=0;y<Y;y++)if(Math.max(...G.map(r=>r[y]))!==hpy[y])return;
+      if(isoSig(rays,G)===target)found=true;return}
+    const [x,y,m]=cells[i];for(let h=m;h>=1&&!found;h--){G[x][y]=h;rec(i+1)}G[x][y]=0};
+  rec(0);return found};
 
 /* ---------- Tecnología: vistas ---------- */
 const isoSvg=(Hm,X,Y)=>{const c=Math.cos(Math.PI/6),S=24,pr=(x,y,z)=>[(x-y)*c*S,(-(x+y)*.5-z)*S];
@@ -1140,9 +1195,9 @@ add('vistas','Vistas: planta, alzado y perfil',['e1','e2','e3','e4'],d=>{
     for(let x=1;x<X;x++)for(let y=1;y<Y;y++)Hm[x][y]=Math.max(Hm[x][y],Hm[x-1][y-1]);V=views(Hm,X,Y);k++}
   while(k<400&&(!connected(Hm,X,Y)||Math.max(...Hm.flat())<2||hidden(Hm,X,Y)||Hm[0][0]===0||(d>=2&&want.every(n=>V[n].s.length===V[n].w*V[n].h))||(d>=3&&Hm.flat().every(v=>v===Hm[0][0]))));
   return {q:`<p>Mira la pieza hecha con cubos. La flecha <b>A</b> indica desde dónde se mira el <b>alzado</b> y la <b>P</b> el <b>perfil izquierdo</b>; la <b>planta</b> se ve desde arriba. Dibuja sus tres vistas pulsando los cuadrados de cada plantilla: cada cubo es un cuadrado. Cada plantilla tiene el tamaño justo de esa vista de la pieza.</p><div class="vw"><div class="isow">${isoSvg(Hm,X,Y)}</div><div class="gds">${want.map((n,i)=>gridHtml(i,VW_[n],V[n].w,V[n].h)).join('')}</div></div><p class="small">Sistema europeo: en la planta, la parte delantera de la pieza queda abajo; en el perfil izquierdo, queda a la derecha.</p>`,
-    a:{t:'grid',g:want.map(n=>({n:VW_[n],s:V[n].s,w:V[n].w,h:V[n].h}))},kind:'eje',
+    a:{t:'grid',p:{X,Y,Z:Math.max(...Hm.flat()),H:Hm},g:want.map(n=>({n:VW_[n],s:V[n].s,w:V[n].w,h:V[n].h}))},kind:'eje',
     st:[`Alzado: miramos la pieza de frente (flecha A) y vemos su silueta, con la altura de cada columna. Planta: desde arriba, un cuadrado por cada columna de cubos. Perfil izquierdo: desde la izquierda (flecha P).`,
-      `Un cubo que está detrás de otro no añade cuadrados: en cada vista solo cuenta lo que se ve.`,
+      `Un cubo que está detrás de otro no añade cuadrados: en cada vista solo cuenta lo que se ve.`,`Si en el dibujo no se puede saber si hay un hueco o un cubo escondido, vale cualquiera de las dos ideas, siempre que las tres vistas la representen igual.`,
       `Solución:<div class="gds">${want.map((n,i)=>gridHtml(i,VW_[n],V[n].w,V[n].h,V[n].s)).join('')}</div>`]};
 });
 
@@ -1465,7 +1520,7 @@ const hstat=()=>{$('hstats').textContent=tot.n?`En este navegador llevas ${tot.o
 hstat();
 const HELP_NUM=`<li>Fracciones con barra: <span class="m">3/4</span></li><li>Decimales con coma o punto: <span class="m">2,5</span></li><li>Negativos con guion: <span class="m">-4</span></li><li>Puedes poner la unidad detrás (<span class="m">12 m/s</span>) o no ponerla.</li><li>Si te piden redondear, usa dos decimales.</li>`;
 const HELP={mat:HELP_NUM,fq:HELP_NUM+`<li>Usa g = 9,8 m/s² salvo que el problema diga otra cosa.</li>`,
-  tec:HELP_NUM+`<li>Los números binarios se escriben solo con ceros y unos: <span class="m">1011</span>.</li><li>Acotación: escribe en cada casilla solo el número de milímetros.</li><li>Vistas: pulsa los cuadrados de la plantilla para pintarlos; vuelve a pulsar para borrarlos.</li>`,
+  tec:HELP_NUM+`<li>Los números binarios se escriben solo con ceros y unos: <span class="m">1011</span>.</li><li>Acotación: escribe en las casillas solo el número de milímetros. No hace falta rellenarlas todas: vale cualquier forma de acotar a la que no le falte ninguna medida.</li><li>Vistas: pulsa los cuadrados de la plantilla para pintarlos; vuelve a pulsar para borrarlos. Si en el dibujo no se ve si hay un hueco, vale cualquier opción que respetes en las tres vistas.</li>`,
   bio:`<li>Casi todas las preguntas son de elegir una opción: pulsa la que creas correcta.</li><li>En las de ADN escribe las letras seguidas: <span class="m">ATGC</span>.</li><li>Los porcentajes, solo el número: <span class="m">25</span>.</li>`,
   ing:`<li>Elige una opción o escribe la palabra que falta.</li><li>Da igual escribir con mayúsculas o minúsculas.</li><li>Escribe solo la palabra o palabras que faltan, no la frase entera.</li>`,
   len:`<li>Casi todas las preguntas son de elegir una opción: pulsa la que creas correcta.</li><li>Lee la frase entera antes de contestar.</li>`,
@@ -1572,7 +1627,12 @@ function check(skip){
     else if(a.t==='grid'){const res=a.g.map((g,i)=>[...document.querySelectorAll(`#q .gg[data-g="${i}"] .gc[aria-pressed="true"]`)].map(b=>[+b.dataset.c,+b.dataset.r]));
       if(res.some(r=>!r.length)){$('warn').textContent='Pulsa los cuadrados para dibujar las tres vistas.';return}
       const key=arr=>arr.map(p=>p.join(',')).sort().join('|');
-      c.gok=a.g.map((g,i)=>key(res[i])===key(g.s.map(s=>s.split(',').map(Number))));ok=c.gok.every(Boolean);given=c.gok.map((o,i)=>`${a.g[i].n}: ${o?'bien':'mal'}`).join(';  ')}
+      c.gok=a.g.map((g,i)=>key(res[i])===key(g.s.map(s=>s.split(',').map(Number))));c.alt=false;if(!c.gok.every(Boolean)&&vistaAlt(a.p,res)){c.gok=c.gok.map(()=>true);c.alt=true}
+      ok=c.gok.every(Boolean);given=c.gok.map((o,i)=>`${a.g[i].n}: ${o?'bien':'mal'}`).join(';  ')}
+    else if(a.t==='cota'){const vals=a.l.map((l,i)=>{const raw=$('in'+i).value;return raw.trim()===''?null:parse(raw)});
+      if(vals.every(v=>v==null)){$('warn').textContent='Escribe las cotas en las casillas.';return}
+      const nb=vals.findIndex(v=>v!=null&&isNaN(v));if(nb>=0){$('warn').textContent='Escribe solo números en las casillas.';$('in'+nb).focus();return}
+      const r=cotaCheck(a,vals);ok=r.ok;c.cw=r.wrong;c.why=r.why;given=a.l.map((l,i)=>vals[i]==null?null:`${l} = ${$('in'+i).value}`).filter(Boolean).join(';  ')}
     else if(a.t==='txt'){const raw=$('in0').value;if(!raw.trim()){$('warn').textContent='Escribe tu respuesta.';$('in0').focus();return}
       given=raw;ok=a.v.some(v=>normT(v)===normT(raw))}
     else{const k=a.t==='num'?1:a.l.length,vals=[];for(let i=0;i<k;i++){const raw=$('in'+i).value,x=parse(raw);if(raw.trim()===''||isNaN(x)){$('warn').textContent='Escribe un número en cada casilla (puedes usar fracciones como 3/4 y decimales con coma).';$('in'+i).focus();return}vals.push(x)}
@@ -1582,11 +1642,11 @@ function check(skip){
       else{const s1=vals.slice().sort((x,y)=>x-y),s2=a.v.slice().sort((x,y)=>x-y);ok=s2.every((v,i)=>near(s1[i],a,v))}}
   }
   c.done=true;$('warn').textContent='';$('chkW').hidden=true;
-  document.querySelectorAll('#card input').forEach(i=>{i.disabled=true;i.classList.add(ok?'okk':'ko')});
+  document.querySelectorAll('#card input').forEach(i=>{i.disabled=true;if(a.t==='cota'&&!skip){const k=+i.id.slice(2);if(i.value.trim())i.classList.add(c.cw&&c.cw[k]?'ko':'okk')}else i.classList.add(ok?'okk':'ko')});
   if(a.t==='grid'){document.querySelectorAll('#q .gc').forEach(b=>b.disabled=true);document.querySelectorAll('#q .gg[data-g]').forEach((g,i)=>g.classList.add(skip?'ko':c.gok[i]?'okk':'ko'))}
   if(a.t==='ch')document.querySelectorAll('.opt').forEach((o,i)=>{o.disabled=true;if(i===a.i)o.classList.add('okk');else if(i===c.sel)o.classList.add('ko')});
-  if(ok){$('okTop').hidden=false;$('okTop').innerHTML='¡Correcto!';}
-  else{$('bad').hidden=false;$('bad').innerHTML=`Incorrecto${skip?' (sin responder)':''}<small>Solución correcta: <span class="m">${ansText(a)}</span></small>`}
+  if(ok){$('okTop').hidden=false;$('okTop').innerHTML='¡Correcto!'+(c.alt?'<small>Tu pieza no es la misma que la de la solución, pero se ve igual en el dibujo y tus tres vistas son coherentes.</small>':'');}
+  else{$('bad').hidden=false;$('bad').innerHTML=`Incorrecto${skip?' (sin responder)':''}${!skip&&a.t==='cota'&&c.why?`<small>${c.why}</small>`:''}<small>${a.t==='cota'?'Todas las cotas:':'Solución correcta:'} <span class="m">${ansText(a)}</span></small>`}
   $('steps').innerHTML=c.p.st.map(s=>`<li>${s}</li>`).join('');$('sol').hidden=false;$('nextW').hidden=false;
   G.hist.push({t:c.t.name,lv:c.lv,d:c.d,q:(a.t==='grid'||a.t==='cota')?$('q').innerHTML.replace(/ id="in\d+"/g,''):c.p.q,st:c.p.st,ans:ansText(a),given:skip?'(sin responder)':given,ok});
   if(ok)G.ok++;
