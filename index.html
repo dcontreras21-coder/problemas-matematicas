@@ -1582,7 +1582,16 @@ $('setup').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 let G=null;
 const show=id=>{['setup','play','result'].forEach(s=>$(s).hidden=s!==id);fire();window.scrollTo(0,0)};
 const tById=id=>T.find(t=>t.id===id);
-function make(t,d,last){let p,i=0;do{p=t.gen(d);i++}while(last&&p.q===last&&i<10);return p}
+/* sin repetir: se recuerdan las preguntas ya vistas en este navegador, por tema y dificultad */
+const VK='mates-vistas-v1',VIS=store.get(VK,{});
+const qKey=p=>{const s=String(p.q).replace(/\s+/g,' ').trim()+'|'+(p.a&&p.a.t==='ch'?p.a.o[p.a.i]:'');let x=5381;for(let i=0;i<s.length;i++)x=(x*33^s.charCodeAt(i))>>>0;return x.toString(36)};
+const bKey=(t,d)=>(t.sub||'')+'|'+t.id+'|'+d;
+const seen=(t,d,p)=>(VIS[bKey(t,d)]||[]).includes(qKey(p));
+const mark=(t,d,p)=>{const b=bKey(t,d),k=qKey(p);let a=VIS[b]||(VIS[b]=[]);if(!a.includes(k))a.push(k);if(a.length>400)a.splice(0,a.length-400);store.set(VK,VIS)};
+function make(t,d,last,tries){let p,i=0;const t0=Date.now();tries=tries||400;
+  do{p=t.gen(d);i++;if(!(last&&qKey(p)===last)&&!seen(t,d,p))return p}while(i<tries&&Date.now()-t0<250);
+  /* ya han salido todas las de este tema y dificultad: se empieza de nuevo */
+  VIS[bKey(t,d)]=[];store.set(VK,VIS);i=0;while(last&&qKey(p)===last&&i<10){p=t.gen(d);i++}return p}
 
 $('go').onclick=()=>{if(!cfg.tp.length){$('gowarn').textContent='Elige al menos un tema.';return}
   if(cfg.mode==='prac'){G={kind:'prac',ok:0,n:0,streak:tot.st||0,fTp:'all',hist:[]};drawSel();next()}
@@ -1601,11 +1610,13 @@ $('sDf').onchange=()=>{cfg.diff=+$('sDf').value;save();next()};
 
 function next(){
   let t,d,lv=cfg.lv,p,miss=false;
-  if(G.kind==='prac'){const pk=KS.includes(cfg.sub)?cfg.pk:'all',pool=G.fTp==='all'?cfg.tp:[G.fTp];let n=0;
-    do{t=tById(P(pool));d=cfg.diff||R(1,4);p=make(t,d,G.cur&&G.cur.p.q);n++}while(pk!=='all'&&kindOf(p)!==pk&&n<120);
+  if(G.kind==='prac'){const pk=KS.includes(cfg.sub)?cfg.pk:'all',pool=G.fTp==='all'?cfg.tp:[G.fTp];let n=0,fb=null;
+    do{t=tById(P(pool));d=cfg.diff||R(1,4);if(pk==='all'){p=make(t,d,G.cur&&qKey(G.cur.p));break}
+      p=t.gen(d);n++;if(kindOf(p)===pk){if(!seen(t,d,p)&&!(G.cur&&qKey(p)===qKey(G.cur.p))){fb=null;break}if(!fb)fb={p,t,d}}}while(n<300);
+    if(fb){({p,t,d}=fb);VIS[bKey(t,d)]=[];store.set(VK,VIS)}
     miss=pk!=='all'&&kindOf(p)!==pk}
-  else{G.i++;if(G.i>=G.plan.length)return finish();const it=G.plan[G.i];t=tById(it.tp);d=it.d;lv=it.lv;p=make(t,d,G.cur&&G.cur.p.q)}
-  G.cur={p,t,d,lv,done:false,sel:null};
+  else{G.i++;if(G.i>=G.plan.length)return finish();const it=G.plan[G.i];t=tById(it.tp);d=it.d;lv=it.lv;p=make(t,d,G.cur&&qKey(G.cur.p))}
+  G.cur={p,t,d,lv,done:false,sel:null};mark(t,d,p);
   $('pracSel').hidden=G.kind!=='prac';
   $('progW').hidden=G.kind==='prac';
   if(G.kind!=='prac')$('prog').style.width=(G.i/G.plan.length*100)+'%';
