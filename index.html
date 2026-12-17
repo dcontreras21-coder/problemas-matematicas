@@ -937,7 +937,7 @@ const nuc=(s,Z,A,q=0)=>`<span class="m"><sup>${A}</sup><sub>${Z}</sub>${s}<sup>$
 add('atom','El átomo',['e3','e4','b1'],d=>{
   const e=P(ELF),[s,nm,Z,A]=e;
   if(d===1)return {q:`Un átomo neutro de ${nm} tiene número atómico Z = ${Z} y número másico A = ${A}. ¿Cuántos protones, neutrones y electrones tiene?`,a:tup(['Protones','Neutrones','Electrones'],[Z,A-Z,Z]),st:[`Protones = Z = ${Z}.`,`Neutrones = A ${M} Z = ${A} ${M} ${Z} = ${A-Z}.`,`Si es neutro, electrones = protones = ${Z}.`]};
-  if(d===2){const io=P(ELF.filter(x=>ION[x[0]]!=null)),q=ION[io[0]];return {q:`¿Cuántos protones, neutrones y electrones tiene el ion ${nuc(io[0],io[2],io[3],q)}?`,a:tup(['Protones','Neutrones','Electrones'],[io[2],io[3]-io[2],io[2]-q]),st:[`Protones = Z = ${io[2]}; neutrones = A ${M} Z = ${io[3]} ${M} ${io[2]} = ${io[3]-io[2]}.`,q>0?`Carga ${chs(q)}: ha perdido ${q} electrón${q>1?'es':''} → ${io[2]} ${M} ${q} = ${io[2]-q} electrones.`:`Carga ${chs(q)}: ha ganado ${-q} electrón${q<-1?'es':''} → ${io[2]} + ${-q} = ${io[2]-q} electrones.`]}}
+  if(d===2){const io=P(ELF.filter(x=>ION[x[0]]!=null)),q=ION[io[0]];return {q:`¿Cuántos protones, neutrones y electrones tiene el ion ${nuc(io[0],io[2],io[3],q)}?`,kind:'eje',a:tup(['Protones','Neutrones','Electrones'],[io[2],io[3]-io[2],io[2]-q]),st:[`Protones = Z = ${io[2]}; neutrones = A ${M} Z = ${io[3]} ${M} ${io[2]} = ${io[3]-io[2]}.`,q>0?`Carga ${chs(q)}: ha perdido ${q} electrón${q>1?'es':''} → ${io[2]} ${M} ${q} = ${io[2]-q} electrones.`:`Carga ${chs(q)}: ha ganado ${-q} electrón${q<-1?'es':''} → ${io[2]} + ${-q} = ${io[2]-q} electrones.`]}}
   if(d===3){const q=P([0,0,1,2,-1,-2]),nn=A-Z+P([0,0,1,2]),el=Z-q;return {q:`Una partícula tiene ${Z} protones, ${nn} neutrones y ${el} electrones. Escribe su número atómico, su número másico y su carga (pon 0 si es neutra; negativa con signo menos).`,a:tup(['Z','A','Carga'],[Z,Z+nn,q]),st:[`Z = número de protones = ${Z} (es ${nm}).`,`A = protones + neutrones = ${Z} + ${nn} = ${Z+nn}.`,`Carga = protones ${M} electrones = ${Z} ${M} ${el} = ${n(q)}.`]}}
   const Zs=R(3,36);if(Zs===24||Zs===29)return add.__atom4(5);return add.__atom4(Zs);
 });
@@ -1114,7 +1114,8 @@ add('acot','Acotación de piezas',['e1','e2','e3','e4'],d=>{
   let W,H,poly,holes=[],u=10,px,pxF,py,pyF,h=null;
   /* px: coordenadas x que hay que situar (y la y desde donde sale su línea auxiliar, arriba);
      py: coordenadas y que hay que situar (y la x desde donde sale su línea auxiliar, a la derecha) */
-  if(d===1){W=R(3,8);H=R(2,5);poly=[[0,0],[W,0],[W,H],[0,H]];px=[0,W];pxF=[0,0];py=[0,H];pyF=[W,W]}
+  let E=2;if(d<=2)u=P([5,10,10,20,25]);else if(d===3)u=P([5,5,10]);else{E=P([2,2,4,5]);u=5*E}
+  if(d===1){W=R(3,9);H=R(2,6);poly=[[0,0],[W,0],[W,H],[0,H]];px=[0,W];pxF=[0,0];py=[0,H];pyF=[W,W]}
   else if(d===2){W=R(5,8);H=R(4,6);const cw=R(2,W-2),ch=R(1,H-2);poly=[[0,0],[W-cw,0],[W-cw,ch],[W,ch],[W,H],[0,H]];
     px=[0,W-cw,W];pxF=[0,0,ch];py=[0,ch,H];pyF=[W-cw,W,W]}
   else if(d===3){u=5;W=R(6,9);H=R(5,7);const D=P([2,2,4]),r=D/2;h={cx:R(r+1,W-r-1),cy:R(r+1,H-r-1),r};holes=[h];poly=[[0,0],[W,0],[W,H],[0,H]];
@@ -1125,11 +1126,11 @@ add('acot','Acotación de piezas',['e1','e2','e3','e4'],d=>{
   const dims=[...chain('h',px,-1.3,-2.6,pxF),...chain('v',py,W+1.4,W+3.4,pyF)];if(h)dims.push({t:'d',h,v:2*h.r});
   dims.forEach(m=>{if(m.t!=='d')m.v=m.b-m.a});
   const L='abcdefghijk';dims.forEach((m,i)=>m.l=L[i]);const vals=dims.map(m=>m.v*u);
-  const info=d===4?'El dibujo está a escala 1:2 (lo dibujado mide la mitad que la pieza real). En el papel cada cuadro mide 5 mm.':`Cada cuadro de la cuadrícula mide ${u} mm.`;
+  const info=d===4?`El dibujo está a escala 1:${E} (lo dibujado mide ${E===2?'la mitad':'la '+({4:'cuarta',5:'quinta'})[E]+' parte'} que la pieza real). En el papel cada cuadro mide 5 mm.`:`Cada cuadro de la cuadrícula mide ${u} mm.`;
   const nombre=m=>m.t==='d'?'diámetro del agujero':`${m.tot?'total ':''}${m.t==='h'?'horizontal':'vertical'}`;
   return {q:`Acota la pieza: escribe en las casillas las medidas en milímetros (solo el número). ${info} No hace falta rellenarlas todas: basta con que no falte ninguna medida para poder fabricar la pieza.${acSvg(W,H,poly,holes,dims,null)}`,
     a:{t:'cota',l:dims.map(m=>m.l),v:vals,s:vals.map((v,i)=>(dims[i].t==='d'?'Ø ':'')+v+' mm'),ax:dims.map(m=>m.t),ij:dims.map(m=>m.t==='d'?[0,0]:[m.ia,m.ib]),nx:px.length,ny:py.length},kind:'eje',
-    st:[`Cuenta los cuadros que abarca cada cota${d===4?' y multiplica por 10 mm (5 mm del papel × 2 por la escala). Las cotas siempre indican la medida real de la pieza, no la del dibujo':`: cada cuadro son ${u} mm`}.`,
+    st:[`Cuenta los cuadros que abarca cada cota${d===4?` y multiplica por ${u} mm (5 mm del papel × ${E} por la escala). Las cotas siempre indican la medida real de la pieza, no la del dibujo`:`: cada cuadro son ${u} mm`}.`,
       ...dims.map((m,i)=>`<b>${m.l}</b> (${nombre(m)}): ${m.v} cuadro${m.v===1?'':'s'} × ${u} mm = <b>${vals[i]} mm</b>.`),
       `Hay varias formas correctas de acotar. Por ejemplo, puedes dar todas las parciales, o todas las parciales menos una y la total: la que falta se saca restando. Está mal si alguna medida es incorrecta o si falta información (por ejemplo, dos parciales sin la total y sin la tercera parcial).${h?' El diámetro del agujero siempre hay que darlo.':''}`,
       `Así queda la pieza con todas sus cotas:${acSvg(W,H,poly,holes,dims,vals)}`]};
@@ -1201,7 +1202,7 @@ const hidden=(Hm,X,Y)=>{const H=(a,b)=>a>=0&&b>=0&&a<X&&b<Y?Hm[a][b]:0;
 const connected=(Hm,X,Y)=>{const cells=[];for(let x=0;x<X;x++)for(let y=0;y<Y;y++)if(Hm[x][y])cells.push(x+','+y);if(!cells.length)return false;const seen=new Set([cells[0]]),st=[cells[0]];
   while(st.length){const [x,y]=st.pop().split(',').map(Number);[[1,0],[-1,0],[0,1],[0,-1]].forEach(([a,b])=>{const k=(x+a)+','+(y+b);if(cells.includes(k)&&!seen.has(k)){seen.add(k);st.push(k)}})}return seen.size===cells.length};
 add('vistas','Vistas: planta, alzado y perfil',['e1','e2','e3','e4'],d=>{
-  const X=d===1?R(2,3):d===2?3:d===3?3:R(3,4),Y=d===1?2:d===2?R(2,3):3,hm=d<=2?2:3,want=['alzado','perfil','planta'];
+  const X=d===1?R(2,3):d===2?R(3,4):d===3?3:R(3,4),Y=d<=2?R(2,3):3,hm=d<=2?2:3,want=['alzado','perfil','planta'];
   let Hm,V,k=0;
   do{Hm=Array.from({length:X},()=>Array.from({length:Y},()=>d>=3&&Math.random()<.2?0:R(1,hm)));
     for(let x=1;x<X;x++)for(let y=1;y<Y;y++)Hm[x][y]=Math.max(Hm[x][y],Hm[x-1][y-1]);V=views(Hm,X,Y);k++}
@@ -1582,15 +1583,42 @@ $('setup').addEventListener('click',e=>{const b=e.target.closest('button');if(!b
 let G=null;
 const show=id=>{['setup','play','result'].forEach(s=>$(s).hidden=s!==id);fire();window.scrollTo(0,0)};
 const tById=id=>T.find(t=>t.id===id);
-/* sin repetir: se recuerdan las preguntas ya vistas en este navegador, por tema y dificultad */
-const VK='mates-vistas-v1',VIS=store.get(VK,{});
-const qKey=p=>{const s=String(p.q).replace(/\s+/g,' ').trim()+'|'+(p.a&&p.a.t==='ch'?p.a.o[p.a.i]:'');let x=5381;for(let i=0;i<s.length;i++)x=(x*33^s.charCodeAt(i))>>>0;return x.toString(36)};
-const bKey=(t,d)=>(t.sub||'')+'|'+t.id+'|'+d;
+/* sin repetir: se recuerdan las preguntas ya vistas en este navegador, por tema (en cualquier dificultad) */
+const VK='mates-vistas-v2',VIS=store.get(VK,{});try{localStorage.removeItem('mates-vistas-v1')}catch(e){}
+const qKey=p=>{const s=p.ck?String(p.ck):String(p.q).replace(/\s+/g,' ').trim()+'|'+(p.a&&p.a.t==='ch'?p.a.o[p.a.i]:'');let x=5381;for(let i=0;i<s.length;i++)x=(x*33^s.charCodeAt(i))>>>0;return x.toString(36)};
+const bKey=(t,d)=>(t.sub||'')+'|'+t.id;
 const seen=(t,d,p)=>(VIS[bKey(t,d)]||[]).includes(qKey(p));
-const mark=(t,d,p)=>{const b=bKey(t,d),k=qKey(p);let a=VIS[b]||(VIS[b]=[]);if(!a.includes(k))a.push(k);if(a.length>400)a.splice(0,a.length-400);store.set(VK,VIS)};
+const mark=(t,d,p)=>{const b=bKey(t,d),k=qKey(p);let a=VIS[b]||(VIS[b]=[]);if(!a.includes(k))a.push(k);if(a.length>1000)a.splice(0,a.length-1000);store.set(VK,VIS)};
+/* preguntas combinadas: cuando ya han salido todas las de un tema y dificultad, se mezclan varias en una nueva (verdadera/falsa), así nunca se acaban */
+const cTxt=q=>String(q).replace(/<br\s*\/?>/gi,' ').replace(/\s+/g,' ').trim();
+const cLen=q=>cTxt(q).replace(/<[^>]*>/g,'').length;
+const cAns=a=>a.t==='ch'?a.o[a.i]:a.t==='num'?n(a.v):ansText(a);
+const cBad=(a,its)=>{if(a.t==='ch'){const w=a.o.filter((_,i)=>i!==a.i);return w.length?P(w):null}
+  if(a.t!=='num'){const ok=cAns(a),acc=(Array.isArray(a.v)?a.v:[]).map(normT),w=its.map(p=>cAns(p.a)).filter(x=>x!==ok&&!acc.includes(normT(x)));return w.length?P(w):null}
+  const v=a.v,c=sh([v*2,v/2,v+1,v-1,v+10,v*10,-v,v+2,v-2]).find(x=>Number.isFinite(x)&&n(x)!==n(v));return c==null?null:n(c)};
+const cSay=(p,ans)=>{const q=cTxt(p.q);if(q.includes('___')){const ps=String(ans).split(' / ');let i=0;return q.replace(/_{3,}/g,()=>`<b>${ps[Math.min(i++,ps.length-1)]}</b>`)}
+  return `${q} → <b>${ans}</b>`};
+function combo(t,d,pk){const its=[],ks=new Set();
+  const ds=[d,d-1,d+1].filter(x=>x>=1&&x<=4);for(let i=0;i<90&&its.length<14;i++){const p=t.gen(i<20?d:i<60||!pk?P(ds):R(1,4));if(!p||!p.a||['grid','cota'].includes(p.a.t)||(pk&&kindOf(p)!==pk)||(p.a.t==='num'&&!Number.isFinite(p.a.v))||(!pk&&cLen(p.q)>220))continue;
+    const k=qKey(p);if(ks.has(k))continue;ks.add(k);its.push(p)}
+  if(its.length<3)return null;
+  const pick=sh(its).slice(0,4),odd=R(0,pick.length-1),fal=Math.random()<.5;
+  const ss=pick.map((p,i)=>{const ok=fal?i!==odd:i===odd;const b=ok?null:cBad(p.a,its);return b==null?cSay(p,cAns(p.a)):cSay(p,b)});
+  const truth=pick.map((p,i)=>fal?i!==odd:i===odd);
+  if(ss.some((s,i)=>!truth[i]&&s===cSay(pick[i],cAns(pick[i].a))))return null;
+  const same=pick.every(p=>cTxt(p.q)===cTxt(pick[0].q))&&!cTxt(pick[0].q).includes('___'),pre=' → ';
+  if(same){for(let i=0;i<ss.length;i++)ss[i]=ss[i].slice(ss[i].indexOf(pre)+pre.length)}
+  if(new Set(ss).size<ss.length)return null;
+  const c=ss[odd];
+  if(same)return {q:`${cTxt(pick[0].q)}<br>Solo una de estas respuestas es <b>${fal?'incorrecta':'correcta'}</b>. ¿Cuál?`,a:mkch(c,ss.filter((_,i)=>i!==odd)),ck:'combo|'+cTxt(pick[0].q)+'|'+[...ss].sort().join('|')+'|'+c,kind:pk||'eje',
+    st:[`Respuestas correctas: ${pick.map(p=>`<b>${cAns(p.a)}</b>`).join(', ')}.`,...(pick[odd].st||[]).slice(0,1)]};
+  return {q:pk==='pro'?`Aquí tienes varios problemas ya resueltos. ¿Cuál tiene la solución <b>${fal?'equivocada':'correcta'}</b>?`:`¿Cuál de estas afirmaciones es <b>${fal?'falsa':'verdadera'}</b>?`,a:mkch(c,ss.filter((_,i)=>i!==odd)),ck:'combo|'+[...ss].sort().join('|')+'|'+c,kind:pk||'eje',
+    st:[`Solo ${fal?'una es falsa':'una es verdadera'}. Lo correcto en cada caso:`,...pick.map(p=>cSay(p,cAns(p.a)))]}}
 function make(t,d,last,tries){let p,i=0;const t0=Date.now();tries=tries||400;
   do{p=t.gen(d);i++;if(!(last&&qKey(p)===last)&&!seen(t,d,p))return p}while(i<tries&&Date.now()-t0<250);
-  /* ya han salido todas las de este tema y dificultad: se empieza de nuevo */
+  /* ya han salido todas las de este tema y dificultad: se combinan varias en una pregunta nueva */
+  for(let j=0;j<30;j++){const c=combo(t,d,j%2?'pro':null)||combo(t,d);if(c&&!seen(t,d,c)&&!(last&&qKey(c)===last))return c}
+  /* si ni así hay preguntas nuevas, se empieza de nuevo */
   VIS[bKey(t,d)]=[];store.set(VK,VIS);i=0;while(last&&qKey(p)===last&&i<10){p=t.gen(d);i++}return p}
 
 $('go').onclick=()=>{if(!cfg.tp.length){$('gowarn').textContent='Elige al menos un tema.';return}
@@ -1613,6 +1641,7 @@ function next(){
   if(G.kind==='prac'){const pk=KS.includes(cfg.sub)?cfg.pk:'all',pool=G.fTp==='all'?cfg.tp:[G.fTp];let n=0,fb=null;
     do{t=tById(P(pool));d=cfg.diff||R(1,4);if(pk==='all'){p=make(t,d,G.cur&&qKey(G.cur.p));break}
       p=t.gen(d);n++;if(kindOf(p)===pk){if(!seen(t,d,p)&&!(G.cur&&qKey(p)===qKey(G.cur.p))){fb=null;break}if(!fb)fb={p,t,d}}}while(n<300);
+    if(fb)for(let j=0;j<40;j++){const t2=tById(P(pool)),d2=cfg.diff||R(1,4),c=combo(t2,d2,pk);if(c&&!seen(t2,d2,c)&&!(G.cur&&qKey(c)===qKey(G.cur.p))){p=c;t=t2;d=d2;fb=null;break}}
     if(fb){({p,t,d}=fb);VIS[bKey(t,d)]=[];store.set(VK,VIS)}
     miss=pk!=='all'&&kindOf(p)!==pk}
   else{G.i++;if(G.i>=G.plan.length)return finish();const it=G.plan[G.i];t=tById(it.tp);d=it.d;lv=it.lv;p=make(t,d,G.cur&&qKey(G.cur.p))}
